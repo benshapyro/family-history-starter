@@ -64,7 +64,7 @@ Show the evidence before you add a parent from beyond living memory: the record,
 
 ## Add
 
-One of you edits `family.json`, never two at once. Give each fact its source, its place and its grade. Give each town its position, so that the map appears. Save the scan in `family/scans/` and add a record for it: what it says in `rows`, what it tells us in `analysis`. Write what is still unknown in `open`. Then build, and fix what the build complains about. Do not get round a complaint by raising a grade.
+One of you edits `family.json`, never two at once. Give each fact its source, its place and its grade. Give each town its position, so that the map appears. Save the scan in `family/scans/` and add a record for it: what it says in `rows`, what it tells us in `analysis`. Write what is still unknown in `open`. Ask gently whether parents, grandparents and other close relatives are still living, and set `alive` for each: without it or any dates, the site writes about them as if they had died. Then build, and fix what the build complains about. Do not get round a complaint by raising a grade.
 
 ## Be ambitious
 

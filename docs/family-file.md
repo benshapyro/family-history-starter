@@ -36,7 +36,7 @@ Ids and keys use plain letters, numbers and `_`.
 | `id`, `name` | Both needed. Use the name they were born with, or the one the family uses |
 | `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname. For a name with the surname first, or with two surnames, give `surname`, so that a phone does not cut it |
 | `sex` | `"m"` or `"f"`, for words like "aunt". Leave it out if unknown |
-| `alive` | `true` or `false`. Without it, someone born in the last 100 years with no death is treated as living |
+| `alive` | `true` or `false`. Without it, someone born in the last 100 years with no death is treated as living, and someone with no dates is written about as if they had died. So always set it for parents, grandparents and anyone else who may be living |
 | `father`, `mother` | Ids. Only for links graded Confirmed or Strong, unless the setting `possibleInTree` is on |
 | `parentLink` | The grade of those links. Use `fatherLink` and `motherLink` if they differ |
 | `maybe` | A possible parent, as `{ "father": "id" }`. Drawn dotted, outside the main tree |

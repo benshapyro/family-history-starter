@@ -8,6 +8,7 @@ description: Set up a new family history, back it up, bring in a newer version o
 Read only the part you need. In each part:
 
 - Ask a few questions first, then work in short steps, and check each one before the next.
+- Keep each message short and plain. Give them one job at a time, and leave out commands, file names and what you tried, unless they need them.
 - When only the person can do a step, stop and say **Your turn**: the exact page, what to press, and what they should see. Then wait.
 - Never ask for a password or a key in chat, print one, or save one in this folder. They sign in on the service's own page or in its own window, or use a password manager.
 - For anything about a service, read its own current pages first. Prices, limits and menus change, so do not go from memory. Say where you read it.
@@ -16,7 +17,7 @@ Read only the part you need. In each part:
 
 1. **All the files.** Check that `.agents`, `.claude`, `.githooks` and `.github` are at the top of this folder, beside `AGENTS.md`. Some apps protect hidden folders. If one was left behind, ask the person to allow the move, or **Your turn**: they drag it up themselves (on a Mac, Command-Shift-full stop shows hidden files). Do this before the next steps.
 2. **Node.js.** Run `node --version`. It needs to be 20 or newer. If it is missing, ask before you install it: the "LTS" installer from https://nodejs.org is simplest.
-3. **A history of its own.** Run `git --version`. If git is there and this folder has no `.git`, run `git init`. If git wants a name and email, set them for this folder only. If git is missing, or the app will not allow it, carry on without it and tell them that it can be added later.
+3. **A history of its own.** Run `git --version`. If git is there and this folder has no `.git`, run `git init`. If git wants a name and email, set them for this folder only. If the app blocks it, stop and ask the person to allow it. Say why in a sentence: it keeps every version, like an undo button, and the check that keeps their family off public sites needs it. If git is missing, or they would rather not, carry on without it and tell them that it can be added later.
 4. **Switch things on.** Run `node scripts/setup.mjs`. It notes what the starter looked like, for later updates, and makes git refuse to push the family anywhere public. Any git checks they already had still run. Then make the first commit.
 5. **Your own app.** If it does not read `AGENTS.md` by itself, make the file it does read point there.
 6. **Check it.** Run `node scripts/check.mjs` and `node scripts/build.mjs`, and open `site/index.html` for them. It should show an invented family, with a line at the top saying that nobody in it is real.
@@ -25,13 +26,13 @@ Tell them in a sentence or two that it works, and what did not. Then read **fami
 
 ## Back it up
 
-Ask: do they already back up this computer? Do they have a drive to spare? Would they like a copy online?
+Ask: do they already back up this computer? Do they have a drive or a USB stick to spare? Do they already use iCloud, OneDrive, Google Drive or Dropbox? Wait for the answers, suggest the simplest that fits, and give the steps for that one only. "Online" does not have to mean GitHub: a folder they already sync is online too.
 
 What needs keeping is `family/`. The rest can be downloaded again, unless they changed it. Git does not keep `family/inbox/`, so a copy of the folder is more complete than a push.
 
 - **What they already use**, such as Time Machine, File History or a synced folder. Simplest. Check that this folder is included. If it is a synced folder, tell them that the company running it holds a copy.
 - **A copy on a drive.** Copy the whole folder, with the date in its name. Offer to remind them.
-- **A private project online,** on GitHub or GitLab. Do this only if they ask for it. First tell them that the company can hold it, and that living people are in it. So are `family/notes.md` and every earlier version, with anything sensitive they told you and asked to keep off the site. If they want that left out, sort it out before the first push.
+- **A private project online,** on GitHub or GitLab. Do this only if they ask for it by name, or nothing simpler fits. First tell them that the company can hold it, and that living people are in it. So are `family/notes.md` and every earlier version, with anything sensitive they told you and asked to keep off the site. If they want that left out, sort it out before the first push.
   1. **Your turn:** they make an account if they need one, and turn on two-step sign-in.
   2. **Your turn:** they make a new, empty project and choose **Private**. No Fork, no README.
   3. Check that the push check is on: `node scripts/setup.mjs`. Look through `git status` for anything that should not go.

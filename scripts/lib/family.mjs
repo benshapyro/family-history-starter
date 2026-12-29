@@ -144,12 +144,15 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
     const grades = d.people.flatMap(c => ['father', 'mother'].flatMap(k => c[k] === p.id ? [c[k + 'Link'] || c.parentLink] : [])).filter(g => GRADES.includes(g));
     p.link = p.id === d.meta.root ? 'Confirmed' : grades.length ? grades.sort((a, b) => RANK[b] - RANK[a])[0] : d.people.some(c => Object.values(c.maybe || {}).includes(p.id)) ? 'Possible' : p.parentLink || (p.maybe && 'Possible');
   }
+  const unsaid = new Set(), near = p => [p.father, p.mother, ...p.spouse];
   for (const p of d.people) {
     const born = yearIn(p.facts.find(f => BIRTH.test(f.label))?.date), dead = p.facts.some(f => DEATH.test(f.label));
-    if (p.alive === undefined) { p.alive = !dead && !!born && now - born < 100; if (p.alive) advice.push(p.id + ': no death is recorded and they were born in ' + born + ', so they are treated as living. Add "alive": false if not'); }
+    if (p.alive === undefined) { if (!dead && !born) unsaid.add(p.id); p.alive = !dead && !!born && now - born < 100; if (p.alive) advice.push(p.id + ': no death is recorded and they were born in ' + born + ', so they are treated as living. Add "alive": false if not'); }
     if (p.alive) need(!dead, p.id + ': marked as living, but has a death or burial');
     p.years ||= yearsOf(p);
   }
+  // With no birth or death to go on, someone is written about as if they had died. Close to a living person that may be wrong, and hurtful, so say so.
+  for (const p of d.people) if (unsaid.has(p.id) && d.people.some(q => q.alive && (near(p).includes(q.id) || near(q).includes(p.id)))) advice.push(p.id + ': nothing says whether they are living, so the site writes about them as if they had died. Ask, then add "alive": true or false');
   // Places: the country and area come from the position, so nobody has to know what the map calls them.
   for (const [k, x] of Object.entries(d.places)) { need(/^\w+$/.test(k), 'place ' + k + ': use plain letters, numbers and _ for its key'); if (!need(x.name, 'place ' + k + ': needs a name')) x.name = k;
     if (x.lat == null || x.lon == null) { delete x.lat; delete x.lon; x.country ||= ''; advice.push('place ' + k + ': has no lat and lon, so it is not on the map. The position of a town is common knowledge, so add it'); continue; }
