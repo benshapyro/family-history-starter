@@ -4,6 +4,8 @@ const F = window.FAMILY;
 const P = new Map(F.people.map(p => [p.id, p]));
 /* The branches of the family, one colour each. The build works them out from the four grandparents, unless the family file names its own. */
 const LINES = Object.fromEntries((F.lines || []).map(l => [l.id, l.title])), tone = l => LINES[l] ? 'l-' + l : 'living';
+/* "Avelar" becomes "Avelar side". A name the family chose, such as "The Cork family", stays as it is. */
+const sideOf = l => /\b(side|family|branch)\b/i.test(LINES[l]) ? LINES[l] : LINES[l] + ' side';
 const WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 const RANK = { Unconfirmed: 0, Possible: 1, Strong: 2, Confirmed: 3 };
 const NOW = +F.meta.updated.slice(0, 4);

@@ -57,13 +57,14 @@ function sheet(a) {
 function records(id) {
   const a = F.artifacts.find(x => x.id === id); if (a) return record(a);
   const typed = F.artifacts.filter(x => !x.img).length, best = F.artifacts.length > 6 ? (F.meta.best || []).map(k => F.artifacts.find(x => x.id === k)) : [], pics = Object.keys(F.pictures).length;
-  main.innerHTML = '<h1>Records</h1><p class="lede">' + count1(F.artifacts.length, 'record') + ' behind the tree' + (typed ? '. ' + (typed === F.artifacts.length ? 'They are typed out, with no picture' : typed + (typed === 1 ? ' is' : ' are') + ' typed out, with no picture') : '') + '.' + (pics ? ' There are also <a href="#/pictures">pictures of places and things</a>.' : '') + '</p>' +
-    '<form class="picks" role="search"><label class="sr" for="rq">Search the records</label><input id="rq" type="search" autocomplete="off" placeholder="Search names, places and words in the records"><label class="sr" for="rf">Family</label><select id="rf"></select><label class="sr" for="ro">Order</label><select id="ro"><option value="">Newest first</option><option value="1">Oldest first</option></select></form><div class="kinds" role="group" aria-label="Kind of record"></div><p class="muted tally" aria-live="polite"></p>' +
+  main.innerHTML = '<h1>Records</h1><p class="lede">' + count1(F.artifacts.length, 'record') + ' behind the tree' + (typed ? '. ' + (typed === F.artifacts.length ? 'They are typed out, with no picture' : typed + (typed === 1 ? ' is' : ' are') + ' typed out, with no picture') : '') + '.' + (pics ? ' There are also <a href="#/pictures">pictures of places and things</a>.' : '') + (OFF.has('research') ? '' : ' See <a href="#/research">how sure we are</a> of what they tell us.') + '</p>' +
+    '<form class="picks" role="search"><label class="sr" for="rq">Search the records</label><input id="rq" type="search" autocomplete="off" placeholder="Search names, places and words in the records"><div id="rfs"></div>' + choice('ro', 'Order', PICK.old ? '1' : '', [['', [['', 'Newest first'], ['1', 'Oldest first']]]], true) + '</form><div class="kinds" role="group" aria-label="Kind of record"></div><p class="muted tally" aria-live="polite"></p>' +
     '<section class="best" data-list' + (best.length ? '' : ' hidden') + '><h2>Start with these</h2><div class="wall">' + best.map(sheet).join('') + '</div></section><div id="found" data-list></div>';
-  const q = $('#rq'), fam = $('#rf'), order = $('#ro'); q.value = PICK.q; order.value = PICK.old ? '1' : '';
+  const q = $('#rq'); q.value = PICK.q;
   let drawn = null; const draw = () => {
     const l = picked(), any = PICK.q || PICK.fam || PICK.kind, lines = picked('fam'), kinds = picked('kind');
-    fam.innerHTML = '<option value="">All families</option>' + Object.entries(LINES).map(([k, t]) => '<option value="' + k + '">' + esc(t) + ' (' + lines.filter(a => a.people.some(p => P.get(p).line === k)).length + ')</option>').join(''); fam.value = PICK.fam;
+    const held = document.activeElement?.id === 'rf'; $('#rfs').innerHTML = choice('rf', 'Family', PICK.fam || '', [['', [['', 'All families'], ...Object.entries(LINES).map(([k, t]) => [k, t, lines.filter(a => a.people.some(p => P.get(p).line === k)).length])]]], true); if (held) $('#rf').focus({ preventScroll: true });
+    $('#rf').addEventListener('pick', e => { PICK.fam = e.detail; draw(); });
     $('.kinds').innerHTML = [['', 'Everything', kinds.length], ...KINDS.map(k => [k, k, kinds.filter(a => a.kind === k).length])].map(([k, t, n]) => '<button type="button" class="chip" data-k="' + esc(k) + '" aria-pressed="' + (PICK.kind === k) + '"' + (n || PICK.kind === k ? '' : ' disabled') + '>' + esc(t) + ' <i>' + n + '</i></button>').join('');
     $('.tally').innerHTML = any ? esc(count1(l.length, 'record')) + ' <button type="button" class="see" id="rx">Clear</button>' : ''; $('.best').hidden = !!any || !best.length;
     const by = new Map(); for (const a of l) { const k = century(a.year); by.set(k, [...(by.get(k) || []), a]); }
@@ -72,7 +73,7 @@ function records(id) {
     $$('.kinds button').forEach(b => b.onclick = () => { PICK.kind = b.dataset.k; draw(); $$('.kinds button').find(x => x.dataset.k === PICK.kind).focus({ preventScroll: true }); });
     if ($('#rx')) $('#rx').onclick = () => { PICK.q = PICK.fam = PICK.kind = q.value = ''; draw(); q.focus(); };
   };
-  q.oninput = () => { PICK.q = q.value; draw(); }; fam.onchange = () => { PICK.fam = fam.value; draw(); }; order.onchange = () => { PICK.old = !!order.value; draw(); }; $('.picks').onsubmit = e => e.preventDefault();
+  q.oninput = () => { PICK.q = q.value; draw(); }; $('#ro').addEventListener('pick', e => { PICK.old = !!e.detail; draw(); }); $('.picks').onsubmit = e => e.preventDefault();
   draw(); goingBack('records');
 }
 const scanW = shape => (ar, w) => shape === 'tall' ? 'min(544px, 100vw)' : (ar > 2.6 ? '(max-width:600px) ' + round1(150 * ar) + 'px, ' : '') + whole1(576)(ar, w);

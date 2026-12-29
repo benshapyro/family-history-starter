@@ -33,7 +33,7 @@ export function readSettings(folder) {
 export function checkSettings(s, folder, wrong, advice, lines = []) {
   const { families, ...named } = s.colours;
   for (const [k, v] of Object.entries(named)) if (!NAMES.includes(k)) wrong.push('settings: there is no colour called "' + k + '". docs/family-file.md lists them'); else if (!isHex(v)) wrong.push('settings: the colour "' + k + '" must look like #1c1c1a, not ' + v);
-  if (!Array.isArray(families) || !families.length || !families.every(isHex)) wrong.push('settings: "families" must be a list of colours like #3f5fa8');
+  if (!Array.isArray(families) || !families.length || !families.every(isHex)) wrong.push('settings: "families" must be a list of colours like #094bae');
   if (s.possibleInTree !== undefined && typeof s.possibleInTree !== 'boolean') wrong.push('settings: "possibleInTree" must be true or false');
   if (wrong.length) return;
   advice.push(...hardToSee(s.colours, lines));
@@ -228,6 +228,7 @@ export function check(d, P, folder, wrong, advice) {
     need(x.title, 'picture ' + k + ': needs a title'); need(x.lic, 'picture ' + k + ': needs "lic". For a photo your family owns, write "Kept here for the family"'); need(x.url || /^(Kept here|Made for)/.test(x.lic), 'picture ' + k + ': say where it came from, in "url"'); need(!/^CC BY/.test(x.lic) || (x.by && x.lurl), 'picture ' + k + ': this licence needs the maker ("by") and a link to the licence ("lurl")');
     need(!x.place || d.places[x.place], 'picture ' + k + ': unknown place ' + x.place); for (const p of x.people) need(P.has(p), 'picture ' + k + ': unknown person ' + p);
   }
+  for (const p of d.people) need(!p.top || d.pictures[p.top]?.people.includes(p.id) || d.pictures[p.top]?.of?.includes(p.id), p.id + ': "top" must be a picture of or about this person, and ' + p.top + ' is not');
   for (const p of d.people) for (const h of p.hear || []) need(h.title && h.text && h.file && existsSync(join(folder, 'sounds', h.file)) && (!h.poster || existsSync(join(folder, 'sounds', h.poster))), p.id + ': a recording needs a file in sounds/, a title and "text" saying what it is');
   for (const c of d.chapters) {
     need(/^[\w-]+$/.test(c.id || ''), 'a story needs an id made of plain letters, numbers, - and _: ' + (c.id || c.title)); need(c.title && c.paras.length, c.id + ': needs a title and paragraphs, "paras"'); hint(c.dek && c.when, c.id + ': a one-line summary ("dek") and dates ("when") help people choose it');

@@ -16,18 +16,22 @@ function hide() { if (panel.hidden) return; panel.hidden = true; document.body.c
 const shut = () => { const [, v, id] = location.hash.split('/'); if (CHARTS[v] && id) location.hash = '#/' + v; else hide(); };
 $('#panel-x').onclick = shut;
 addEventListener('click', e => { if (!phone() && foot.classList.contains('open') && !e.target.closest('#opts,#opt') && e.target.isConnected) foot.close(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !phone() && foot.classList.contains('open')) { foot.close(); $('#opt').focus(); return; } if (e.key === 'Escape' && !panel.hidden) shut(); if (e.key === '/' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); search(); } });
-function search() { show('<h2 class="ttl">Search</h2><input id="q" type="search" autocomplete="off" placeholder="Name, place or job" aria-label="Search people and records"><div id="res" aria-live="polite">' + found('') + '</div>', 'Search'); const q = $('#q'); q.focus(); q.oninput = () => { $('#res').innerHTML = found(q.value); }; q.onkeydown = e => { if (e.key === 'Enter' && q.value.trim()) $('#res a')?.click(); }; }
-function groups() { show(groupsPanel(), 'Groups'); $$('.grp', body).forEach(b => b.onclick = () => { setGroup(b.dataset.g || null); $$('.grp', body).forEach(x => x.setAttribute('aria-pressed', x === b)); if (!CHARTS[view]) location.hash = '#/family'; else mount(); if (phone()) hide(); }); }
-$('#find').onclick = search; $('#groups').onclick = groups;
-/* Everything that does not fit in the menu on a phone. */
-function more() { const row = (href, t, sub) => '<li><a href="' + href + '">' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</a></li>', tool = (id, t, sub) => '<li><button data-do="' + id + '">' + esc(t) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</button></li>';
-  show('<h2 class="ttl">More</h2><ul class="menu1">' + [['places', 'A map of where the family lived'], ['records', 'Certificates, census pages and letters'], ['stories', 'Short lives, written from the records'], ['research', READER === KEEPER ? 'What to look for next' : 'What Confirmed and Strong mean']].filter(([k]) => TABS.some(t => t[0] === k) && k !== DOCK[1]).map(([k, sub]) => row('#/' + k, TABS.find(t => t[0] === k)[1], sub)).join('') + row('#/people', 'Everyone', 'The whole family as a list') + tool('search', 'Search') + tool('groups', 'Groups', 'Pick out people, such as those who served in a war') + row('#/person/' + READER.id, 'My page') + (PREVIEW ? tool('seeAs', 'See it as someone else', READER === KEEPER ? '' : 'Now: ' + READER.name) : '') + '</ul>', 'More');
-  $$('[data-do]', body).forEach(b => b.onclick = () => ({ search, groups, seeAs })[b.dataset.do]()); $$('.menu1 a', body).forEach(a => a.addEventListener('click', hide)); }
+addEventListener('keydown', e => { if (e.key === 'Escape' && !phone() && foot.classList.contains('open')) { foot.close(); $('#opt').focus(); return; } if (e.key === 'Escape' && !panel.hidden && !$('#memenu:popover-open')) shut(); if (e.key === '/' && !$('dialog[open]') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); search(); } });
+const search = () => FINDER.open();
+$('#find').onclick = search;
+/* Behind your initial: your page, and the few things that are about you and not about the family. */
+$('#me').textContent = callName(READER)[0]; $('#me').setAttribute('aria-label', READER.name + ': your page and settings');
+$('#memenu').innerHTML = '<a class="mine" href="#/person/' + READER.id + '"><i aria-hidden="true">' + esc(callName(READER)[0]) + '</i><span><b>' + esc(READER.name) + '</b><small>See your page</small></span></a><hr>' + (OFF.has('research') ? '' : '<a href="#/research">' + SURE + '</a>') + (PREVIEW ? '<button type="button" id="seeas">See it as someone else</button>' : '');
+$('#memenu').addEventListener('click', e => { if (e.target.closest('a,button')) $('#memenu').hidePopover(); });
+if (PREVIEW) $('#seeas').onclick = () => seeAs();
 /* Look at the site as any living relative would see it. */
 function seeAs() { show('<h2 class="ttl">See it as someone else</h2><p class="lede">Shows the site as each person would see it, with everyone described by what they are to them.</p><ul class="menu1">' + F.people.filter(p => p.alive).map(p => '<li><a href="' + address(null, p) + '#/family"' + (p === READER ? ' aria-current="true"' : '') + '>' + esc(p.short || p.name) + (p === READER ? '<small>You’re seeing it as them now</small>' : '') + '</a></li>').join('') + '</ul>', 'See it as someone else'); }
-if (PREVIEW) { const b = $('#seeas'); b.hidden = false; b.textContent = READER === KEEPER ? 'See it as…' : 'As ' + callName(READER); b.onclick = seeAs; }
 if (AWAY_FROM_HOME) { const a = $('#back'); a.hidden = false; a.href = address(null) + '#/family'; document.body.classList.add('away'); }
+/* With large text on a phone, the four charts are behind one button beside Search, so the chart gets the room. */
+const views = on => { $('#views').classList.toggle('open', on); $('#vbtn')?.setAttribute('aria-expanded', on); };
+$('#views').addEventListener('click', e => views(!!e.target.closest('#vbtn') && !$('#views').classList.contains('open')));
+addEventListener('pointerdown', e => { if (!$('#views').contains(e.target)) views(false); }); $('#views').addEventListener('focusout', e => { if (e.relatedTarget && !$('#views').contains(e.relatedTarget)) views(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && $('#views').classList.contains('open')) { e.stopPropagation(); views(false); $('#vbtn').focus(); } }, true);
 $('.brand').onclick = () => { if (!S.year) return; S.year = null; if (CHARTS[view]) mount(); };
 
 /* A tap on any label, such as "Strong", says what it means. */
@@ -49,6 +53,7 @@ function mount() {
   if (ready) { api = EARLY; api.pick = openPerson; } else { $('#zoom .fit').textContent = ['tree', 'fan'].includes(view) ? (ROOT === READER ? 'Back to you' : 'Back to ' + YOU) : 'Show all'; api = CHARTS[view](box, openPerson, openPlace); } // after the controls, so the drawing knows how much room is left
   EARLY = null;
   $$('[data-all]', foot).forEach(b => b.onclick = () => { S.all = !!b.dataset.all; remount(); });
+  $('#grp')?.addEventListener('pick', e => { setGroup(e.detail || null); remount(); $('#grp').focus({ preventScroll: true }); });
   if ($('#mb')) $('#mb').onchange = e => { S.maybe = e.target.checked; remount(); $('#mb').focus(); };
   $$('.clr', foot).forEach(b => b.onclick = () => { setGroup(null); remount(); });
   if ($('#go')) { $('#go').onclick = () => timer ? stop() : play(); $('#yrs').oninput = e => { stop(); year(+e.target.value); }; $('#ally').onclick = () => { stop(); year(NOW); rolling(false); $('#go').focus(); }; $('#yr').onclick = () => { if (!phone() && !$('.play').classList.contains('on')) $('#go').click(); }; if (S.year) { rolling(true); year(S.year); } } else S.year = null;
@@ -92,12 +97,12 @@ function route(e) {
   let [, v, id, id2] = location.hash.split('/'); v = OLD[v] || v; asking = null; panel.classList.remove('half'); if ((!CHARTS[v] && !PAGES[v]) || OFF.has(v)) v = 'family';
   // Stories, records and the map arrive just after the family does. A page that needs them waits for them.
   if (v === 'places' ? !window.OUTLINES || !F.log : !CHARTS[v] && !F.log) { waiting = () => route(e); if (v === 'places') { fetched('more.js'); fetched('map.js'); } return; } waiting = null; pouring = null; drop();
-  const bars = navHtml(v); for (const k in bars) if (menus !== v) $('#' + k).innerHTML = bars[k]; menus = v; if ($('#dock button')) $('#dock button').onclick = more; requestAnimationFrame(() => { const here = $('#views [aria-current]'), row = here?.parentElement; if (row) row.scrollLeft = here.offsetLeft - row.offsetLeft - 60; }); // large words make this row slide
+  const bars = navHtml(v); for (const k in bars) if (menus !== v) $('#' + k).innerHTML = bars[k]; menus = v; views(false); requestAnimationFrame(() => { const here = $('#views [aria-current]'), row = here?.parentElement; if (row) row.scrollLeft = here.offsetLeft - row.offsetLeft - 60; }); // large words make this row slide
   const isChart = !!CHARTS[v]; document.body.classList.toggle('charting', isChart); isChart ? box.setAttribute('role', 'main') : box.removeAttribute('role'); document.body.dataset.view = v;
   if (isChart) {
     main.innerHTML = ''; if (view !== v) { view = v; if (!phone()) foot.classList.remove('open'); mount(); }
     if (id?.startsWith('@') && MAPPED(id.slice(1))) { api.showPlace?.(id.slice(1)); openPlace([id.slice(1)]); }
-    else if (P.has(id)) { const p = P.get(id); const q = P.get(id2), hidden = x => x && !shown(x); if (hidden(p) || hidden(q)) { const both = [p, q].filter(Boolean); setGroup(null); S.all = S.all || both.some(x => ['sibling', 'cousin', 'child', 'spouse'].includes(role(x))); S.maybe = S.maybe || both.some(x => role(x) === 'possible'); mount(); }
+    else if (P.has(id)) { const p = P.get(id); const q = P.get(id2), hidden = x => x && !allowed(x); if (hidden(p) || hidden(q)) { const both = [p, q].filter(Boolean); setGroup(null); S.all = S.all || both.some(x => ['sibling', 'cousin', 'child', 'spouse'].includes(role(x))); S.maybe = S.maybe || both.some(x => role(x) === 'possible'); mount(); }
       if (id2 === 'with') compare(p); else if (q && q !== p) joined(p, q); else { const drawn = !!api.trace && !phone(); show(personPanel(p, drawn), p.name); panel.classList.toggle('half', !!api.trace); if (drawn) api.settled = () => leftOut(p); if (api.trace) api.trace(p, closeFamily(p).map(([b, word]) => ({ a: p, b, word, conf: word.startsWith('possible') ? 'Possible' : b.asKin || b.link })), () => api?.settled?.()); else api.focus(id); } }
     else hide();
     document.title = (P.get(id)?.name || BLURB[v][0]) + ' | ' + SITE;

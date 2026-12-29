@@ -82,7 +82,7 @@ function ringModel() {
   }
   for (const l of lines) if (l.q) { l.b = l.q.at; delete l.q; }
   const label = 'Family chart. ' + (ROOT === READER ? 'You are' : ROOT.name + ' is') + ' in the centre and each ring outwards is one generation back.' + (L.below.length ? ' Children are below.' : '') + ' Use the arrow keys to move between people and Enter to open one.';
-  return ringBounds({ dots, lines, R, deep: L.deep, group: !!GROUP_ID, root: ROOT.id, below, label, named: dots.filter(d => d.text).length });
+  return ringBounds({ dots, lines, R, deep: L.deep, group: !!GROUP_ID, root: ROOT.id, below, label, sides: L.all.filter(t => LINES[t.p.line] && (t.g === 3 || t.g === 2 && !t.up.length)).map(t => [tone(t.p.line), sideOf(t.p.line), +turn(t.a).toFixed(4)]), named: dots.filter(d => d.text).length });
 }
 /* What has been worked out is kept, so going back to a chart does not work it all out again. */
 const MODELS = new Map(), kept = (kind, make) => { const k = [kind, S.all, S.maybe, S.group, innerWidth, innerHeight].join('|'); if (!MODELS.has(k)) { if (MODELS.size > 24) MODELS.clear(); MODELS.set(k, make()); } return MODELS.get(k); };
@@ -98,24 +98,25 @@ function timeModel(b0) {
   // Close family brings a husband or wife and children along: brothers and sisters, aunts and uncles, and the person in the middle.
   const along = (s, g) => (g > 2 ? [] : [...wedTo(s), ...under(s).flatMap(c => [c, ...along(c, g)])]).filter(shown);
   const put = (s, t) => rows.push({ p: s, g: t.g + (t.g < 3 ? 1 : 2), maybe: t.maybe, sib: 1 });
-  (function walk(t) { if (!t || first.get(t.p.id) !== t) return; const [f, m] = [t.up.find(x => x.n % 2 === 0), t.up.find(x => x.n % 2)], sibs = once(t.sibs.flatMap(s => [s, ...along(s, t.g)])), own = t.g === 1 ? once(along(t.p, 1)) : [], half = Math.ceil(sibs.length / 2);
-    walk(f); sibs.slice(0, half).forEach(s => put(s, t)); rows.push({ p: t.p, g: t.g, maybe: t.maybe, t }); own.forEach(s => put(s, t)); sibs.slice(half).forEach(s => put(s, t)); walk(m); })(L.top);
+  const heads = []; // a gap and a name above each side of the family
+  (function walk(t) { if (!t || first.get(t.p.id) !== t) return; if (LINES[t.p.line] && (t.g === 3 || t.g === 2 && !t.up.length)) heads.push([rows.length, t.p.line]); const [f, m] = [t.up.find(x => x.n % 2 === 0), t.up.find(x => x.n % 2)], sibs = once(t.sibs.flatMap(s => [s, ...along(s, t.g)])), own = t.g === 1 ? once(along(t.p, 1)) : [], half = Math.ceil(sibs.length / 2);
+    walk(f); if (t.g === 1) heads.push([rows.length, null]); sibs.slice(0, half).forEach(s => put(s, t)); rows.push({ p: t.p, g: t.g, maybe: t.maybe, t }); own.forEach(s => put(s, t)); sibs.slice(half).forEach(s => put(s, t)); walk(m); })(L.top);
   rows.forEach((r, i) => rowOf.set(r.p.id, i));
   const dated = rows.filter(r => LIFE.get(r.p.id)), lo = Math.floor(Math.min(...dated.map(r => LIFE.get(r.p.id).a)) / 50) * 50, hi = NOW + 4, wide = innerWidth > 900;
-  const H = Math.max(520, b0.height - 110), X = y => (y - lo) * (1000 / (hi - lo)), k = 1000 / Math.max(300, b0.width - (wide ? 300 : 40)), step = H * k / rows.length, Y = i => i * step, thick = Math.min(7, Math.max(1.2, step * .55));
+  const H = Math.max(520, b0.height - (innerWidth > 900 ? 144 : 110)), X = y => (y - lo) * (1000 / (hi - lo)), k = 1000 / Math.max(300, b0.width - (wide ? 300 : 40)), gap = 34 * REM * 1000 / Math.max(180, b0.width - (wide ? 255 : 186)), step = Math.max(H * k - gap * heads.length, H * k * .4) / rows.length, Y = i => i * step + heads.filter(h => h[0] <= i).reduce((s, h) => s + (h[1] ? gap : gap / 3), 0), thick = Math.min(7, Math.max(1.2, step * .55));
   const bars = [], ties = [], items = [];
   rows.forEach((r, i) => { const l = LIFE.get(r.p.id); if (!l) return; const x = X(l.a), e = Math.max(X(l.b), x + 3);
     bars.push({ id: r.p.id, x, e, y: Y(i), f: flags(r.p, r.maybe) + (r.sib ? SIB : 0), c: shade(r.p), w: +(r.g < 4 ? Math.max(thick, 4) : thick).toFixed(2) });
     items.push({ p: r.p, g: r.g, x: e, y: Y(i), r: 3, text: r.p.short || r.p.name, sub: null });
     for (const q of r.t?.up || []) if (LIFE.get(q.p.id)) ties.push({ x: n1(x), a: n1(Y(i)), b: n1(Y(rowOf.get(q.p.id))), c: shade(q.p) }); });
-  items.sort((a, b) => a.g - b.g); return { bars, ties, items, hidden: rows.length - dated.length, lo, hi, H, k, thick, wide, X, met: new Set(bars.map(b => b.id)) };
+  items.sort((a, b) => a.g - b.g); return { bars, ties, items, sides: heads.map(([i, l], j) => l && { side: tone(l), text: sideOf(l), pin: true, at: [[0, Y(i) - Math.max(step / 2, 3 * k) - gap * .42]] }).filter(Boolean), hidden: rows.length - dated.length, lo, hi, H, k, thick, wide, X, met: new Set(bars.map(b => b.id)) };
 }
 const timeFor = b => kept('time' + Math.round(b.width) + 'x' + Math.round(b.height), () => timeModel(b));
 function time(box, open) {
-  const b0 = box.getBoundingClientRect(), { bars, ties, items, hidden, lo, hi, H, k, thick, wide, X, met } = timeFor(b0);
+  const b0 = box.getBoundingClientRect(), { bars, ties, items, sides, hidden, lo, hi, H, k, thick, wide, X, met } = timeFor(b0);
   box.innerHTML = '<canvas class="sheet"></canvas><svg class="art" tabindex="0" role="application" aria-label="Lifelines. One line for each life, from birth to death. Use the up and down arrow keys to move between people and Enter to open one."><g class="lbs"></g></svg><p class="sr" aria-live="polite"></p><div class="axis" aria-hidden="true"></div>' + (hidden ? '<p class="aside">' + hidden + (hidden === 1 ? ' person' : ' people') + ' without dates ' + (hidden === 1 ? 'is' : 'are') + ' not shown.</p>' : '');
   const svg = $('svg', box), axis = $('.axis', box), lbs = $('.lbs', box), page = layer($('canvas', box), 'time0'); let hot = null, over = null, on = null, view, said = '', scale = '', years = [];
-  const label = () => { if (!view) return; const h = items.find(i => i.p.id === (hot || on)), o = on && items.find(i => i.p.id === on), t = names(h ? [{ ...h, g: h === o ? 1 : h.g, force: true, sub: shortYears(h.p.years) }, ...(o && o !== h ? [o] : []), ...items.filter(i => i !== h && i !== o)] : items, view, { side: 'end', always: items.length < 80 ? 99 : 3, edge: view.w - (wide && on ? 440 : 4) }); if (t !== said) { said = t; lbs.innerHTML = t; } };
+  const label = () => { if (!view) return; const h = items.find(i => i.p.id === (hot || on)), o = on && items.find(i => i.p.id === on), t = names(h ? [{ ...h, g: h === o ? 1 : h.g, force: true, sub: shortYears(h.p.years) }, ...(o && o !== h ? [o] : []), ...items.filter(i => i !== h && i !== o)] : items, view, { words: sides, side: 'end', always: items.length < 80 ? 99 : 3, edge: view.w - (wide && on ? 440 : 4) }); if (t !== said) { said = t; lbs.innerHTML = t; } };
   const paint = moved => { const l = years; if (view) page.paint(view, moved, (x, part) => draw(x, part, l)); };
   const draw = (x, { v: { u }, x0, y0, x1, y1 }, years) => { x0 -= 2 * u; y0 -= 2 * u; x1 += 2 * u; y1 += 2 * u;
     x.fillStyle = ink('band'); for (const [a, b] of F.meta.bands || []) x.fillRect(X(a), y0, X(b) - X(a), y1 - y0);
@@ -128,7 +129,7 @@ function time(box, open) {
     const px = 1000 / (hi - lo) / v.u, every = [10, 20, 50, 100, 200, 250, 500].find(s => s * px > 46) || 500; let a = ''; years = [];
     for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) { const x = (X(y) - v.x0) / v.u; if (x < 0 || x > v.w) continue; years.push(y); a += '<span style="left:' + x.toFixed(1) + 'px">' + y + '</span>'; }
     paint(v.zoomed ? 'zoom' : 'slide'); label(); if (a !== scale) { scale = a; axis.innerHTML = a; } } });
-  st.fit([0, 0, 1000, H * k], wide ? [20, 215, 100 + (REM - 1) * 74, 40] : [20, 172, 100 + (REM - 1) * 30, 14]);
+  st.fit([0, 0, 1000, H * k], wide ? [52, 215, 92 + (REM - 1) * 74, 40] : [20, 172, 100 + (REM - 1) * 30, 14]);
   // With the keyboard, the arrows go down the lines in the order they are drawn.
   svg.onkeydown = e => { const k = e.key, at = bars.indexOf(over) < 0 ? bars.findIndex(b => b.id === (on || ROOT.id)) : bars.indexOf(over); if (k === 'Enter' && over) return open(over.id); if (k !== 'ArrowUp' && k !== 'ArrowDown') return;
     e.preventDefault(); const b = bars[over || on ? Math.min(bars.length - 1, Math.max(0, at + (k === 'ArrowDown' ? 1 : -1))) : Math.max(0, at)], p = P.get(b.id); over = b; hot = b.id; $('.sr', box).textContent = (p.short || p.name) + ', ' + shortYears(p.years) + '. ' + relates(p); paint(); label(); reveal(b); };

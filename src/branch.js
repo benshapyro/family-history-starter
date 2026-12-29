@@ -63,7 +63,7 @@ function tree(box, open) {
     box.innerHTML = '<svg class="art cards" role="group" aria-label="Family tree, starting from ' + esc(top.p.name) + '"><g>' + ties + '</g><g>' + gone.map(g => '<text class="gone" x="' + (g.x + 8) + '" y="' + (g.y + 4.9) + '" font-size="' + T + '">' + (small ? 'Not found' : g.k + ' not found yet') + '</text>').join('') + cards + '</g><g>' + list + '</g></svg>' + trail(way);
     svg = $('svg', box); map = new Map([...kinCards, ...all.map(t => [t.p.id, t])]); kit.wire(); tally(all);
     st = stage(svg, { names: true, pick: '[data-n],[data-p]', onPick: el => el.dataset.n ? kit.go(+el.dataset.n) : open(el.dataset.p), near: .3, far: 1.15 });
-    const b = svg.getBoundingClientRect(), top0 = small && way.length < 2 ? 24 : 58, low = 24, long = W + tail, u = Math.max(long / (b.width - (small ? 20 : 60)), (H - head) / (b.height - top0 - low), 1), least = 1; st.fit([0, head, long, H], [top0, small ? 6 : 30, low, small ? 10 : 30]);
+    const b = svg.getBoundingClientRect(), top0 = small && way.length < 2 ? 24 : 58, low = small ? 24 : 84, long = W + tail, u = Math.max(long / (b.width - (small ? 20 : 60)), (H - head) / (b.height - top0 - low), 1), least = 1; st.fit([0, head, long, H], [top0, small ? 6 : 30, low, small ? 10 : 30]);
     // Text stays readable. A tree taller than the window opens in the middle and can be dragged.
     // On a wide screen the buttons are along the top. A tree too tall for the window opens just under them, and runs off the bottom, so no name is behind a button.
     let mid = top.y - (small ? 0 : 16);

@@ -16,7 +16,9 @@ node scripts/build.mjs
 
 Open `site/index.html` in your browser.
 
-You will see a family spreading out from the person in the middle, one ring for each generation. Click anyone for a small card, or open their full page. There is also a tree, a fan chart, a line for each life, a map that plays through the years, the records behind it all, and short stories. Links that nobody has proved are dotted.
+You will see a family spreading out from the person in the middle, one ring for each generation. Click anyone for a small card, or open their full page: the main moments of their life in order, with the photos and papers that go with each one. There is also a tree, a fan chart, a line for each life, a map that plays through the years, the records behind it all, and short stories. Search finds any person, place, story or record. Links that nobody has proved are dotted.
+
+The round button at the top right opens your own page and the research notes: how sure each link is, what to look for next, and what has been searched already.
 
 ## Start your own
 

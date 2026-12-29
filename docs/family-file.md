@@ -45,6 +45,7 @@ Ids and keys use plain letters, numbers and `_`.
 | `link` | How sure it is that this person belongs, for anyone who is nobody's parent here, such as a husband or a wife. For the others it is worked out |
 | `bio` | One or two sentences about who they were |
 | `card` | A shorter version for the small card, if `bio` is over 40 words |
+| `top` | The picture for the top of their page, as a key from `pictures`. Without it, the site picks one: a photo of them if there is one |
 | `facts` | See below |
 | `open` | Questions still to answer, as a list of sentences |
 | `times` | What life was like: a list of `{ "text", "src" }` from a book about the place or the trade |
@@ -58,7 +59,7 @@ Ids and keys use plain letters, numbers and `_`.
 - `date`: as people write it. "1890", "3 May 1890", "about 1890", "before 1901", "after 1911" and "between 1880 and 1885" all work. Leave it out if there is none.
 - `place`: a key from `places`.
 - `conf`: **Confirmed**, **Strong**, **Possible** or **Unconfirmed**. The family-research skill says which to use for a record and for a memory.
-- `src`: a list of keys from `sources`. Every fact needs one.
+- `src`: a list of keys from `sources`. Every fact needs one. Give a fact and its record the same source, and the record appears beside that moment on the person's page.
 
 ## places
 
@@ -97,6 +98,7 @@ Write `cite` so that someone else could find it again.
 - `lic`: the licence. For a photo the family owns, write `Kept here for the family`. Otherwise give the page it came from in `url`. CC BY pictures also need `by`, and `lurl` with a link to the licence.
 - `ai`: `true` for a picture made by AI. The site puts "AI picture, not a real likeness" in front of its title and caption.
 - `of`: a list of the people the photo actually shows. `people` is wider: whose pages it belongs on.
+- `place`: a key from `places`. On a person's page the picture then sits beside what happened to them there. A photo of the person goes by the year in its `title`, so put the year in if you know it.
 - `pos`: which height of the picture to keep when it is cropped, from 0 (top) to 100.
 
 ## chapters (the Stories page)
@@ -112,8 +114,8 @@ Write `cite` so that someone else could find it again.
 
 ## The rest
 
-- `lines`: the branches and their names, worked out from the four grandparents. To choose your own: `[{ "from": "mary", "title": "The Cork family", "colour": "#3f5fa8" }]`.
-- `groups`: `[{ "id": "sea", "title": "Went to sea", "head": "Work", "people": ["john"] }]`.
+- `lines`: the branches and their names, worked out from the four grandparents. To choose your own: `[{ "from": "mary", "title": "The Cork family", "colour": "#094bae" }]`.
+- `groups`: `[{ "id": "sea", "title": "Went to sea", "head": "Work", "people": ["john"] }]`. Readers find them under Options, in "Pick out a group".
 - `next`: what to do next: `{ "kind", "title", "text", "cost" }`.
 - `log`: searches tried: `{ "family", "search", "result", "date", "note" }`.
 
@@ -126,7 +128,7 @@ Write `cite` so that someone else could find it again.
   "title": "Our family history",
   "colours": {
     "paper": "#ffffff", "ink": "#1c1c1a", "soft": "#62625d", "rule": "#e3e3de", "wash": "#f6f6f4",
-    "families": ["#3f5fa8", "#96508a", "#1f7f78", "#b8602c"]
+    "families": ["#094bae", "#04a19b", "#6d0b47", "#b35713"]
   },
   "fonts": { "body": "Georgia, serif", "headings": "", "files": { "My Font": "fonts/my-font.woff2" } },
   "pages": { "fan": false },
@@ -141,6 +143,6 @@ Write `cite` so that someone else could find it again.
 - The build warns you about text, labels, buttons, map colours or family colours that would be hard to see.
 - `files` gives a font of your own, kept in `family/fonts/`. Then name it in `body` or `headings`.
 - `pages`: `tree`, `fan`, `time`, `places`, `records`, `stories` and `research` can be switched off with `false`.
-- `showPossible`: `true` draws possible parents, dotted, as soon as the charts open. `false` keeps them hidden until someone picks "Show possible links" in the menu. Without it, they are drawn from the start only when most of the tree is unproven.
+- `showPossible`: `true` draws possible parents, dotted, as soon as the charts open. `false` keeps them hidden until someone ticks "Show possible links" under Options. Without it, they are drawn from the start only when most of the tree is unproven.
 - `possibleInTree`: `true` lets a parent graded Possible stand in `father` or `mother`. They are always drawn, dotted and labelled, and never count as proven. They still need `proof`. Those in `maybe` stay outside the main tree as before.
 - `timelineBands`: years to shade behind the lifelines.
