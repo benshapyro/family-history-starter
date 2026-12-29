@@ -1,11 +1,11 @@
 ---
 name: family-site
-description: Build, check, restyle and write for the family's private website. Use when showing the site, changing its title, colours, fonts or pages, adding pictures, recordings or stories, fixing how something looks, or before sharing it with relatives.
+description: Build, check, restyle and write for the family's private website. Use when showing the site, changing its title, colours, fonts or pages, adding pictures, recordings or stories, or fixing how something looks.
 ---
 
 # The family's website
 
-The design is already made. Your work is to fill it with their family and keep it true. Change the code only when they ask for something the settings and the family file cannot do.
+The starter comes with a finished design, so you can begin by filling it with their family. The look is theirs to change, as little or as much as they like.
 
 ## Build and look
 
@@ -20,27 +20,29 @@ Pages with nothing in them stay hidden until there is something to show.
 
 ## Make it theirs
 
-`family/settings.json` holds the title, colours, fonts and which pages show. `docs/family-file.md` lists every setting. If it is still called "Our family history", suggest a title of their own and let them change it. If they want another look, show two or three real versions of the site with different settings, and let them choose. Plain backgrounds, simple type and space make old papers stand out. Avoid fake parchment.
+`family/settings.json` holds the title, colours, fonts and which pages show. `docs/family-file.md` lists every setting. If it is still called "Our family history", suggest a title of their own and let them change it. If they want another look, show two or three real versions of the site, and let them choose.
+
+Bigger changes are welcome: a new layout, another kind of page, a different feel altogether. Try the settings first, because an update keeps those. For the rest, change `src/`, and tell them that an update replaces changed code, so it would have to be put back. Whatever it looks like, keep it easy to read on a phone, and keep a doubtful link looking different from a proven one, with its label.
 
 ## Write about lives
 
 - `bio` is one or two sentences about who the person was. Facts and sources are shown separately, so do not repeat dates in it. If it runs over 40 words, add a short `card` for the small card beside the charts.
 - Write to the person in the middle: "your grandmother". The site changes the words when someone else is looking.
 - A story in `chapters` is a few short paragraphs in plain words. Lead with what happened. Link people with `[[id|the words to show]]`. End with a paragraph that starts "How sure is this?" and separates what records show from what the family remembers.
-- Leave out private matters, such as an adoption or an estrangement, unless they have said they want them on the site. **family-research** has the rule.
 - Never write a thought, a feeling or a line of speech that no source gives.
 
 ## Pictures and recordings
 
 - The family's own photos and papers matter most. Copy them in and leave the originals alone.
 - For a place or an object, use a picture that is public domain or CC0, or CC BY with the maker's name. Say what it shows, and say that it is not the family's.
+- If they want an AI portrait, add it with `"ai": true` and `"lic": "Made for this family with AI"`. The site then labels it. Do not use it as evidence of what someone looked like. Ask before you send a photo of a living person to another service.
 - iPhone photos in HEIC need a JPEG copy. On a Mac: `sips -s format jpeg photo.heic --out photo.jpg`.
 - Before you add a scan, look for details of living people in it.
 
 ## Before anyone else sees it
 
-The site is for this computer. If they want to share a copy, tell them first what would be visible: living people, addresses in letters, and the place a phone photo was taken, which is stored inside the picture file. Make the shared version from a separate copy of the `family/` folder with those taken out, build it with `node scripts/build.mjs COPY_OF_FAMILY OUTPUT_FOLDER`, and search the result for the names you removed. Do not put it online unless they ask, and explain who could open it.
+The site is for this computer. To send a copy or put it online, follow "Let relatives see it" in **family-setup**.
 
 ## If you change the code
 
-The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, and `src/pages.js` and `src/library.js` make the pages. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.
+The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, and `src/pages.js` and `src/library.js` make the pages. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards, and note the change in `family/notes.md`. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.

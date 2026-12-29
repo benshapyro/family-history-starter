@@ -34,7 +34,7 @@ const address = (from, as = READER) => { const q = [as !== KEEPER && 'as=' + as.
 
 const color = p => p === ROOT || p === READER ? 'var(--ink)' : 'var(--' + tone(p.line) + ')';
 const dot = l => '<span class="dot" style="background:var(--' + tone(l) + ')"></span>';
-const MEANS = { Confirmed: 'shown by records, or known first-hand by close family', Strong: 'the records or a close relative’s own account fit well, with final proof still to come', Possible: 'a good lead, kept out of the main tree', Unconfirmed: 'from the family, with no record yet' };
+const MEANS = { Confirmed: 'shown by records, or known first-hand by close family', Strong: 'the records or a close relative’s own account fit well, with final proof still to come', Possible: 'a good lead that is not proven yet', Unconfirmed: 'from the family, with no record yet' };
 const badge = c => '<span class="badge ' + c + '" title="' + c + ': ' + MEANS[c] + '">' + c + '</span>';
 const link = p => '<a href="#/person/' + p.id + '">' + esc(p.name) + '</a>';
 const place = k => k ? F.places[k].name : '';
@@ -51,6 +51,8 @@ for (const p of F.people) for (const k of ['father', 'mother']) if (!p[k] && p.m
 const SIBS = new Map(), siblings = p => { let l = SIBS.get(p.id); if (!l) SIBS.set(p.id, l = [...new Set(['father', 'mother'].flatMap(k => { const id = p[k] || p.maybe?.[k]; return [...(KIDS.get(id) || []), ...(MAYBE_KIDS.get(id) || [])]; }))].filter(x => x !== p)); return l; };
 /* Brother or sister only if a possible link holds. */
 const unsure = (a, b) => !(a.father && a.father === b.father) && !(a.mother && a.mother === b.mother);
+/* A possible parent that the family chose to keep in the main tree ("possibleInTree" in the settings). It is drawn without being asked for, and is a possible link in every other way. */
+const keeps = (p, k) => !p[k] && !!p.kept?.includes(k);
 const childOf = (p, a) => !!a && (p.father === a.id || p.mother === a.id || (!p.father && p.maybe?.father === a.id) || (!p.mother && p.maybe?.mother === a.id)), genOf = n => Math.floor(Math.log2(n)) + 1;
 
 /* The tree as it looks from one person: every place an ancestor holds, and what everyone else is to them. */
@@ -58,12 +60,12 @@ function treeFrom(top) {
   /* 1 is the person in the middle, a father is 2n and a mother 2n + 1. In small villages one couple can hold two places.
      A place reached through a possible parent is marked "maybe". */
   const SPOTS = new Map();
-  (function walk(p, n, maybe) {
+  (function walk(p, n, maybe, away) {
     if (!p) return;
     if (!SPOTS.has(p.id)) SPOTS.set(p.id, []);
-    SPOTS.get(p.id).push({ n, maybe });
-    for (const [k, m] of [['father', 2 * n], ['mother', 2 * n + 1]]) walk(P.get(p[k] || p.maybe?.[k]), m, maybe || (!p[k] && !!p.maybe?.[k]));
-  })(top, 1, false);
+    SPOTS.get(p.id).push({ n, maybe, away }); // away: only there through a possible link that is kept out of the main tree
+    for (const [k, m] of [['father', 2 * n], ['mother', 2 * n + 1]]) walk(P.get(p[k] || p.maybe?.[k]), m, maybe || (!p[k] && !!p.maybe?.[k]), away || (!p[k] && !keeps(p, k)));
+  })(top, 1, false, false);
   const SPOT = new Map([...SPOTS].map(([id, l]) => [id, l.reduce((a, b) => !a || a.maybe > b.maybe || (a.maybe === b.maybe && b.n < a.n) ? b : a, null)])), spot = p => SPOT.get(p.id) || null;
   /* ROLE is one of: root, ancestor, possible, sibling (of the person in the middle or of an ancestor), child (or grandchild, of the person in the middle),
      cousin (a child or grandchild of a sibling) and spouse. ANCHOR is the person they are drawn beside. */
@@ -84,11 +86,14 @@ function treeFrom(top) {
   const gen = p => { const s = spot(p), a = ANCHOR.get(p.id); return s ? genOf(s.n) : a ? gen(a) - (childOf(p, a) ? 1 : 0) : 1; };
   /* The way from an ancestor out to someone beside the main line: their brother or sister, then any children, then a husband or wife. */
   const aside = p => { const out = []; while (p && !spot(p)) { out.unshift(p); p = ANCHOR.get(p.id); } return { base: p, out }; };
-  return { top, SPOTS, spot, ROLE, ANCHOR, role: p => ROLE.get(p.id), gen, aside };
+  /* Whether someone belongs in the main tree: nothing on the way to them is a possible link that is kept out of it. */
+  const same = (a, b) => ['father', 'mother'].some(k => { const x = a[k] || (keeps(a, k) && a.maybe[k]), y = b[k] || (keeps(b, k) && b.maybe[k]); return x && x === y; }), under = (c, a) => ['father', 'mother'].some(k => (c[k] || (keeps(c, k) && c.maybe[k])) === a.id);
+  const inTree = p => { if (spot(p)) return SPOTS.get(p.id).some(s => !s.away); const a = ANCHOR.get(p.id); return !!a && inTree(a) && (under(p, a) || same(p, a) || (p.spouse || []).includes(a.id)); };
+  return { top, SPOTS, spot, ROLE, ANCHOR, role: p => ROLE.get(p.id), gen, aside, inTree };
 }
 /* The keeper's tree settles grades and guessed dates, so that they never depend on who is looking. MINE is the reader's own, for the words. */
 const KEPT = treeFrom(KEEPER), MINE = READER === KEEPER ? KEPT : treeFrom(READER), SHOWN = ROOT === READER ? MINE : ROOT === KEEPER ? KEPT : treeFrom(ROOT);
-const { SPOTS, spot, ROLE, ANCHOR, role, gen, aside } = SHOWN;
+const { SPOTS, spot, ROLE, ANCHOR, role, gen, aside, inTree } = SHOWN;
 
 /* A proven ancestor's label is the grade of the link to their own child, so the two can never disagree. */
 const gradeOf = (child, k) => child[k] ? child[k + 'Link'] || child.parentLink || P.get(child[k]).link : 'Possible';
@@ -106,6 +111,8 @@ const GENERATION = g => g < 0 ? (g < -1 ? 'Great-grandchildren' : 'Grandchildren
 /* How any two people are related: by birth if they share an ancestor, otherwise through marriages. Used by the Family and Tree views. */
 const bySex = (p, m, f, u) => ({ m, f }[sex(p)] || u), NTH = ['', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const parentsOf = (p, maybe) => ['father', 'mother'].map(k => [k, P.get(p[k] || (maybe && p.maybe?.[k]) || '')]).filter(x => x[1]);
+/* The parents to draw now: those in the main tree, and the rest if possible links are showing. */
+const parentsNow = p => ['father', 'mother'].map(k => [k, P.get(p[k] || ((S.maybe || keeps(p, k)) && p.maybe?.[k]) || '')]).filter(x => x[1]);
 const wedded = p => [...new Set([...(p.spouse || []), ...(KIDS.get(p.id) || []).flatMap(c => [c.father, c.mother])])].map(k => P.get(k)).filter(x => x && x !== p);
 /* What someone is called: "up" steps from the first person to the ancestor they share, then "down" steps to the second. */
 function kinWord(up, down, p, half) {
@@ -172,7 +179,7 @@ function kin(a, b) {
   return done(B + was + text + '.', steps);
 }
 /* Someone's closest family, each with the word for them. */
-const closeFamily = p => [...parentsOf(p, S.maybe).map(([k, x]) => [x, p[k] ? k : 'possible ' + k]), ...(p.spouse || []).map(k => P.get(k)).filter(Boolean).map(x => [x, wife(x)]), ...siblings(p).filter(x => S.maybe || !unsure(p, x)).map(x => [x, (unsure(p, x) ? 'possible ' : '') + kinWord(1, 1, x, !!(p.father && p.mother && x.father && x.mother && (p.father !== x.father || p.mother !== x.mother)))]), ...(KIDS.get(p.id) || []).map(x => [x, kinWord(0, 1, x)]), ...(S.maybe && MAYBE_KIDS.get(p.id) || []).map(x => [x, 'possible ' + kinWord(0, 1, x)])];
+const closeFamily = p => [...parentsNow(p).map(([k, x]) => [x, p[k] ? k : 'possible ' + k]), ...(p.spouse || []).map(k => P.get(k)).filter(Boolean).map(x => [x, wife(x)]), ...siblings(p).filter(x => S.maybe || !unsure(p, x) || parentsNow(p).some(([k, q]) => parentsNow(x).some(([j, r]) => j === k && r === q))).map(x => [x, (unsure(p, x) ? 'possible ' : '') + kinWord(1, 1, x, !!(p.father && p.mother && x.father && x.mother && (p.father !== x.father || p.mother !== x.mother)))]), ...(KIDS.get(p.id) || []).map(x => [x, kinWord(0, 1, x)]), ...(MAYBE_KIDS.get(p.id) || []).filter(x => parentsNow(x).some(([, q]) => q === p)).map(x => [x, 'possible ' + kinWord(0, 1, x)])];
 
 /* Birth and death years, with flags for the ends that no record gives. */
 const life = p => {
@@ -211,7 +218,7 @@ const GROUPS = [...(F.groups || []), ...REGIONS];
 const lineDown = p => { const out = []; for (const s of SPOTS.get(aside(p).base?.id) || []) for (let n = s.n; n >= 1; n = Math.floor(n / 2)) out.push(n); return out; };
 let GROUP_N = null, GROUP_ID = null;
 function setGroup(id) { S.group = id; const g = GROUPS.find(x => x.id === id); GROUP_ID = g && new Set(g.people); GROUP_N = g && new Set(g.people.flatMap(k => lineDown(P.get(k)))); }
-const allowed = p => { const r = role(p); return !!r && (r !== 'possible' || S.maybe) && (S.all || r === 'root' || !!spot(p)); };
+const allowed = p => { const r = role(p); return !!r && (r !== 'possible' || S.maybe || inTree(p)) && (S.all || r === 'root' || !!spot(p)); };
 const inGroup = p => !GROUP_ID || GROUP_ID.has(p.id) || (SPOTS.get(p.id) || []).some(s => GROUP_N.has(s.n));
 const shown = p => allowed(p) && inGroup(p);
 const count = v => F.people.filter(p => shown(p) && (v !== 'fan' || spot(p))).length;

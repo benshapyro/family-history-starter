@@ -1,0 +1,4 @@
+#!/bin/sh
+# Passes on to the hook this computer already had, if there is one. See "theirs".
+name=${0##*/}; . "${0%/*}/theirs"
+[ -z "$theirs" ] || exec "$theirs" "$@"

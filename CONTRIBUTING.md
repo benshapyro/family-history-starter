@@ -6,7 +6,7 @@ Thank you. This guide is written for the AI agent that does the work, and for th
 
 ## For the agent
 
-1. **Never work from the family's own folder.** Do not add a remote to it, push from it, or copy files out of it.
+1. **Never work from the family's own folder.** Do not send a fix from it, or copy files out of it.
 2. **Take a fresh copy** of the public project, in a different folder. Use a copy that has never held a family.
 3. **Show the problem with the example family.** Run `node scripts/build.mjs` in the clean copy and make the bug happen there. If it needs something the example does not have, add an invented case to `tests/families/`. Never use the person's data with the names changed, because dates, places and the shape of a family can still give it away.
 4. **Make the change again by hand.** Only the code, and only what the fix needs. Write the comments and the commit message about the problem in general: "Long surnames overlap in the fan chart".

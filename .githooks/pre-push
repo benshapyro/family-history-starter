@@ -1,0 +1,8 @@
+#!/bin/sh
+# Stops a family being pushed to a place that strangers can see. Then runs the hook this computer already had, if there is one.
+name=pre-push; here=${0%/*}; . "$here/theirs"
+sent=$(cat); sent() { [ -z "$sent" ] || printf '%s\n' "$sent"; }
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+command -v node >/dev/null || { echo "STOPPED. Nothing was sent. Node.js was not found, so this could not check that the place is private." >&2; exit 1; }
+sent | node "$here/../scripts/push-guard.mjs" "$@" || exit 1
+[ -z "$theirs" ] || sent | "$theirs" "$@"

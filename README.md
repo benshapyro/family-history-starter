@@ -32,7 +32,7 @@ Already have a tree on Ancestry, MyHeritage or somewhere else? Export it as a GE
 
 ## How the research works
 
-The rules are in [AGENTS.md](AGENTS.md), and your agent reads them every time. The main ones: never invent anyone, show the evidence before adding a parent, say how sure each link is, respect each website's rules, and leave living people alone unless you ask.
+The rules are in [AGENTS.md](AGENTS.md), and your agent reads them every time. The main ones: never invent anyone, look for others who fit before accepting a name, say how sure each link is, give every fact a source, and ask before anything is paid for, sent or published. Some things are defaults you can change, such as whether a parent who is only possible may stand in the main tree.
 
 AI agents make mistakes, and a wrong grandparent makes everyone behind them wrong. Look at the records yourself.
 
@@ -40,12 +40,15 @@ AI agents make mistakes, and a wrong grandparent makes everyone behind them wron
 
 - The site makes no requests to the internet. Links to sources open only when you click them.
 - Your agent is a different matter. What you tell it, and the papers you show it, go to the company that runs it, under your agreement with them.
-- Back up `family/` yourself. Nobody else has a copy.
+- Back up `family/`. Nobody else has a copy. Ask your agent to help.
+- Setting it up switches on a check that stops git from pushing your family to a public place. It cannot stop uploads made another way.
 - Before you give the site to anyone, think about the living people in it.
 
-## Moving to a newer version
+## Backups, newer versions and sharing
 
-Download the new version into a new folder, copy your `family/` folder into it in place of the empty one, and build. If you changed the code yourself, ask your agent to compare the two first.
+Ask your agent: "back it up", "is there a newer version?" or "my cousins want to see it". It follows [the setup guide](.agents/skills/family-setup/SKILL.md), which starts with the simplest way.
+
+To update by hand, run `node scripts/update.mjs`. It lists what would change before it changes anything, makes a copy first, and never touches `family/`.
 
 ## Checking it
 

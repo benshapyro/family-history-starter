@@ -3,6 +3,9 @@ site/
 toolkit/
 node_modules/
 
+# Copies that an update makes first
+backups/
+
 # Papers nobody has sorted yet
 family/inbox/
 

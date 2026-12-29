@@ -13,7 +13,7 @@ Ask one to three questions at a time. "I don't know" is a fine answer. Start wit
 
 Ask gently, and never assume. Families include adoption, step-parents, donors, estrangement and loss. "Who did you grow up with?" and "Which grandparents do you remember?" are good questions. "Did you know both your parents?" is not. How well they knew someone only matters when you have to grade what they said, and their own words often show it already. If something sounds painful, leave it and move on. If there is more than one family, ask which they would like to start with, and look into the other only if they ask you to.
 
-**Private matters stay off the site until they say yes.** Adoption, donor conception, estrangement, a child nobody talks about, illness, prison, how someone died if it was painful: write these in `family/notes.md` only. That means no fact, note, story, source, open question or search log about them in `family.json`, because the site shows all of those. Ask whether they want it there, and in what words. Telling you is not a yes to showing it, and neither is a record that says it. If leaving it out would make the tree say something untrue, ask before you build.
+Before you add something sensitive, such as an adoption, an estrangement or a painful death, ask whether they want it on the site, and in what words. Until then keep it in `family/notes.md`, because the site shows everything in `family.json`, open questions and searches too.
 
 Then ask what is in the house: certificates, letters, photos, a tree someone made. Then ask who the oldest relatives are, because they come before any archive.
 
@@ -26,9 +26,10 @@ If they have a tree file, import it. Every link arrives as only possible, and yo
 1. Read `family/notes.md` and the `log` in `family.json`, so you do not repeat a search.
 2. Write down the question. "Who was Clara's father?" is better than "research Clara".
 3. Work out which records would answer it, who holds them and what they cost. The toolkit has guides for each country and a page on archive manners: if `toolkit/autoresearch-genealogy/` is there, start with its `archives/README.md`. To get it, run `node scripts/get-toolkit.mjs`. Without it, work from the archives' own websites.
-4. Check the website's rules before you use tools on it. If it is closed to you, write a list for the person with the exact site, spellings, years and places to type.
-5. Try other spellings, neighbouring parishes, and brothers, sisters and witnesses. They often have the record your ancestor lacks.
-6. Log the search in `log`, whatever it found.
+4. Search. FamilySearch bans scraping, so automated searching there could cost someone their account. FreeREG and FreeBMD are searched by hand. If a site won't let your tools in, give the person exactly what to type: the site, the spellings, the years and the places.
+5. Before you trust "no match", search the same collection for something you know is there. Then try other spellings, neighbouring parishes, and brothers, sisters and witnesses. They often have the record your ancestor lacks.
+6. Read the original page, not just an index or a typed copy. Keep a foreign record's own wording beside the translation. A scan, its typed copy and its translation are one source, not three.
+7. Log the search in `log`, whatever it found.
 
 ## Judge
 
@@ -38,7 +39,7 @@ For each candidate, ask: is it the right name, the right age, the right place, a
 |---|---|
 | Confirmed | A record names the relationship and nobody else fits, or the person telling you knew it first-hand |
 | Strong | Several independent records fit, rivals have been looked for and ruled out, final proof is still to come. Or a close relative's own account of their parents, passed on to you |
-| Possible | A good lead, or one of two people who fit. Goes in `maybe` with `proof`, never in `father` or `mother` |
+| Possible | A good lead, or one of two people who fit. Goes in `maybe` with `proof`, or in the tree if they have chosen that (below) |
 | Unconfirmed | The family says so, or an unchecked tree does. No record yet |
 
 ### Memories
@@ -56,6 +57,8 @@ If the relative never knew that parent, or is unsure, use Possible for the link.
 ### Before you add anyone
 
 If someone asks you to add a person that the evidence does not support, say plainly what is missing, and offer to keep them beside the tree as possible.
+
+If they still want that person in the main tree, it is their tree. Set `"possibleInTree": true` in `family/settings.json`, put the parent in `father` or `mother` with `"parentLink": "Possible"` (or `fatherLink` or `motherLink` for one of the two), and say in `proof` what would settle it. The site draws the link dotted, labels it, and never counts it as proven. Tell them so. The grade itself only changes with evidence.
 
 Show the evidence before you add a parent from beyond living memory: the record, what it says, who else it could be, and the grade you would give.
 

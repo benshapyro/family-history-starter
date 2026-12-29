@@ -1,0 +1,232 @@
+{
+ "people": [
+  {
+   "id": "a",
+   "name": "Nella Harrowgate",
+   "sex": "f",
+   "alive": true,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1980",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "father": "b",
+   "mother": "c",
+   "parentLink": "Confirmed"
+  },
+  {
+   "id": "b",
+   "name": "Piers Harrowgate",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1950",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2010",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "father": "d",
+   "parentLink": "Confirmed"
+  },
+  {
+   "id": "c",
+   "name": "Odile Marchbank",
+   "sex": "f",
+   "alive": true,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1952",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "d",
+   "name": "Lionel Harrowgate",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1920",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1990",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "father": "e",
+   "mother": "f",
+   "fatherLink": "Possible",
+   "motherLink": "Strong",
+   "spouse": []
+  },
+  {
+   "id": "e",
+   "name": "Barnaby Harrowgate",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1890",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1950",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "father": "g",
+   "parentLink": "Confirmed",
+   "proof": "Lionel’s birth certificate, if it names a father.",
+   "spouse": [
+    "f"
+   ]
+  },
+  {
+   "id": "f",
+   "name": "Winifred Sallow",
+   "sex": "f",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1893",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1960",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "maybe": {
+    "father": "h"
+   }
+  },
+  {
+   "id": "g",
+   "name": "Jethro Harrowgate",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1860",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1930",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "name": "Amos Sallow",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1865",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1940",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "proof": "A baptism that names him."
+  },
+  {
+   "id": "i",
+   "name": "Cora Harrowgate",
+   "sex": "f",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1895",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1970",
+     "conf": "Confirmed",
+     "src": [
+      "s"
+     ]
+    }
+   ],
+   "father": "g",
+   "parentLink": "Confirmed"
+  }
+ ],
+ "sources": {
+  "s": {
+   "kind": "Record",
+   "cite": "Town register. Invented for this test."
+  }
+ }
+}

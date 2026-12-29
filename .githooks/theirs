@@ -1,0 +1,6 @@
+# Git reads hooks from one folder only. This finds the hook this computer would have used without ours, such as a check for passwords, so that it still runs.
+# It needs $name, and sets $theirs to that hook, or to nothing.
+theirs=$(git config --includes --type=path --get-all core.hooksPath | grep -vx '\.githooks' | tail -n 1)
+[ -n "$theirs" ] || theirs="$(git rev-parse --git-common-dir)/hooks"
+theirs="$theirs/$name"
+[ -x "$theirs" ] || theirs=

@@ -7,10 +7,11 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root, hasPeople } from './lib/family.mjs';
+import { guard } from './lib/starter.mjs';
 
 const args = process.argv.slice(2), noBrowser = args.includes('--no-browser'), asked = args.find(a => !a.startsWith('--'));
 const folder = asked ? resolve(asked) : hasPeople(join(root, 'family')) ? join(root, 'family') : join(root, 'example'), site = mkdtempSync(join(tmpdir(), 'family-site-')), wrong = [];
-const finish = async () => { rmSync(site, { recursive: true, force: true }); if (wrong.length) { console.error('\n' + wrong.length + ' problem(s):\n- ' + [...new Set(wrong)].slice(0, 60).join('\n- ')); process.exit(1); } console.log('\nAll checks passed.'); };
+const finish = async () => { rmSync(site, { recursive: true, force: true }); if (wrong.length) { console.error('\n' + wrong.length + ' problem(s):\n- ' + [...new Set(wrong)].slice(0, 60).join('\n- ')); process.exit(1); } if (hasPeople(join(root, 'family')) && guard(root) === 'off') console.log('\nNOT ON: the check that stops your family being pushed somewhere public. Run: node scripts/setup.mjs'); console.log('\nAll checks passed.'); };
 
 /* 1. It builds, and the build refuses anything it can prove wrong. */
 try { console.log(execFileSync(process.execPath, [join(root, 'scripts', 'build.mjs'), folder, site], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).replace(/\nOpen .*/, '').trim()); } catch (e) { console.error((e.stderr || e.message).trim()); rmSync(site, { recursive: true, force: true }); process.exit(1); }

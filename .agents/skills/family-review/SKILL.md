@@ -25,7 +25,7 @@ If two people still fit, the answer is Possible, however good the story is.
 
 ## The whole tree
 
-- Run `node scripts/check.mjs`. It catches impossible ages, loops, missing sources and parents who are not proven.
+- Run `node scripts/check.mjs`. It catches impossible ages, loops, missing sources and parents in the tree without the proof they need.
 - Look for what it cannot see: one source attached to two different people, a woman under both her names, a marriage in one country and a child in another the same year, and "Confirmed" facts whose source is an online tree.
 - Compare what the site says with `family.json`. A story must not sound surer than the grade.
 

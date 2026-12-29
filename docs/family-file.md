@@ -37,7 +37,7 @@ Ids and keys use plain letters, numbers and `_`.
 | `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname. For a name with the surname first, or with two surnames, give `surname`, so that a phone does not cut it |
 | `sex` | `"m"` or `"f"`, for words like "aunt". Leave it out if unknown |
 | `alive` | `true` or `false`. Without it, someone born in the last 100 years with no death is treated as living |
-| `father`, `mother` | Ids. Only for links graded Confirmed or Strong |
+| `father`, `mother` | Ids. Only for links graded Confirmed or Strong, unless the setting `possibleInTree` is on |
 | `parentLink` | The grade of those links. Use `fatherLink` and `motherLink` if they differ |
 | `maybe` | A possible parent, as `{ "father": "id" }`. Drawn dotted, outside the main tree |
 | `proof` | On the possible parent or the child: what would settle it |
@@ -95,6 +95,7 @@ Write `cite` so that someone else could find it again.
 
 - The file is in `pictures/`. JPEG, PNG, WebP and GIF work.
 - `lic`: the licence. For a photo the family owns, write `Kept here for the family`. Otherwise give the page it came from in `url`. CC BY pictures also need `by`, and `lurl` with a link to the licence.
+- `ai`: `true` for a picture made by AI. The site puts "AI picture, not a real likeness" in front of its title and caption.
 - `of`: a list of the people the photo actually shows. `people` is wider: whose pages it belongs on.
 - `pos`: which height of the picture to keep when it is cropped, from 0 (top) to 100.
 
@@ -130,6 +131,7 @@ Write `cite` so that someone else could find it again.
   "fonts": { "body": "Georgia, serif", "headings": "", "files": { "My Font": "fonts/my-font.woff2" } },
   "pages": { "fan": false },
   "showPossible": true,
+  "possibleInTree": false,
   "timelineBands": [[1914, 1918], [1939, 1945]]
 }
 ```
@@ -140,4 +142,5 @@ Write `cite` so that someone else could find it again.
 - `files` gives a font of your own, kept in `family/fonts/`. Then name it in `body` or `headings`.
 - `pages`: `tree`, `fan`, `time`, `places`, `records`, `stories` and `research` can be switched off with `false`.
 - `showPossible`: `true` draws possible parents, dotted, as soon as the charts open. `false` keeps them hidden until someone picks "Show possible links" in the menu. Without it, they are drawn from the start only when most of the tree is unproven.
+- `possibleInTree`: `true` lets a parent graded Possible stand in `father` or `mother`. They are always drawn, dotted and labelled, and never count as proven. They still need `proof`. Those in `maybe` stay outside the main tree as before.
 - `timelineBands`: years to shade behind the lifelines.

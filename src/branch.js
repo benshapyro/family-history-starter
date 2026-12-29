@@ -3,7 +3,7 @@
    Someone at the edge whose own parents are known has a button that starts the picture again from them. */
 { // a block of its own, so its names cannot clash with the other files'
 const BRANCH = { n: 1 }; // the place the picture starts from: 1 is the centre, a father is 2n and a mother 2n + 1
-const parentAt = (p, k) => { const q = P.get(p[k] || (S.maybe && p.maybe?.[k]) || ''); return q && allowed(q) ? q : null; };
+const parentAt = (p, k) => { const q = parentsNow(p).find(x => x[0] === k)?.[1]; return q && allowed(q) ? q : null; };
 const pathTo = n => { let p = ROOT; const out = [{ p, n: 1 }]; for (const b of n.toString(2).slice(1)) { p = parentAt(p, b === '1' ? 'mother' : 'father'); if (!p) return null; out.push({ p, n: out.at(-1).n * 2 + +b }); } return out; };
 const BEHIND = new Map(), behind = p => { const k = p.id + S.maybe; if (!BEHIND.has(k)) { const met = new Set(), q = [p]; for (const x of q) for (const s of ['father', 'mother']) { const y = parentAt(x, s); if (y && !met.has(y.id)) { met.add(y.id); q.push(y); } } BEHIND.set(k, met.size); } return BEHIND.get(k); };
 /* The chosen person and "deep" generations in all. up is [father, mother], with null for someone not yet found. */
@@ -22,9 +22,9 @@ function branching(box, draw, deep) {
   const reach = p => { const b = aside(p).base, s = b && spot(b); if (!s) return false; let n = s.n; for (let i = 0; i < Math.min(2, deep - 1) && n > 1; i++) n = Math.floor(n / 2); if (!pathTo(n)) return false; BRANCH.n = n; draw(); return true; };
   return { go, wire, reach };
 }
-const tally = l => { const el = $('#n'), all = F.people.filter(p => ['root', 'ancestor'].includes(role(p)) || (S.maybe && spot(p))).length; if (el) el.textContent = new Set(l.map(t => t.p.id)).size + ' of ' + all + ' ancestors shown'; };
+const tally = l => { const el = $('#n'), all = F.people.filter(p => spot(p) && (S.maybe || inTree(p))).length; if (el) el.textContent = new Set(l.map(t => t.p.id)).size + ' of ' + all + ' ancestors shown'; };
 /* Close family who are not ancestors, by what they are to the person in the middle. They are listed under that person's card. */
-const household = () => { const kids = under(ROOT), sibs = siblings(ROOT).filter(x => !spot(x) && allowed(x)), old = parentsOf(ROOT, S.maybe).flatMap(([, q]) => siblings(q).filter(x => !spot(x) && allowed(x) && ANCHOR.get(x.id) === q)), next = l => l.flatMap(under), nephews = next(sibs), cousins = next(old), blood = [...kids, ...next(kids), ...sibs, ...nephews, ...next(nephews), ...old, ...cousins, ...next(cousins)], w = l => l.length > 1;
+const household = () => { const kids = under(ROOT), sibs = siblings(ROOT).filter(x => !spot(x) && allowed(x)), old = parentsNow(ROOT).flatMap(([, q]) => siblings(q).filter(x => !spot(x) && allowed(x) && ANCHOR.get(x.id) === q)), next = l => l.flatMap(under), nephews = next(sibs), cousins = next(old), blood = [...kids, ...next(kids), ...sibs, ...nephews, ...next(nephews), ...old, ...cousins, ...next(cousins)], w = l => l.length > 1;
   return [[wedTo(ROOT).length === 1 ? { m: 'Husband', f: 'Wife' }[sex(wedTo(ROOT)[0])] || 'Married' : 'Married', wedTo(ROOT)], [w(kids) ? 'Children' : 'Child', kids], ['Grandchildren', [...next(kids), ...next(next(kids))]], [w(sibs) ? 'Brothers and sisters' : bySex(sibs[0] || ROOT, 'Brother', 'Sister', 'Brother or sister'), sibs], ['Nieces and nephews', [...nephews, ...next(nephews)]], ['Aunts and uncles', old], [w(cousins) ? 'Cousins' : 'Cousin', [...cousins, ...next(cousins)]], ['Married into the family', blood.flatMap(wedTo)]].filter(g => g[1].length); };
 const cut = (s, max, size, bold) => { max /= 1.03; if (wide(s, bold) * size <= max) return s; while (s.length > 3 && wide(s + '…', bold) * size > max) s = s.slice(0, -1); return s.trimEnd() + '…'; };
 const linesOf = (s, max, size, bold, most) => { const l = ['']; for (const w of s.split(' ')) { const t = (l.at(-1) + ' ' + w).trim(); if (l.at(-1) && wide(t, bold) * size * 1.03 > max) l.push(w); else l[l.length - 1] = t; } return l.length > most ? [...l.slice(0, most - 1), cut(l.slice(most - 1).join(' '), max, size, bold)] : l.map(x => cut(x, max, size, bold)); };

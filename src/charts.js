@@ -136,7 +136,7 @@ function time(box, open) {
   return { ...st, sheets: [page], zoom: f => st.zoom(f), focus: id => { if (on === id) return; hot = null; on = met.has(id) ? id : null; paint(); label(); if (on) reveal(bars.find(b => b.id === on)); else if (!id) st.back(); } };
 }
 
-const FIRST = Math.floor(Math.min(NOW - 20, ...F.people.filter(p => role(p) && role(p) !== 'possible').map(bornAbout)) / 10) * 10;
+const FIRST = Math.floor(Math.min(NOW - 20, ...F.people.filter(p => role(p) && (role(p) !== 'possible' || inTree(p))).map(bornAbout)) / 10) * 10;
 
 /* ---------- Places ---------- */
 /* Three levels that follow the zoom: countries, then their counties, states or provinces, then towns with a dot for each person. A country with places in only one area goes straight to its towns.

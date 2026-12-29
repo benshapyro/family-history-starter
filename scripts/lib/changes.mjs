@@ -3,6 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 export const git = (repo, ...a) => execFileSync('git', ['-c', 'core.quotepath=off', '-C', repo, ...a], { encoding: 'utf8', maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'] });
+/* The files in family/ that the project itself ships. They may change, as long as they stay empty of people. */
+export const SHIPPED = ['family/README.md', 'family/family.json', 'family/settings.json'];
 const works = f => { try { return f().trim(); } catch { return ''; } };
 /* The starting point: the one given, or where this branch left the published version. */
 export function startOf(repo, asked) {

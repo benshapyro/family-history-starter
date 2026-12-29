@@ -34,6 +34,7 @@ export function checkSettings(s, folder, wrong, advice, lines = []) {
   const { families, ...named } = s.colours;
   for (const [k, v] of Object.entries(named)) if (!NAMES.includes(k)) wrong.push('settings: there is no colour called "' + k + '". docs/family-file.md lists them'); else if (!isHex(v)) wrong.push('settings: the colour "' + k + '" must look like #1c1c1a, not ' + v);
   if (!Array.isArray(families) || !families.length || !families.every(isHex)) wrong.push('settings: "families" must be a list of colours like #3f5fa8');
+  if (s.possibleInTree !== undefined && typeof s.possibleInTree !== 'boolean') wrong.push('settings: "possibleInTree" must be true or false');
   if (wrong.length) return;
   advice.push(...hardToSee(s.colours, lines));
   for (const f of Object.values(s.fonts.files || {})) if (!existsSync(join(folder, f))) wrong.push('settings: missing font file ' + f);
@@ -135,6 +136,10 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
     for (const h of p.hear || []) h.length ||= '';
   }
   for (const p of d.people) for (const s of p.spouse) { const q = P.get(s); if (q && !q.spouse.includes(p.id)) q.spouse.push(p.id); }
+  /* "possibleInTree" lets a possible parent stand in father or mother. From here on it is a possible link like any other, so it is dotted, labelled and never counted as proven. "kept" only says to draw it without being asked. */
+  for (const p of d.people) { delete p.kept; if (settings.possibleInTree === true) for (const k of ['father', 'mother']) if (p[k] && (p[k + 'Link'] || p.parentLink) === 'Possible') {
+    if (!need(!p.maybe?.[k], p.id + ': has two possible ' + k + 's, one in the main tree and one in "maybe". Choose one for now, and name the other in "open"')) continue;
+    p.maybe = { ...p.maybe, [k]: p[k] }; (p.kept ||= []).push(k); delete p[k]; delete p[k + 'Link']; } }
   for (const p of d.people) if (!p.link) { // the grade of the tie that brings someone into the tree
     const grades = d.people.flatMap(c => ['father', 'mother'].flatMap(k => c[k] === p.id ? [c[k + 'Link'] || c.parentLink] : [])).filter(g => GRADES.includes(g));
     p.link = p.id === d.meta.root ? 'Confirmed' : grades.length ? grades.sort((a, b) => RANK[b] - RANK[a])[0] : d.people.some(c => Object.values(c.maybe || {}).includes(p.id)) ? 'Possible' : p.parentLink || (p.maybe && 'Possible');
@@ -156,7 +161,7 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
   const shot = (dir, f, who) => { if (!need(/^[\p{L}\p{N}_.-]+$/u.test(f), who + ': rename ' + f + ' using only letters, numbers, - and _')) return [0, 0]; const path = join(folder, dir, f); if (!need(existsSync(path), who + ': missing file ' + dir + '/' + f)) return [0, 0]; const s = sizeOf(path); need(s, who + ': ' + f + ' is not a JPEG, PNG, WebP or GIF. Make a JPEG copy of it first'); return s || [0, 0]; };
   for (const a of d.artifacts) { a.people = list(a.people); a.date ||= ''; a.place ||= ''; a.type ||= ''; if (a.year === undefined) a.year = yearIn(a.date); if (a.img && !a.img.length) delete a.img; if (typeof a.img === 'string') a.img = [a.img];
     if (a.img) a.img = a.img.map(x => { const f = Array.isArray(x) ? x[0] : x; return [f, ...shot('scans', f, a.id)]; }); a.rows = list(a.rows); a.head ||= a.rows[0]?.length === 2 ? ['Detail', 'What it says'] : a.rows[0]?.map(() => ''); }
-  for (const [k, x] of Object.entries(d.pictures)) { x.people = list(x.people); x.title ||= x.cap || ''; x.text ||= ''; x.lic ||= ''; x.by ||= ''; x.url ||= ''; x.lurl ||= ''; x.place ||= ''; x.group ||= x.of || x.own ? 'Family photographs' : 'Places and things'; x.cap ||= x.title; [x.w, x.h] = shot('pictures', x.file || '', 'picture ' + k); }
+  for (const [k, x] of Object.entries(d.pictures)) { x.people = list(x.people); x.title ||= x.cap || ''; x.text ||= ''; x.lic ||= ''; x.by ||= ''; x.url ||= ''; x.lurl ||= ''; x.place ||= ''; x.group ||= x.of || x.own ? 'Family photographs' : 'Places and things'; x.cap ||= x.title; if (x.ai) for (const k of ['title', 'cap']) if (!/^AI picture/.test(x[k])) x[k] = 'AI picture, not a real likeness: ' + x[k]; [x.w, x.h] = shot('pictures', x.file || '', 'picture ' + k); }
   for (const c of d.chapters) { c.paras = list(c.paras); c.when ||= ''; c.dek ||= ''; c.part ||= 'Stories'; }
   d.parts = [...new Set(d.chapters.map(c => c.part))].map(t => ({ title: t, note: '', ...(d.parts || []).find(p => p.title === t) })).sort((a, b) => { const at = x => { const i = (d.partOrder || []).indexOf(x.title); return i < 0 ? 99 : i; }; return at(a) - at(b); });
   d.log = d.log.map(r => Array.isArray(r) ? r : [r.family || '', r.search || '', r.result || '', [r.date, r.note].filter(Boolean).join('. ')]);
@@ -167,7 +172,7 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
   // In some languages the surname comes first. A child who shares a father's first word but not the last word shows it, and so does a "surname" or a "call" that says so. The phone then keeps the whole name.
   for (const p of d.people) { const w = p.name.split(' '), f = (P.get?.(p.father || p.maybe?.father) || d.people.find(x => x.id === (p.father || p.maybe?.father)))?.name.split(' '); if (p.surname && p.name.startsWith(p.surname + ' ') || w.length > 2 && (p.call && p.name.endsWith(' ' + p.call) || f?.length > 2 && f[0] === w[0] && f.at(-1) !== w.at(-1))) p.lastFirst = true; }
   d.lines = d.lines.map(({ id, title, colour }, i) => ({ id, title, colour: colour || settings.colours.families[i % settings.colours.families.length] }));
-  const possible = new Set(d.people.flatMap(p => Object.values(p.maybe || {}))).size, proven = new Set(d.people.flatMap(p => [p.father, p.mother]).filter(Boolean)).size;
+  const possible = new Set(d.people.flatMap(p => Object.entries(p.maybe || {}).filter(([k]) => !p.kept?.includes(k)).map(x => x[1]))).size, proven = new Set(d.people.flatMap(p => [p.father, p.mother]).filter(Boolean)).size;
   d.meta.maybe = typeof settings.showPossible === 'boolean' ? settings.showPossible : possible > proven; // a tree that is mostly leads opens with them showing, dotted
   d.meta.bands = settings.timelineBands || [];
   const has = { places: d.people.some(p => p.facts.some(f => f.place && f.conf !== 'Unconfirmed' && d.places[f.place]?.lat != null)), records: d.artifacts.length, stories: d.chapters.length };

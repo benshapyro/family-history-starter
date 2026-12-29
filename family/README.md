@@ -9,7 +9,7 @@ Everything about your own family lives in this folder, and nothing else in the p
 - `sounds/`: recordings
 - `papers/`: typed copies, letters as text and other documents
 - `inbox/`: papers and files that nobody has sorted yet
-- `notes.md`: the plan, and anything your AI agent should remember
+- `notes.md`: the plan, your choices, and anything your AI agent should remember
 
 Your agent makes the folders as it needs them. `docs/family-file.md` explains the format.
 
