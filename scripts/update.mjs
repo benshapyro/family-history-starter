@@ -27,7 +27,7 @@ else {
 }
 const isStarter = d => ['AGENTS.md', 'scripts/build.mjs', 'src/index.html', 'family/family.json'].every(f => existsSync(join(d, f)));
 if (!isStarter(from)) { const inner = readdirSync(from).map(n => join(from, n)).filter(d => statSync(d).isDirectory() && isStarter(d)); if (inner.length !== 1) stop(from + ' does not look like a copy of the starter. Nothing was changed.'); from = inner[0]; }
-if (realpathSync(from) === realpathSync(root)) stop('That is this folder. Give the folder that holds the newer version.');
+if (realpathSync.native(from) === realpathSync.native(root)) stop('That is this folder. Give the folder that holds the newer version.');
 if (hasPeople(join(from, 'family'))) stop('That copy has a family in it, so it is not a clean starter. Nothing was changed.');
 
 /* ---------- What would change ---------- */
