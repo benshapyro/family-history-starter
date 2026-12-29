@@ -246,7 +246,7 @@ export function openFamily(folder, { example = false } = {}) {
   if (!Array.isArray(data.people)) data.people = [];
   checkSettings(settings, folder, wrong, advice, (data.lines || []).map(l => l.colour).filter(isHex)); if (!example) wrong.push(...exampleTraces(folder, data));
   const P = fillIn(data, folder, settings, wrong, advice); if (P.has(data.meta.root)) check(data, P, folder, wrong, advice);
-  if (example) data.meta.example = true;
+  if (example) data.meta.example = true; else if (settings.title === DEFAULTS.title && data.people.length > 3) advice.push('the site is still called "' + settings.title + '". Suggest a title of its own, and put it in settings.json');
   return { data, settings, wrong: [...new Set(wrong)], advice: [...new Set(advice)] };
 }
 export const hasPeople = folder => { const f = join(folder, 'family.json'); return existsSync(f) && (readJson(f).people || []).length > 0; };

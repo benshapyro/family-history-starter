@@ -20,7 +20,7 @@ Pages with nothing in them stay hidden until there is something to show.
 
 ## Make it theirs
 
-`family/settings.json` holds the title, colours, fonts and which pages show. `docs/family-file.md` lists every setting. Ask what they would like to call it. If they want another look, show two or three real versions of the site with different settings, and let them choose. Plain backgrounds, simple type and space make old papers stand out. Avoid fake parchment.
+`family/settings.json` holds the title, colours, fonts and which pages show. `docs/family-file.md` lists every setting. If it is still called "Our family history", suggest a title of their own and let them change it. If they want another look, show two or three real versions of the site with different settings, and let them choose. Plain backgrounds, simple type and space make old papers stand out. Avoid fake parchment.
 
 ## Write about lives
 

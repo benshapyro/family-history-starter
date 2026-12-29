@@ -57,7 +57,7 @@ Ids and keys use plain letters, numbers and `_`.
 - `label`: start with one of these where it fits, because the site looks for them: **Born**, **Birth registered**, **Baptised**, **Married** followed by the name, **Died**, **Death registered**, **Buried**. "Named as…" and "Left…" mean that the record does not show where the person was. Anything else is free text, such as "Working as a tailor".
 - `date`: as people write it. "1890", "3 May 1890", "about 1890", "before 1901", "after 1911" and "between 1880 and 1885" all work. Leave it out if there is none.
 - `place`: a key from `places`.
-- `conf`: **Confirmed**, **Strong**, **Possible** or **Unconfirmed**.
+- `conf`: **Confirmed**, **Strong**, **Possible** or **Unconfirmed**. The family-research skill says which to use for a record and for a memory.
 - `src`: a list of keys from `sources`. Every fact needs one.
 
 ## places

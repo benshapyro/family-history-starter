@@ -1,0 +1,140 @@
+{
+ "meta": {
+  "root": "pia"
+ },
+ "people": [
+  {
+   "id": "pia",
+   "name": "Pia Marlowen",
+   "sex": "f",
+   "alive": true,
+   "father": "cass",
+   "mother": "luz",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1992",
+     "place": "boston",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cass",
+   "name": "Cass Marlowen",
+   "sex": "m",
+   "alive": true,
+   "father": "ned",
+   "mother": "orla",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1960",
+     "place": "boston",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "luz",
+   "name": "Luz Tandoy",
+   "sex": "f",
+   "alive": true,
+   "father": "dante",
+   "parentLink": "Strong",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1962",
+     "place": "cebu",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dante",
+   "name": "Dante Tandoy",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1931",
+     "place": "cebu",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ned",
+   "name": "Ned Marlowen",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1930",
+     "place": "boston",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "orla",
+   "name": "Orla Fennick",
+   "sex": "f",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1933",
+     "place": "auckland",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  }
+ ],
+ "places": {
+  "boston": {
+   "name": "Boston, Massachusetts",
+   "lat": 42.36,
+   "lon": -71.06
+  },
+  "cebu": {
+   "name": "Cebu, Philippines",
+   "lat": 10.32,
+   "lon": 123.9
+  },
+  "auckland": {
+   "name": "Auckland, New Zealand",
+   "lat": -36.85,
+   "lon": 174.76
+  }
+ },
+ "sources": {
+  "told": {
+   "kind": "Family memory",
+   "cite": "Pia, in conversation. Invented for this test."
+  }
+ }
+}

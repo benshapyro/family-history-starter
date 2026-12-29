@@ -16,4 +16,4 @@ Help me build a private history of my family, with a website I can explore on th
 
 Tell me in a sentence or two when that's done, and say if any step did not work.
 
-**Then start.** Read `.agents/skills/family-research/SKILL.md` and interview me, one to three questions at a time. As soon as you know a few people, put them in and show me my own family on the site. Then tell me your plan in a few lines and keep going.
+**Then start.** Read `.agents/skills/family-research/SKILL.md` and interview me, one to three questions at a time. As soon as you know a few people, put them in, suggest a title for the site, and show me my own family on it. Then tell me your plan in a few lines and keep going.

@@ -34,7 +34,7 @@ const address = (from, as = READER) => { const q = [as !== KEEPER && 'as=' + as.
 
 const color = p => p === ROOT || p === READER ? 'var(--ink)' : 'var(--' + tone(p.line) + ')';
 const dot = l => '<span class="dot" style="background:var(--' + tone(l) + ')"></span>';
-const MEANS = { Confirmed: 'shown by records, or known first-hand by close family', Strong: 'the records fit well, with final proof still to come', Possible: 'a good lead, kept out of the main tree', Unconfirmed: 'from the family, with no record yet' };
+const MEANS = { Confirmed: 'shown by records, or known first-hand by close family', Strong: 'the records or a close relative’s own account fit well, with final proof still to come', Possible: 'a good lead, kept out of the main tree', Unconfirmed: 'from the family, with no record yet' };
 const badge = c => '<span class="badge ' + c + '" title="' + c + ': ' + MEANS[c] + '">' + c + '</span>';
 const link = p => '<a href="#/person/' + p.id + '">' + esc(p.name) + '</a>';
 const place = k => k ? F.places[k].name : '';

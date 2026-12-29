@@ -34,7 +34,7 @@ The skills are in `.agents/skills/`: **family-research** for finding and grading
 1. **Never invent** a person, date, place, quote or link. "We don't know yet" is a good answer.
 2. **A matching name is not proof.** Before you accept a parent, look for other people with the same name and try to prove the link wrong.
 3. **Grade the link between each parent and child,** not just the person: Confirmed, Strong, Possible or Unconfirmed. Only Confirmed and Strong links go in the main tree. A possible parent goes in `maybe`, with a note on what would prove it. A yes from the family is permission to add someone. It is not proof, so it does not raise the grade.
-4. **Show the evidence before adding a parent.** What the person tells you first-hand about their own parents and grandparents can go in, graded Confirmed if they knew them. For anyone further back, show the records first. If nobody is there to ask, save it as a proposal in `family/notes.md` and carry on elsewhere.
+4. **Show the evidence before adding a parent.** Parents and grandparents can go in from what the person tells you. **family-research** says how to grade a memory. For anyone further back, show the records first. If nobody is there to ask, save it as a proposal in `family/notes.md` and carry on elsewhere.
 5. **Other people's trees, search hints and family stories are clues.** Keep the stories and label them as stories. If two relatives remember something differently, keep both versions.
 6. **Read the original page,** not just an index or a typed copy. If you could not see it, say so.
 7. **Give every fact a source** that someone can go back to. Keep the original wording of a foreign record beside the translation. A scan, its typed copy and its translation are one source, not three.
