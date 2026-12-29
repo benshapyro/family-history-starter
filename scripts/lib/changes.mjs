@@ -25,3 +25,14 @@ export function changes(repo, base) {
   const gone = [...new Set(touched)].filter(f => !read(f));
   return { names, texts, pictures, gone, log };
 }
+/* A picture without the squeezed-up dots that draw it, which hold short words by chance. Everything else stays: captions, names, places, and anything added at the end. A file that is not a sound PNG or JPEG is kept whole. */
+export function withoutPixels(b) {
+  const keep = []; let i, from = 0;
+  if (b.subarray(0, 8).equals(Buffer.from('89504e470d0a1a0a', 'hex'))) {
+    for (i = 8; i + 12 <= b.length;) { const end = i + 12 + b.readUInt32BE(i), kind = b.toString('latin1', i + 4, i + 8); if (end > b.length) return b; if (kind === 'IDAT') { keep.push(b.subarray(from, i)); from = end; } i = end; if (kind === 'IEND') break; }
+  } else if (b[0] === 0xff && b[1] === 0xd8) {
+    for (i = 2; i + 4 <= b.length && b[i] === 0xff && b[i + 1] !== 0xd9;) { const scan = b[i + 1] === 0xda; i += 2 + b.readUInt16BE(i + 2); if (i > b.length) return b; if (!scan) continue;
+      keep.push(b.subarray(from, i)); while (i < b.length && !(b[i] === 0xff && b[i + 1] !== 0 && !(b[i + 1] >= 0xd0 && b[i + 1] <= 0xd7))) i++; from = i; }
+  }
+  keep.push(b.subarray(from)); return Buffer.concat(keep.flatMap(x => [x, Buffer.from(' ')]));
+}
