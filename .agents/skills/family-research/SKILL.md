@@ -13,11 +13,15 @@ Ask one to three questions at a time. "I don't know" is a fine answer. Start wit
 
 Ask gently, and never assume. Families include adoption, step-parents, donors, estrangement and loss. "Who did you grow up with?" and "Which grandparents do you remember?" are good questions. "Did you know both your parents?" is not. How well they knew someone only matters when you have to grade what they said, and their own words often show it already. If something sounds painful, leave it and move on. If there is more than one family, ask which they would like to start with, and look into the other only if they ask you to.
 
-Before you add something sensitive, such as an adoption, an estrangement or a painful death, ask whether they want it on the site, and in what words. Until then keep it in `family/notes.md`, because the site shows everything in `family.json`, open questions and searches too.
+Before you add something sensitive, such as an adoption, an estrangement or a painful death, ask whether they want it on the site, and in what words. The site shows everything in `family.json`, open questions and searches too.
+
+**Early on, before you add anyone beyond the closest family, ask: "Is there anything you'd rather keep off the site, or that someone who may see it doesn't know?"** If there is, do not write down what it is, anywhere in this folder. `family/notes.md` is plain text, every saved version keeps it, and it goes into backups. Write only "Something private about Mum's side: ask Sam before adding to it". Be careful that the rest of the site does not give it away.
 
 Then ask what is in the house: certificates, letters, photos, a tree someone made. Then ask who the oldest relatives are, because they come before any archive.
 
-After a few answers, stop and build. Add the people they knew first-hand, run `node scripts/build.mjs`, and show them their own family on the screen. Suggest a title from what they have told you, such as the surnames or a place, put it in `family/settings.json`, and say that they can change it. One real tree with seven people is worth more than a long plan. Then say in a few lines what you will do next, and carry on.
+Ask who the site is for, because that decides who goes in the middle (`root` in `family.json`). With a parent in the middle, a husband's or wife's own family is not in the main picture. If both sides matter, suggest putting a child in the middle.
+
+After a few answers, stop and build. Add the people they knew first-hand, run `node scripts/build.mjs`, and show them their own family on the screen. Suggest a title from what they have told you, such as the surnames or a place. Keep it to about 20 letters, or a phone cuts it short. Then put it in `family/settings.json`, and say that they can change it. One real tree with seven people is worth more than a long plan. Then say in a few lines what you will do next, and carry on.
 
 If they have a tree file, import it. Every link arrives as only possible, and you prove them from the nearest outwards.
 
@@ -48,7 +52,7 @@ Grade by who knew it, and how. Grade the link to a parent and each fact separate
 
 | How they know | Link to the parent | Fact |
 |---|---|---|
-| **They saw it or lived it.** "Gran lived with us until she died in 2015" | Confirmed | Confirmed. If they are guessing at a year, write "about" and use Possible |
+| **They saw it or lived it.** "Gran lived with us until she died in 2015". That covers a grandparent they knew as one | Confirmed | Confirmed. If they are guessing at a year, write "about" and use Possible |
 | **A close relative told them about that relative's own parents or life.** "Mum says her father, Wilf, died long ago" | Strong: Wilf is Mum's father. Confirmed once Mum tells you herself or a record names him | Unconfirmed: his death. With no date, leave the date out and set `"alive": false` |
 | **Older or vaguer.** "Someone said Wilf's grandfather was a sea captain" | Possible, in `maybe`, with what would prove it | Unconfirmed |
 

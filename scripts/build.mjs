@@ -6,7 +6,7 @@ import { cpus } from 'node:os';
 import vm from 'node:vm';
 import { basename, join, resolve } from 'node:path';
 import { root, openFamily, hasPeople, PAGES } from './lib/family.mjs';
-import { css } from './lib/colours.mjs';
+import { css, deep } from './lib/colours.mjs';
 import { areasOf, world } from './lib/map.mjs';
 
 const own = join(root, 'family'), sample = join(root, 'example');
@@ -65,7 +65,7 @@ const src = f => readFileSync(join(root, 'src', f), 'utf8'), html = s => String(
 // The page itself carries the first picture: its styles, menus, controls and the part of the Family chart that shows first. The site's own code works them out here.
 const blank = () => ({ getContext: () => ({ measureText: () => ({ width: 0 }) }) });
 const run = vm.createContext({ document: { getElementById: blank, createElement: blank, querySelector: blank }, innerWidth: 1440, innerHeight: 900, console, URLSearchParams }); run.window = run; run.FAMILY = JSON.parse(JSON.stringify(data));
-vm.runInContext([src('draw.js') + '\n;S.maybe = MAYBE0 = !!window.FAMILY.meta.maybe;', ...['core.js', 'charts.js', 'branch.js', 'library.js', 'pages.js'].map(src)].join('\n') + '\n;window.made={M:ringModel(),bars:navHtml("family"),foot:footHtml("family")}', run);
+vm.runInContext([src('draw.js') + '\n;S.maybe = MAYBE0 = !!window.FAMILY.meta.maybe;', ...['core.js', 'pick.js', 'charts.js', 'branch.js', 'library.js', 'pages.js'].map(src)].join('\n') + '\n;window.made={M:ringModel(),bars:navHtml("family"),foot:footHtml("family")}', run);
 const { M, bars, foot } = run.made, tall = M.R[5] + 34, broad = M.R[4] + 10, wantsAll = !(M.deep > 8);
 // rings() opens wide screens on a band this tall and narrow ones on a strip this broad, up to two and a half times as tall. Nothing outside those can be in the first view.
 const edge = 24, inView = (x0, y0, x1, y1) => wantsAll || (y1 > -tall - edge && y0 < tall + edge) || (x1 > -broad - edge && x0 < broad + edge && y1 > -broad * 2.5 && y0 < broad * 2.5), used = new Map(), dots = [], who = [], whoAt = new Map(), inks = [];
@@ -74,17 +74,17 @@ const take = i => { if (!used.has(i)) { const d = M.dots[i]; if (!whoAt.has(d.id
 const free = M.lines.filter(l => l.free).map(l => [l.p, l.f, inkAt(l.c), l.born]), lines = M.lines.filter(l => !l.free && inView(l.x0, l.y0, l.x1, l.y1)), ends = new Set(lines.flatMap(l => [l.a, l.b])); M.dots.forEach((d, i) => { if (ends.has(i) || inView(d.x, d.y, d.x, d.y)) take(i); });
 // Sent as columns, some as the step from the one before, because that packs three times smaller.
 const columns = (rows, steps) => (rows[0] || []).map((_, i) => rows.map((r, j) => steps.includes(i) && j ? r[i] - rows[j - 1][i] : r[i]));
-const early = { maybe: data.meta.maybe, M: { part: true, R: M.R, deep: M.deep, group: false, root: M.root, edge: M.edge, below: M.below, label: M.label, named: M.named }, inks, free, who: columns(who, []), dots: columns(dots, [0, 1, 2]), lines: columns(lines.map(l => [take(l.a), take(l.b), l.f]).map(([a, b, f]) => [a, b - a, f]), [0]) };
+const early = { maybe: data.meta.maybe, M: { part: true, R: M.R, deep: M.deep, group: false, root: M.root, edge: M.edge, below: M.below, label: M.label, sides: M.sides, named: M.named }, inks, free, who: columns(who, []), dots: columns(dots, [0, 1, 2]), lines: columns(lines.map(l => [take(l.a), take(l.b), l.f]).map(([a, b, f]) => [a, b - a, f]), [0]) };
 
 for (const f of Object.values(settings.fonts.files || {})) { mkdirSync(join(out, 'fonts'), { recursive: true }); copyFileSync(join(folder, f), join(out, 'fonts', basename(f))); }
-const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';').join('') + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
+const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';--d-l-' + l.id + ':' + deep(l.colour, settings.colours) + ';').join('') + '--d-living:' + deep(settings.colours.living, settings.colours) + ';' + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
 const faces = Object.entries(settings.fonts.files || {}).map(([name, f]) => '@font-face{font-family:"' + name.replace(/["\\<]/g, '') + '";src:url("fonts/' + encodeURIComponent(basename(f)) + '");font-weight:100 900}').join('');
 let page = src('index.html'); const put = (k, v) => { page = page.replaceAll('<!--' + k + '-->', () => v); };
 put('title', html(settings.title)); put('notice', example ? '<p class="notice"><b>An invented family.</b><em> Nobody here is real.</em><span> This shows what the site can do, and yours will replace it.</span></p>' : '');
 put('style', '<style>' + faces + src('style.css').replace('/*theme*/', () => theme) + '</style>'); for (const k in bars) put(k, bars[k]); put('foot', foot);
 put('first', '<script>' + src('draw.js') + 'first(' + JSON.stringify(early).replace(/</g, '\\x3c') + ');</script>');
 writeFileSync(join(out, 'index.html'), page);
-for (const f of ['core.js', 'charts.js', 'branch.js', 'library.js', 'pages.js', 'app.js']) copyFileSync(join(root, 'src', f), join(out, f));
+for (const f of ['core.js', 'pick.js', 'charts.js', 'branch.js', 'library.js', 'pages.js', 'person.js', 'find.js', 'app.js']) copyFileSync(join(root, 'src', f), join(out, f));
 
 if (advice.length) console.log(advice.length + ' suggestion(s). The site was still built.\n- ' + advice.slice(0, 25).join('\n- ') + (advice.length > 25 ? '\n- and ' + (advice.length - 25) + ' more' : ''));
 const hidden = PAGES.filter(p => !data.meta.pages.includes(p)); if (hidden.length) console.log('Pages not shown, because they are switched off or empty: ' + hidden.join(', '));

@@ -4,6 +4,8 @@ const F = window.FAMILY;
 const P = new Map(F.people.map(p => [p.id, p]));
 /* The branches of the family, one colour each. The build works them out from the four grandparents, unless the family file names its own. */
 const LINES = Object.fromEntries((F.lines || []).map(l => [l.id, l.title])), tone = l => LINES[l] ? 'l-' + l : 'living';
+/* "Avelar" becomes "Avelar side". A name the family chose, such as "The Cork family", stays as it is. */
+const sideOf = l => /\b(side|family|branch)\b/i.test(LINES[l]) ? LINES[l] : LINES[l] + ' side';
 const WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
 const RANK = { Unconfirmed: 0, Possible: 1, Strong: 2, Confirmed: 3 };
 const NOW = +F.meta.updated.slice(0, 4);
@@ -39,6 +41,7 @@ const badge = c => '<span class="badge ' + c + '" title="' + c + ': ' + MEANS[c]
 const link = p => '<a href="#/person/' + p.id + '">' + esc(p.name) + '</a>';
 const place = k => k ? F.places[k].name : '';
 const town = k => place(k).split(',')[0].replace(/ \(.*\)/, '');
+const NAMELESS = p => /\b(unknown|not known)\b/i.test(p.name); // a parent who joins two people, but whose name nobody knows
 const shortYears = y => y.replace('Dates not yet found', 'dates unknown').replace(' – date of death unknown', ' – ?').replace(/ – no record of a death found| – not found/, ' –').replace('about ', 'c. ').replace('after ', 'aft. ');
 const listYears = y => shortYears(y).replace('c. ', 'about ').replace('aft. ', 'after ');
 const rich = s => esc(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, id, t) => '<a href="#/person/' + id + '">' + t + '</a>');

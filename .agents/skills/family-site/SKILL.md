@@ -16,7 +16,7 @@ node scripts/check.mjs
 
 Open `site/index.html` in the browser for them. Then look at the pages yourself, wide and at the width of a phone: Family, one person's card, one person's page, a story, a record. Put any screenshots you take for yourself in `site/`, where the next build clears them away. The checks cannot tell whether something looks good. Never say it is finished before you have looked, and say plainly what you did not look at.
 
-Pages with nothing in them stay hidden until there is something to show.
+Pages with nothing in them stay hidden until there is something to show. Research notes, with open questions and past searches, are behind the round button at the top right.
 
 ## Make it theirs
 
@@ -46,6 +46,15 @@ Before you call it finished, look at it on a phone, a small phone and a computer
 - A story in `chapters` is a few short paragraphs in plain words. Lead with what happened. Link people with `[[id|the words to show]]`. End with a paragraph that starts "How sure is this?" and separates what records show from what the family remembers.
 - Never write a thought, a feeling or a line of speech that no source gives.
 
+## A person's page
+
+It tells a life in order. The site picks the main moments, and "Show all" opens the rest. You decide how full it is:
+
+- Give the fact and its record the same source, and the record sits beside that moment.
+- Give a picture its `place`, and a photo of someone the year in its `title`, so that it lands beside the right moment. List who is in a photo in `of`.
+- The picture at the top is chosen by the site. Use `top` on the person to choose another.
+- A child's birth is added to a parent's page from the child's own dates, so do not write it twice.
+
 ## Pictures and recordings
 
 - The family's own photos and papers matter most. Copy them in and leave the originals alone.
@@ -60,4 +69,4 @@ The site is for this computer. To send a copy or put it online, follow "Let rela
 
 ## If you change the code
 
-The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, and `src/pages.js` and `src/library.js` make the pages. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards, and note the change in `family/notes.md`. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.
+The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, `src/person.js` makes a person's page, `src/pages.js` and `src/library.js` make the others, `src/find.js` is the search and `src/pick.js` the lists you choose from. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards, and note the change in `family/notes.md`. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.

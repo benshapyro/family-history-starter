@@ -1,6 +1,15 @@
 # The message to start with
 
-Open an empty folder in an AI agent that can save files and run commands on your computer, such as Claude Code, Codex, Gemini or Cursor. Then paste in everything below the line. Have names, dates, old papers and photos handy if you can. Rough memories are enough to start.
+1. Make a new, empty folder on your computer.
+2. Open it in an AI agent that can save files and run commands there, such as Claude Code, Codex, Gemini or Cursor. A chat on a website or a phone can't do that.
+3. Paste in everything below the line.
+
+Good to know before you start:
+
+- **The kit is free.** The AI agent is a separate product, and it may need a paid plan.
+- **Rough memories are enough.** Have names, dates, old papers and photos handy if you can.
+- **It may ask to install Node.js,** a free program that builds the website. That is expected.
+- **The website stays on your computer.** What you tell the agent, and the papers you show it, go to the company that runs it.
 
 ---
 

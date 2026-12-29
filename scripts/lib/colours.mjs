@@ -7,14 +7,14 @@ const channel = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 
 export const light = h => { const [r, g, b] = rgb(h).map(channel); return .2126 * r + .7152 * g + .0722 * b; };
 export const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
 /* The same hue, made lighter or darker only as far as it must be to stand out from the background. */
-export function reach(c, back, least) {
-  const up = contrast('#ffffff', back) > contrast('#000000', back), [r, g, b] = rgb(c).map(v => v / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+export function reach(c, back, least, up = contrast('#ffffff', back) > contrast('#000000', back)) {
+  const [r, g, b] = rgb(c).map(v => v / 255), max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
   let l = (max + min) / 2; const s = d ? d / (1 - Math.abs(2 * l - 1)) : 0, h = !d ? 0 : max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
   while (contrast(c, back) < least && l > 0 && l < 1) { l = Math.max(0, Math.min(1, l + (up ? .01 : -.01))); const k = (1 - Math.abs(2 * l - 1)) * s, x = k * (1 - Math.abs(h % 2 - 1)), m = l - k / 2; c = hex([[k, x, 0], [x, k, 0], [0, k, x], [0, x, k], [x, 0, k], [k, 0, x]][Math.floor(h) % 6].map(v => (v + m) * 255)); }
   return c;
 }
 
-export const BASE = { paper: '#ffffff', ink: '#1c1c1a', soft: '#62625d', rule: '#e3e3de', wash: '#f6f6f4', families: ['#3f5fa8', '#96508a', '#1f7f78', '#b8602c', '#7a6a1c', '#4f7a34', '#a8434b', '#5a6d86'] };
+export const BASE = { paper: '#ffffff', ink: '#1c1c1a', soft: '#62625d', rule: '#e3e3de', wash: '#f6f6f4', families: ['#094bae', '#04a19b', '#6d0b47', '#b35713', '#7a6a1c', '#4f7a34', '#a8434b', '#5a6d86'] };
 const SEA = '#7593aa';
 /* In order, because each may use the ones before it. The numbers give the site's own look when nothing is chosen. */
 const RULES = {
@@ -24,6 +24,7 @@ const RULES = {
   name: c => mix(c.ink, c.paper, .9), quiet: c => mix(c.ink, c.paper, .785), faint: c => reach(mix(c.ink, c.paper, .6), c.paper, 4.5), // text, from strong to faint
   line: c => mix(c.ink, c.paper, .38), field: c => mix(c.ink, c.paper, .24), // underlines and dashed edges, then the edges of form boxes
   track: c => mix(c.ink, c.paper, .066), bars: c => mix(c.ink, c.paper, .16), time: c => reach('#6b6149', c.track, 4.5), // the small charts of years
+  chosen: c => mix(c.ink, c.paper, .085), edge: c => reach(mix(c.ink, c.paper, .5), c.paper, 3), // the button that is on, then the edge of a list you can open
   press: c => mix(c.ink, c.paper, .868), pressSoft: c => mix(c.paper, c.ink, .82), // a dark button under the mouse, and quieter text on one
   land: c => c.paper, sea: c => mix(SEA, c.paper, c.dark ? .26 : .13), coast: c => mix(mix(c.ink, SEA, .7), c.paper, c.dark ? .4 : .25),
   heat: c => { let p = 1; while (p > .2 && contrast(c.ink, mix('#d3c6a4', c.land, p)) < (c.dark ? 5 : 7)) p -= .05; return mix('#d3c6a4', c.land, p); }, // the land where most of the family lived
@@ -34,6 +35,8 @@ const RULES = {
   note: c => mix('#d9c069', c.paper, .08), noteEdge: c => reach('#a9a28c', c.paper, 2),
   stage: c => c.dark ? c.paper : c.ink, stageInk: c => c.dark ? c.ink : c.paper, stageSoft: c => mix(c.stageInk, c.stage, .82), stageWash: c => mix(c.stageInk, c.stage, .13), // behind a picture that fills the screen, which is always dark
 };
+/* A family's colour behind a white letter: the same hue, darkened only as far as the letter needs. */
+export const deep = (colour, c) => reach(colour, c.stageInk, 4.6, false);
 export const NAMES = [...Object.keys(BASE), ...Object.keys(RULES)];
 
 /* own: what the family chose. Gives back every colour the site uses. */
