@@ -6,6 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 const tidy = (v, k, d) => { const t = v * k, r = Math.round(t); return Math.abs(Math.abs(t - r) - .5) < 1e-6 ? +v.toFixed(d) : r / k; }, n1 = v => tidy(v, 10, 1);
 /* The reader's own text size, so the charts grow with it. */
 const REM = typeof getComputedStyle === 'function' ? Math.max(1, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1) : 1;
+if (REM >= 1.25 && typeof document.documentElement?.classList === 'object') document.documentElement.classList.add('big'); // style.css gives the chart more of a phone's screen when words are large
 /* The shared filters. */
 const S = { all: true, maybe: false, group: null, year: null }; let MAYBE0 = false; // MAYBE0: whether possible ancestors show from the start, which the build decides
 
@@ -70,7 +71,7 @@ function names(items, { u, w, h, x0, y0, close }, { max = 150, always = 3, each 
   const put = (x, y) => 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + u.toPrecision(5) + ')';
   const free = b => !used.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]), said = new Set();
   // The word for a relationship goes on its line where there is room. Otherwise it goes under the name.
-  for (const t of words) { const X = (t.x - x0) / u, Y = (t.y - y0) / u, W = wide(t.text, true) * 14 * REM + 10, b = [X - W / 2, Y - 10, X + W / 2, Y + 10]; if (t.len / u < W + 8 || !free(b)) continue; used.push(b); said.add(t.id);
+  for (const t of words) { const X = (t.x - x0) / u, Y = (t.y - y0) / u, W = wide(t.text, true) * 14 * REM + 10, b = [X - W / 2, Y - 10, X + W / 2, Y + 10]; if (t.len / u < W + 8 || !free(b) || t.id?.startsWith?.('ring') && (b[0] < 0 || b[2] > w || b[1] < 0)) continue; used.push(b); said.add(t.id);
     out.push('<g class="wd' + (t.id?.startsWith?.('ring') ? ' ring1' : '') + '"><rect x="' + (t.x - W / 2 * u).toFixed(2) + '" y="' + (t.y - 9 * u).toFixed(2) + '" width="' + (W * u).toFixed(2) + '" height="' + (18 * u).toFixed(2) + '" rx="' + (9 * u).toFixed(2) + '"/><text transform="' + put(t.x, t.y + 4.4 * u) + '" text-anchor="middle" font-size="' + 14 * REM + '">' + esc(t.text) + '</text></g>'); }
 
   for (const it of items) { if (n >= max) break; if (!it.force && it.g > always && close < 1.7 + (it.g - always) * each && !(it.room / u > (it.f & (SIB | WED | KID) ? 24 : 17) && close > 1.3)) continue;

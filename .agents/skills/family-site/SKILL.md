@@ -24,6 +24,21 @@ Pages with nothing in them stay hidden until there is something to show.
 
 Bigger changes are welcome: a new layout, another kind of page, a different feel altogether. Try the settings first, because an update keeps those. For the rest, change `src/`, and tell them that an update replaces changed code, so it would have to be put back. Whatever it looks like, keep it easy to read on a phone, and keep a doubtful link looking different from a proven one, with its label.
 
+## What makes a good screen
+
+The finished design follows these. Keep to them when you add or change something, unless the person wants something else.
+
+- **One job for each screen.** One main button. Tuck optional things away, and leave a button out until it works.
+- **People before paperwork.** Who they are to the reader, their life and their face come first. The grade sits beside the fact it belongs to.
+- **Show the family, don't describe it.** A tree, a face or a story says more than a paragraph about the site.
+- **Colour means a side of the family,** and a word always says it too. Never use a family's colour for anything else.
+- **Four text sizes and six gaps.** They are at the top of `src/style.css` (`--t-...` and `--s...`). Use those, not a new number. Nothing is smaller than 14 pixels.
+- **Keep people where they are.** Open beside the page or over it, and let Back, Escape and the close button return to the same spot.
+- **Make it work for someone of 75 on a phone.** Buttons are at least 44 pixels tall. Text grows with the reader's own setting, up to double. Never block zooming.
+- **Design the computer and the phone each on purpose.** One shows things side by side, the other keeps the main button near the thumb.
+
+Before you call it finished, look at it on a phone, a small phone and a computer, with the browser's text size doubled, and using only the keyboard. Try it with one person in the family as well as many.
+
 ## Write about lives
 
 - `bio` is one or two sentences about who the person was. Facts and sources are shown separately, so do not repeat dates in it. If it runs over 40 words, add a short `card` for the small card beside the charts.

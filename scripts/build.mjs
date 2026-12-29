@@ -80,7 +80,7 @@ for (const f of Object.values(settings.fonts.files || {})) { mkdirSync(join(out,
 const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';').join('') + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
 const faces = Object.entries(settings.fonts.files || {}).map(([name, f]) => '@font-face{font-family:"' + name.replace(/["\\<]/g, '') + '";src:url("fonts/' + encodeURIComponent(basename(f)) + '");font-weight:100 900}').join('');
 let page = src('index.html'); const put = (k, v) => { page = page.replaceAll('<!--' + k + '-->', () => v); };
-put('title', html(settings.title)); put('notice', example ? '<p class="notice"><b>An invented family.</b> Nobody here is real.<span> This shows what the site can do, and yours will replace it.</span></p>' : '');
+put('title', html(settings.title)); put('notice', example ? '<p class="notice"><b>An invented family.</b><em> Nobody here is real.</em><span> This shows what the site can do, and yours will replace it.</span></p>' : '');
 put('style', '<style>' + faces + src('style.css').replace('/*theme*/', () => theme) + '</style>'); for (const k in bars) put(k, bars[k]); put('foot', foot);
 put('first', '<script>' + src('draw.js') + 'first(' + JSON.stringify(early).replace(/</g, '\\x3c') + ');</script>');
 writeFileSync(join(out, 'index.html'), page);

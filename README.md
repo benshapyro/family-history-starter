@@ -4,6 +4,8 @@ A private website for your family's history, and the instructions that let an AI
 
 It comes with an invented family, so you can look round before you add anyone.
 
+![The invented family on a computer. Nora is in the middle, with a ring for each generation around her, and a colour for each side of the family.](docs/example-laptop.png)
+
 ## Look at the example
 
 You need [Node.js](https://nodejs.org) 20 or newer. If you don't have it, download the version marked "LTS" and run the installer. Nothing else is needed. Then, in this folder:

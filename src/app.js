@@ -92,8 +92,8 @@ function route(e) {
   let [, v, id, id2] = location.hash.split('/'); v = OLD[v] || v; asking = null; panel.classList.remove('half'); if ((!CHARTS[v] && !PAGES[v]) || OFF.has(v)) v = 'family';
   // Stories, records and the map arrive just after the family does. A page that needs them waits for them.
   if (v === 'places' ? !window.OUTLINES || !F.log : !CHARTS[v] && !F.log) { waiting = () => route(e); if (v === 'places') { fetched('more.js'); fetched('map.js'); } return; } waiting = null; pouring = null; drop();
-  const bars = navHtml(v); for (const k in bars) if (menus !== v) $('#' + k).innerHTML = bars[k]; menus = v; if ($('#dock button')) $('#dock button').onclick = more;
-  const isChart = !!CHARTS[v]; document.body.classList.toggle('charting', isChart); document.body.dataset.view = v;
+  const bars = navHtml(v); for (const k in bars) if (menus !== v) $('#' + k).innerHTML = bars[k]; menus = v; if ($('#dock button')) $('#dock button').onclick = more; requestAnimationFrame(() => { const here = $('#views [aria-current]'), row = here?.parentElement; if (row) row.scrollLeft = here.offsetLeft - row.offsetLeft - 60; }); // large words make this row slide
+  const isChart = !!CHARTS[v]; document.body.classList.toggle('charting', isChart); isChart ? box.setAttribute('role', 'main') : box.removeAttribute('role'); document.body.dataset.view = v;
   if (isChart) {
     main.innerHTML = ''; if (view !== v) { view = v; if (!phone()) foot.classList.remove('open'); mount(); }
     if (id?.startsWith('@') && MAPPED(id.slice(1))) { api.showPlace?.(id.slice(1)); openPlace([id.slice(1)]); }
