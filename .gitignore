@@ -1,0 +1,12 @@
+# Built or downloaded, so it can always be made again
+site/
+toolkit/
+node_modules/
+
+# Papers nobody has sorted yet
+family/inbox/
+
+.DS_Store
+Thumbs.db
+.env
+.env.*

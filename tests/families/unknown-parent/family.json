@@ -1,0 +1,87 @@
+{
+ "people": [
+  {
+   "id": "a",
+   "name": "Tobias Wendling",
+   "sex": "m",
+   "alive": true,
+   "mother": "b",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1970",
+     "place": "ghent",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b",
+   "name": "Clara Wendling",
+   "sex": "f",
+   "mother": "c",
+   "parentLink": "Strong",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1941",
+     "place": "ghent",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2001",
+     "place": "ghent",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "open": [
+    "Who was her father?"
+   ]
+  },
+  {
+   "id": "c",
+   "name": "Unknown mother of Clara",
+   "sex": "f",
+   "facts": [
+    {
+     "label": "Named as mother",
+     "date": "1941",
+     "place": "ghent",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "alive": false
+  }
+ ],
+ "places": {
+  "ghent": {
+   "name": "Ghent, Belgium",
+   "lat": 51.054,
+   "lon": 3.725
+  }
+ },
+ "sources": {
+  "fam": {
+   "kind": "Family memory",
+   "cite": "Told by the family. Invented for this test."
+  },
+  "reg": {
+   "kind": "Civil record",
+   "cite": "Town register. Invented for this test."
+  }
+ }
+}

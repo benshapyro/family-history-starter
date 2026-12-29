@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title><!--title--></title>
+<!--style-->
+</head>
+<body class="charting" data-view="family">
+<a class="skip" href="#main" id="skip">Skip to content</a>
+<header class="top">
+  <!--notice--><a class="brand" href="#/family"><!--title--></a>
+  <a id="back" class="back" hidden>← Back to my tree</a>
+  <nav aria-label="Main" id="nav"><!--nav--></nav>
+  <div class="tools"><button id="seeas" hidden></button><button id="groups">Groups</button><button id="find">Search</button></div>
+</header>
+<nav aria-label="Ways to see the family" id="views"><!--views--></nav>
+<div id="chart"></div>
+<div id="zoom" role="group" aria-label="Zoom"><button data-z="1.5" aria-label="Zoom out">−</button><button class="fit">Show all</button><button data-z=".667" aria-label="Zoom in">+</button></div>
+<div id="foot"><!--foot--></div>
+<main id="main" tabindex="-1"></main>
+<aside id="panel" role="region" tabindex="-1" hidden><button id="panel-x" aria-label="Close">✕</button><div id="panel-body"></div></aside>
+<nav aria-label="Main" id="dock"><!--dock--></nav>
+<!--first-->
+<script defer src="data.js"></script>
+<script defer src="core.js"></script>
+<script defer src="charts.js"></script>
+<script defer src="branch.js"></script>
+<script defer src="library.js"></script>
+<script defer src="pages.js"></script>
+<script defer src="app.js"></script>
+</body>
+</html>

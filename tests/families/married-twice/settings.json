@@ -1,0 +1,16 @@
+{
+ "title": "A Rather Long Title for the Lindqvist-Raman Family History",
+ "colours": {
+  "paper": "#fbf7ef",
+  "ink": "#2a211a",
+  "soft": "#6b5d50",
+  "rule": "#e2d8c8",
+  "wash": "#f3ecdf"
+ },
+ "fonts": {
+  "body": "Georgia, \"Times New Roman\", serif"
+ },
+ "pages": {
+  "fan": false
+ }
+}

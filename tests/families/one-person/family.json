@@ -1,0 +1,29 @@
+{
+ "people": [
+  {
+   "id": "solo",
+   "name": "Imogen Tarrow",
+   "alive": true,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1990",
+     "conf": "Confirmed",
+     "src": [
+      "fam"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "fam": {
+   "kind": "Family memory",
+   "cite": "Told by the family. Invented for this test."
+  },
+  "reg": {
+   "kind": "Civil record",
+   "cite": "Town register. Invented for this test."
+  }
+ }
+}

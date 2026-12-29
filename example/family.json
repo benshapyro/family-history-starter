@@ -1,0 +1,2466 @@
+{
+ "//": "An invented family, to show what the site can do. Nobody here is real, and none of it may be used as evidence. The places and the credited pictures are real. The ships, records and stories are not.",
+ "meta": {
+  "root": "ex_nora",
+  "updated": "2026-12-28",
+  "best": [
+   "ex-postcard",
+   "ex-wedding-1950",
+   "ex-crew-list",
+   "ex-telegram",
+   "ex-marriage-manuel"
+  ]
+ },
+ "lines": [
+  {
+   "from": "ex_joseph",
+   "title": "Avelar"
+  },
+  {
+   "from": "ex_margaret",
+   "title": "Quinlan"
+  },
+  {
+   "from": "ex_peter",
+   "title": "Marchetti"
+  },
+  {
+   "from": "ex_ingrid",
+   "title": "Solheim"
+  }
+ ],
+ "people": [
+  {
+   "id": "ex_nora",
+   "name": "Nora Avelar",
+   "sex": "f",
+   "alive": true,
+   "father": "ex_paul",
+   "mother": "ex_ellen",
+   "parentLink": "Confirmed",
+   "bio": "You are named after a laundress in Queenstown who raised two children on her own. Nobody knew that until the 1901 census turned up.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1986",
+     "place": "providence",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ellen_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_daniel",
+   "name": "Daniel Avelar",
+   "sex": "m",
+   "alive": true,
+   "father": "ex_paul",
+   "mother": "ex_ellen",
+   "parentLink": "Confirmed",
+   "bio": "Your brother has the fiddle, and is the only one of us who can play it.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1989",
+     "place": "providence",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ellen_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_paul",
+   "name": "Paul Avelar",
+   "sex": "m",
+   "alive": true,
+   "father": "ex_joseph",
+   "mother": "ex_margaret",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_ellen"
+   ],
+   "bio": "Your father grew up over the bakery on Alden Street and still wakes at four.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1955",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_rose_talk"
+     ]
+    },
+    {
+     "label": "Married Ellen Marchetti",
+     "date": "1983",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ellen_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_ellen",
+   "name": "Ellen Marchetti",
+   "sex": "f",
+   "alive": true,
+   "father": "ex_peter",
+   "mother": "ex_ingrid",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_paul"
+   ],
+   "bio": "Your mother has her father’s chisels and her mother’s Bible, and knows which drawer both are in.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1957",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ellen_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_rose",
+   "name": "Rose Avelar",
+   "sex": "f",
+   "alive": true,
+   "father": "ex_joseph",
+   "mother": "ex_margaret",
+   "parentLink": "Confirmed",
+   "bio": "Your aunt keeps the tin box. Most of what we know about the Avelars began with her tipping it out on the kitchen table.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1951",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_rose_talk"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_joseph",
+   "name": "Joseph Avelar",
+   "sex": "m",
+   "father": "ex_manuel",
+   "mother": "ex_maria",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_margaret"
+   ],
+   "bio": "Your grandfather learned to bake for four hundred men in a ship’s galley, came home, and opened a bakery on Alden Street using his mother’s recipes. He is remembered for giving away more than he sold on the Monday after Pentecost.",
+   "card": "Your grandfather learned to bake in a navy galley, then opened a bakery on Alden Street using his mother’s recipes.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "7 January 1924",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_joseph"
+     ]
+    },
+    {
+     "label": "Served in the U.S. Navy as a ship’s baker",
+     "date": "1943 to 1946",
+     "conf": "Confirmed",
+     "src": [
+      "ex_navy"
+     ]
+    },
+    {
+     "label": "Married Margaret Quinlan",
+     "date": "10 June 1950",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_clipping"
+     ]
+    },
+    {
+     "label": "Listed as a baker, Alden Street",
+     "date": "1953",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_directory"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2 December 1996",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_joseph"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_margaret",
+   "name": "Margaret Quinlan",
+   "sex": "f",
+   "father": "ex_patrick",
+   "mother": "ex_bridget",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_joseph"
+   ],
+   "bio": "Your grandmother kept the bakery’s books, and wrote down her mother-in-law’s recipes because nobody else had thought to. The jokes in the margins are hers.",
+   "card": "Your grandmother kept the bakery’s books and wrote down her mother-in-law’s recipes. The jokes in the margins are hers.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "19 September 1927",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_margaret"
+     ]
+    },
+    {
+     "label": "Married Joseph Avelar",
+     "date": "10 June 1950",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_clipping"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "4 May 2009",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_margaret"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_peter",
+   "name": "Peter Marchetti",
+   "sex": "m",
+   "father": "ex_carlo",
+   "mother": "ex_assunta",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_ingrid"
+   ],
+   "bio": "Your grandfather was fifteen when the granite dust killed his father. His mother would not have him in the sheds, so he carved wood instead: name boards and figureheads for the Gloucester boats.",
+   "card": "His mother would not have him in the granite sheds, so your grandfather carved wood instead, for the Gloucester boats.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "30 March 1921",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_peter"
+     ]
+    },
+    {
+     "label": "Living with his parents",
+     "date": "8 April 1930",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_barre"
+     ]
+    },
+    {
+     "label": "Married Ingrid Solheim",
+     "date": "18 September 1948",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_peter"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "21 February 1990",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_peter"
+     ]
+    }
+   ],
+   "open": [
+    "When did he leave Vermont? He is in Barre in 1930 and in Gloucester by 1948, with nothing in between."
+   ]
+  },
+  {
+   "id": "ex_ingrid",
+   "name": "Ingrid Solheim",
+   "sex": "f",
+   "father": "ex_einar",
+   "mother": "ex_signe",
+   "parentLink": "Confirmed",
+   "spouse": [
+    "ex_peter"
+   ],
+   "bio": "Your grandmother spoke Norwegian to the cat and English to everyone else. She wrote every birth and death into the family Bible, in two languages.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "5 November 1926",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_ingrid",
+      "ex_ingrid_bible"
+     ]
+    },
+    {
+     "label": "Married Peter Marchetti",
+     "date": "18 September 1948",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_peter"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "9 January 2014",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_ingrid"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_manuel",
+   "name": "Manuel Avelar",
+   "sex": "m",
+   "father": "ex_antonio",
+   "mother": "ex_isabel",
+   "parentLink": "Strong",
+   "spouse": [
+    "ex_maria"
+   ],
+   "bio": "Your great-grandfather left Horta three months after his father’s burial and spent the rest of his working life on the New Bedford docks. His coat, too heavy for anything else, was used to keep bread dough warm.",
+   "card": "Your great-grandfather left Horta three months after his father’s burial and worked on the New Bedford docks for the rest of his life.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "9 August 1893",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_manuel"
+     ]
+    },
+    {
+     "label": "Baptised",
+     "date": "20 August 1893",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_manuel"
+     ]
+    },
+    {
+     "label": "Arrived in New Bedford",
+     "date": "2 May 1912",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ship_manuel"
+     ]
+    },
+    {
+     "label": "Married Maria da Rosa",
+     "date": "5 February 1921",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_manuel"
+     ]
+    },
+    {
+     "label": "Working as a stevedore",
+     "date": "April 1930",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_nb"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "11 November 1961",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_manuel"
+     ]
+    }
+   ],
+   "open": [
+    "The baptism in Horta and the marriage in New Bedford agree on his parents and nearly on his age. A passport application would settle that they are the same man."
+   ]
+  },
+  {
+   "id": "ex_maria",
+   "name": "Maria da Rosa",
+   "sex": "f",
+   "spouse": [
+    "ex_manuel"
+   ],
+   "bio": "Your great-grandmother came to spin cotton and never liked it. Her sweet bread, made once a year for the feast of the Holy Ghost, became the family business.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1899",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_manuel"
+     ]
+    },
+    {
+     "label": "Arrived in New Bedford",
+     "date": "14 September 1920",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ship_maria"
+     ]
+    },
+    {
+     "label": "Married Manuel Avelar",
+     "date": "5 February 1921",
+     "place": "newbedford",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_manuel"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1980",
+     "place": "fallriver",
+     "conf": "Strong",
+     "src": [
+      "ex_rose_talk"
+     ]
+    }
+   ],
+   "open": [
+    "Her marriage certificate names her parents as João da Rosa and Ana Dutra. Both names are common in Horta, so her baptism is needed before they are added."
+   ]
+  },
+  {
+   "id": "ex_patrick",
+   "name": "Patrick Quinlan",
+   "sex": "m",
+   "mother": "ex_hanora",
+   "motherLink": "Confirmed",
+   "maybe": {
+    "father": "ex_michael"
+   },
+   "spouse": [
+    "ex_bridget"
+   ],
+   "bio": "Your great-grandfather was seventeen when he sailed to an uncle’s address in Fall River. He fixed looms for forty years and told his children that his own father was “lost”, which could mean several things.",
+   "card": "Your great-grandfather sailed at seventeen to an uncle in Fall River and fixed looms for forty years. He said his own father was “lost”.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "2 October 1895",
+     "place": "queenstown",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_patrick"
+     ]
+    },
+    {
+     "label": "Living with his widowed mother",
+     "date": "31 March 1901",
+     "place": "queenstown",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_1901"
+     ]
+    },
+    {
+     "label": "Arrived in Boston",
+     "date": "21 April 1913",
+     "place": "boston",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ship_patrick"
+     ]
+    },
+    {
+     "label": "Married Bridget Nagle",
+     "date": "24 June 1922",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_patrick"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "6 August 1958",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_patrick"
+     ]
+    }
+   ],
+   "open": [
+    "Who was his father? See the story “Two men called Michael Quinlan”."
+   ]
+  },
+  {
+   "id": "ex_bridget",
+   "name": "Bridget Nagle",
+   "sex": "f",
+   "spouse": [
+    "ex_patrick"
+   ],
+   "bio": "Your great-grandmother made the lace collar that three brides in the family have worn. She said Queenstown was where you went to wave, and that she had grown tired of waving.",
+   "card": "Your great-grandmother made the lace collar that three brides in the family have worn.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1897",
+     "place": "queenstown",
+     "conf": "Strong",
+     "src": [
+      "ex_ship_bridget"
+     ]
+    },
+    {
+     "label": "Arrived in Boston",
+     "date": "3 June 1920",
+     "place": "boston",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ship_bridget"
+     ]
+    },
+    {
+     "label": "Married Patrick Quinlan",
+     "date": "24 June 1922",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_patrick"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "17 March 1975",
+     "place": "fallriver",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_bridget"
+     ]
+    }
+   ],
+   "open": [
+    "Her parents are not known. The marriage certificate leaves the line blank."
+   ]
+  },
+  {
+   "id": "ex_carlo",
+   "name": "Carlo Marchetti",
+   "sex": "m",
+   "father": "ex_pietro",
+   "fatherLink": "Confirmed",
+   "spouse": [
+    "ex_lucia",
+    "ex_assunta"
+   ],
+   "bio": "Your great-grandfather swapped the marble of Carrara for the granite of Vermont, because granite paid better. He carved roses and angels for other people’s graves. The dust that came off them killed him at forty-eight.",
+   "card": "Your great-grandfather swapped the marble of Carrara for the granite of Vermont, and carved roses and angels for other people’s graves.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "12 January 1888",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_carlo"
+     ]
+    },
+    {
+     "label": "Married Lucia Bertoni",
+     "date": "20 April 1912",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_lucia"
+     ]
+    },
+    {
+     "label": "Sailed from Genoa",
+     "date": "about 1913",
+     "place": "genoa",
+     "conf": "Strong",
+     "src": [
+      "ex_ellen_talk"
+     ],
+     "note": "The year fits Aldo’s birth in Vermont in 1915. The ship’s list has not been found."
+    },
+    {
+     "label": "Married Assunta Orsini",
+     "date": "17 January 1920",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_assunta"
+     ]
+    },
+    {
+     "label": "Became a U.S. citizen",
+     "date": "14 May 1926",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_citizen"
+     ]
+    },
+    {
+     "label": "Living on Blackwell Street, a granite carver",
+     "date": "8 April 1930",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_barre"
+     ]
+    },
+    {
+     "label": "Died of silicosis",
+     "date": "3 March 1936",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_carlo"
+     ]
+    }
+   ],
+   "times": [
+    {
+     "text": "Doctors from the Public Health Service examined Barre’s granite workers in the 1920s and found that the fine dust from cutting stone was destroying their lungs. The longer a man worked in the sheds, the more likely he was to be ill.",
+     "src": "ex_dust"
+    }
+   ],
+   "open": [
+    "Which ship did he and Lucia sail on? Try lists from Genoa to New York, 1912 to 1914."
+   ]
+  },
+  {
+   "id": "ex_lucia",
+   "name": "Lucia Bertoni",
+   "sex": "f",
+   "spouse": [
+    "ex_carlo"
+   ],
+   "bio": "Carlo’s first wife followed him from Carrara and was twenty-six when influenza reached Barre. She is not your ancestor, but without her death you would not be here.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1892",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_lucia"
+     ]
+    },
+    {
+     "label": "Married Carlo Marchetti",
+     "date": "20 April 1912",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_lucia"
+     ]
+    },
+    {
+     "label": "Died of influenza",
+     "date": "9 October 1918",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_lucia"
+     ]
+    }
+   ],
+   "link": "Confirmed"
+  },
+  {
+   "id": "ex_assunta",
+   "name": "Assunta Orsini",
+   "sex": "f",
+   "spouse": [
+    "ex_carlo"
+   ],
+   "bio": "Your great-grandmother took on a widower and a small boy, lost both, and lived to eighty-three. Ellen remembers her counting stitches in Italian.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1896",
+     "place": "genoa",
+     "conf": "Strong",
+     "src": [
+      "ex_mar_assunta"
+     ]
+    },
+    {
+     "label": "Married Carlo Marchetti",
+     "date": "17 January 1920",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_assunta"
+     ]
+    },
+    {
+     "label": "Living on Blackwell Street",
+     "date": "8 April 1930",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_barre"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1979",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_assunta"
+     ]
+    }
+   ],
+   "open": [
+    "The marriage certificate says only “Genoa” for her birthplace. It may mean the province."
+   ]
+  },
+  {
+   "id": "ex_aldo",
+   "name": "Aldo Marchetti",
+   "sex": "m",
+   "father": "ex_carlo",
+   "mother": "ex_lucia",
+   "parentLink": "Confirmed",
+   "bio": "Your grandfather’s half-brother was killed in the war about twenty-five miles from the town his parents had left. He had never been to Italy before.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "16 June 1915",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_aldo"
+     ]
+    },
+    {
+     "label": "Living with his father and stepmother",
+     "date": "8 April 1930",
+     "place": "barre",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_barre"
+     ]
+    },
+    {
+     "label": "Died in action",
+     "date": "14 September 1944",
+     "place": "lucca",
+     "conf": "Strong",
+     "src": [
+      "ex_telegram"
+     ],
+     "note": "The telegram says only “in Italy”. Lucca comes from Ellen, who had it from her father."
+    }
+   ]
+  },
+  {
+   "id": "ex_einar",
+   "name": "Einar Solheim",
+   "sex": "m",
+   "father": "ex_ole",
+   "fatherLink": "Confirmed",
+   "spouse": [
+    "ex_signe"
+   ],
+   "bio": "Your great-grandfather fished for cod off Lofoten, and then fished for cod off Gloucester. Asked why he had crossed an ocean to do it, he said the hats were better.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "2 February 1894",
+     "place": "svolvaer",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_einar"
+     ]
+    },
+    {
+     "label": "Baptised",
+     "date": "11 March 1894",
+     "place": "svolvaer",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_einar"
+     ]
+    },
+    {
+     "label": "Married Signe Dahl",
+     "date": "21 June 1924",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_einar"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "12 January 1957",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_einar"
+     ]
+    }
+   ],
+   "open": [
+    "When did he cross? No passenger list has been found. He may have come as crew and simply stayed."
+   ]
+  },
+  {
+   "id": "ex_signe",
+   "name": "Signe Dahl",
+   "sex": "f",
+   "spouse": [
+    "ex_einar"
+   ],
+   "bio": "Your great-grandmother carried her father’s fiddle from Bergen wrapped in a petticoat. She wrote home every week, and one of the postcards came back to us.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "3 May 1900",
+     "place": "bergen",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_signe"
+     ]
+    },
+    {
+     "label": "Married Einar Solheim",
+     "date": "21 June 1924",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_einar",
+      "ex_postcard"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1988",
+     "place": "gloucester",
+     "conf": "Confirmed",
+     "src": [
+      "ex_ingrid_bible"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_antonio",
+   "name": "António de Avelar",
+   "sex": "m",
+   "spouse": [
+    "ex_isabel"
+   ],
+   "bio": "The family says he jumped ship from a whaler as a boy. The Horta registers show only a seaman who came home, had a family and died at about fifty-two. A crew list from 1879 may join the two.",
+   "card": "The family says he jumped ship from a whaler as a boy. The Horta registers show a seaman who came home.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1860",
+     "place": "horta",
+     "conf": "Strong",
+     "src": [
+      "ex_death_antonio"
+     ]
+    },
+    {
+     "label": "Named as “Antone Avellar”, a ship’s boy, on a whaler’s crew list",
+     "date": "17 June 1879",
+     "place": "newbedford",
+     "conf": "Possible",
+     "src": [
+      "ex_crew"
+     ],
+     "note": "The age and island fit, but the name is a common one."
+    },
+    {
+     "label": "Jumped ship from a whaler",
+     "conf": "Unconfirmed",
+     "src": [
+      "ex_rose_talk"
+     ],
+     "note": "A family story. No record says so."
+    },
+    {
+     "label": "Married Isabel da Silveira",
+     "date": "28 January 1888",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_antonio"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "14 February 1912",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_antonio"
+     ]
+    }
+   ],
+   "open": [
+    "Is he the “Antone Avellar” on the 1879 crew list? His seaman’s papers in Horta might name his ships."
+   ]
+  },
+  {
+   "id": "ex_isabel",
+   "name": "Isabel da Silveira",
+   "sex": "f",
+   "spouse": [
+    "ex_antonio"
+   ],
+   "bio": "A cooper’s daughter from the street by the harbour. She saw her son off three months after she buried her husband.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1868",
+     "place": "horta",
+     "conf": "Strong",
+     "src": [
+      "ex_mar_antonio"
+     ]
+    },
+    {
+     "label": "Married António de Avelar",
+     "date": "28 January 1888",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_mar_antonio"
+     ]
+    },
+    {
+     "label": "Named as mother at a baptism",
+     "date": "20 August 1893",
+     "place": "horta",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_manuel"
+     ]
+    }
+   ],
+   "alive": false,
+   "open": [
+    "No burial has been found. She was living when her son sailed in 1912."
+   ]
+  },
+  {
+   "id": "ex_hanora",
+   "name": "Hanora Walsh",
+   "sex": "f",
+   "bio": "Your great-great-grandmother was a widow of thirty-one in 1901, taking in washing for the ships and keeping two children and her own mother.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1870",
+     "place": "queenstown",
+     "conf": "Strong",
+     "src": [
+      "ex_census_1901"
+     ]
+    },
+    {
+     "label": "Living as a widow and laundress",
+     "date": "31 March 1901",
+     "place": "queenstown",
+     "conf": "Confirmed",
+     "src": [
+      "ex_census_1901"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "11 April 1919",
+     "place": "queenstown",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_hanora"
+     ]
+    }
+   ],
+   "open": [
+    "Her marriage would name Patrick’s father. It is not in St Colman’s register, so try the parishes nearby."
+   ]
+  },
+  {
+   "id": "ex_michael",
+   "name": "Michael Quinlan",
+   "sex": "m",
+   "link": "Possible",
+   "proof": "Hanora’s marriage record, or a clean copy of Patrick’s baptism. Two men of this name died in Queenstown before 1901, and either could be the father.",
+   "bio": "A ship’s carpenter who drowned in the harbour in 1899. He is the likelier of two men with the same name, and he stays outside the tree until a record names him.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1866",
+     "place": "queenstown",
+     "conf": "Possible",
+     "src": [
+      "ex_michaels"
+     ]
+    },
+    {
+     "label": "Buried, a ship’s carpenter, drowned",
+     "date": "8 November 1899",
+     "place": "queenstown",
+     "conf": "Possible",
+     "src": [
+      "ex_michaels"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex_pietro",
+   "name": "Pietro Marchetti",
+   "sex": "m",
+   "bio": "A quarryman in the marble hills above Carrara. Carlo left the year after he died.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1855",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_pietro"
+     ]
+    },
+    {
+     "label": "Named as father, a quarryman",
+     "date": "12 January 1888",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_birth_carlo"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "30 October 1911",
+     "place": "carrara",
+     "conf": "Confirmed",
+     "src": [
+      "ex_death_pietro"
+     ]
+    }
+   ],
+   "open": [
+    "Carlo’s birth record gives his mother only as “Teresa”. Her surname has faded."
+   ]
+  },
+  {
+   "id": "ex_ole",
+   "name": "Ole Hansen Solheim",
+   "sex": "m",
+   "bio": "A Lofoten fisherman. Hansen means he was Hans’s son, and Solheim is the farm: a Norwegian name of that time often gave both.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1866",
+     "place": "svolvaer",
+     "conf": "Strong",
+     "src": [
+      "ex_burial_ole"
+     ]
+    },
+    {
+     "label": "Named as father, a fisherman",
+     "date": "11 March 1894",
+     "place": "svolvaer",
+     "conf": "Confirmed",
+     "src": [
+      "ex_bap_einar"
+     ]
+    },
+    {
+     "label": "Buried",
+     "date": "5 March 1921",
+     "place": "svolvaer",
+     "conf": "Confirmed",
+     "src": [
+      "ex_burial_ole"
+     ]
+    }
+   ]
+  }
+ ],
+ "places": {
+  "horta": {
+   "name": "Horta, Faial, Azores",
+   "lat": 38.535,
+   "lon": -28.626
+  },
+  "newbedford": {
+   "name": "New Bedford, Massachusetts",
+   "lat": 41.636,
+   "lon": -70.934
+  },
+  "fallriver": {
+   "name": "Fall River, Massachusetts",
+   "lat": 41.701,
+   "lon": -71.155
+  },
+  "queenstown": {
+   "name": "Queenstown (now Cobh), County Cork",
+   "lat": 51.853,
+   "lon": -8.295
+  },
+  "carrara": {
+   "name": "Carrara, Tuscany",
+   "lat": 44.079,
+   "lon": 10.098
+  },
+  "genoa": {
+   "name": "Genoa, Liguria",
+   "lat": 44.411,
+   "lon": 8.933
+  },
+  "lucca": {
+   "name": "Lucca, Tuscany",
+   "lat": 43.843,
+   "lon": 10.505
+  },
+  "barre": {
+   "name": "Barre, Vermont",
+   "lat": 44.197,
+   "lon": -72.502
+  },
+  "bergen": {
+   "name": "Bergen, Norway",
+   "lat": 60.392,
+   "lon": 5.324
+  },
+  "svolvaer": {
+   "name": "Svolvær, Lofoten, Norway",
+   "lat": 68.234,
+   "lon": 14.568
+  },
+  "gloucester": {
+   "name": "Gloucester, Massachusetts",
+   "lat": 42.616,
+   "lon": -70.662
+  },
+  "boston": {
+   "name": "Boston, Massachusetts",
+   "lat": 42.358,
+   "lon": -71.058
+  },
+  "providence": {
+   "name": "Providence, Rhode Island",
+   "lat": 41.824,
+   "lon": -71.413
+  }
+ },
+ "sources": {
+  "ex_rose_talk": {
+   "kind": "Family memory",
+   "cite": "Rose Avelar, talking at her kitchen table with the family’s tin box open, March 2026. Invented for this example."
+  },
+  "ex_ellen_talk": {
+   "kind": "Family memory",
+   "cite": "Ellen Marchetti, by telephone, April 2026. Invented for this example."
+  },
+  "ex_ingrid_bible": {
+   "kind": "Family papers",
+   "cite": "Solheim family Bible, names and dates written inside the cover. Invented for this example."
+  },
+  "ex_recipe": {
+   "kind": "Family papers",
+   "cite": "Recipe card in Margaret Avelar’s hand, 1951. In the tin box. Invented for this example."
+  },
+  "ex_postcard": {
+   "kind": "Family papers",
+   "cite": "Postcard from Signe Solheim to her sister Kari Dahl, 22 June 1924. Invented for this example."
+  },
+  "ex_bap_manuel": {
+   "kind": "Church register",
+   "cite": "Matriz parish, Horta, baptisms 1893, number 47. Invented for this example."
+  },
+  "ex_mar_antonio": {
+   "kind": "Church register",
+   "cite": "Matriz parish, Horta, marriages 1888, number 12. Invented for this example."
+  },
+  "ex_death_antonio": {
+   "kind": "Church register",
+   "cite": "Matriz parish, Horta, burials 1912, number 9. Invented for this example."
+  },
+  "ex_crew": {
+   "kind": "Crew list",
+   "cite": "Bark Marguerite Penn of New Bedford, list of persons, 17 June 1879. Invented for this example."
+  },
+  "ex_mar_manuel": {
+   "kind": "Civil record",
+   "cite": "New Bedford, Massachusetts, marriages 1921, certificate 218. Invented for this example."
+  },
+  "ex_ship_manuel": {
+   "kind": "Passenger list",
+   "cite": "Schooner Senhora da Guia, Horta to New Bedford, arriving 2 May 1912, line 6. Invented for this example."
+  },
+  "ex_ship_maria": {
+   "kind": "Passenger list",
+   "cite": "Steamship Funchalense, Horta to New Bedford, arriving 14 September 1920, line 31. Invented for this example."
+  },
+  "ex_census_nb": {
+   "kind": "Census",
+   "cite": "1930 census, New Bedford, Massachusetts, sheet 12A. Invented for this example."
+  },
+  "ex_death_manuel": {
+   "kind": "Civil record",
+   "cite": "New Bedford, Massachusetts, deaths 1961, certificate 1104. Invented for this example."
+  },
+  "ex_birth_joseph": {
+   "kind": "Civil record",
+   "cite": "New Bedford, Massachusetts, births 1924, certificate 31. Invented for this example."
+  },
+  "ex_navy": {
+   "kind": "Military record",
+   "cite": "Joseph Avelar, Notice of Separation from the U.S. Naval Service, 1946. Invented for this example."
+  },
+  "ex_clipping": {
+   "kind": "Newspaper",
+   "cite": "Social notes, cutting dated 12 June 1950. In the tin box. Invented for this example."
+  },
+  "ex_directory": {
+   "kind": "Directory",
+   "cite": "Fall River city directory, 1953, page 41. Invented for this example."
+  },
+  "ex_death_joseph": {
+   "kind": "Civil record",
+   "cite": "Fall River, Massachusetts, deaths 1996, certificate 388. Invented for this example."
+  },
+  "ex_birth_margaret": {
+   "kind": "Civil record",
+   "cite": "Fall River, Massachusetts, births 1927, certificate 702. Invented for this example."
+  },
+  "ex_death_margaret": {
+   "kind": "Newspaper",
+   "cite": "Death notice for Margaret (Quinlan) Avelar, 2009. Invented for this example."
+  },
+  "ex_census_1901": {
+   "kind": "Census",
+   "cite": "Census of Ireland, 1901, Queenstown Urban, house 14. Invented for this example."
+  },
+  "ex_bap_patrick": {
+   "kind": "Church register",
+   "cite": "St Colman’s parish, Queenstown, baptisms 1895. The page is torn at the father’s name. Invented for this example."
+  },
+  "ex_ship_patrick": {
+   "kind": "Passenger list",
+   "cite": "Steamship Ardmore Head, Queenstown to Boston, arriving 21 April 1913, line 13. Invented for this example."
+  },
+  "ex_mar_patrick": {
+   "kind": "Civil record",
+   "cite": "Fall River, Massachusetts, marriages 1922, certificate 540. Invented for this example."
+  },
+  "ex_death_patrick": {
+   "kind": "Civil record",
+   "cite": "Fall River, Massachusetts, deaths 1958, certificate 917. Invented for this example."
+  },
+  "ex_ship_bridget": {
+   "kind": "Passenger list",
+   "cite": "Steamship Ardmore Head, Queenstown to Boston, arriving 3 June 1920, line 22. Invented for this example."
+  },
+  "ex_death_bridget": {
+   "kind": "Civil record",
+   "cite": "Fall River, Massachusetts, deaths 1975, certificate 266. Invented for this example."
+  },
+  "ex_michaels": {
+   "kind": "Church register",
+   "cite": "St Colman’s parish, Queenstown, burials 1890 to 1900. Invented for this example."
+  },
+  "ex_death_hanora": {
+   "kind": "Civil record",
+   "cite": "Queenstown district, deaths registered 1919, entry 88. Invented for this example."
+  },
+  "ex_birth_carlo": {
+   "kind": "Civil record",
+   "cite": "Carrara, births 1888, number 26. Invented for this example."
+  },
+  "ex_mar_lucia": {
+   "kind": "Civil record",
+   "cite": "Carrara, marriages 1912, number 61. Invented for this example."
+  },
+  "ex_death_pietro": {
+   "kind": "Civil record",
+   "cite": "Carrara, deaths 1911, number 140. Invented for this example."
+  },
+  "ex_birth_aldo": {
+   "kind": "Civil record",
+   "cite": "Barre, Vermont, births 1915, certificate 77. Invented for this example."
+  },
+  "ex_death_lucia": {
+   "kind": "Civil record",
+   "cite": "Barre, Vermont, deaths 1918, certificate 203. Invented for this example."
+  },
+  "ex_mar_assunta": {
+   "kind": "Civil record",
+   "cite": "Barre, Vermont, marriages 1920, certificate 9. Invented for this example."
+  },
+  "ex_citizen": {
+   "kind": "Court record",
+   "cite": "Certificate of citizenship for Carlo Marchetti, Barre, Vermont, 14 May 1926. Invented for this example."
+  },
+  "ex_census_barre": {
+   "kind": "Census",
+   "cite": "1930 census, Barre, Vermont, sheet 7B. Invented for this example."
+  },
+  "ex_death_carlo": {
+   "kind": "Civil record",
+   "cite": "Barre, Vermont, deaths 1936, certificate 41. Invented for this example."
+  },
+  "ex_telegram": {
+   "kind": "Military record",
+   "cite": "Telegram to Assunta Marchetti, received at Barre, 3 October 1944. Invented for this example."
+  },
+  "ex_birth_peter": {
+   "kind": "Civil record",
+   "cite": "Barre, Vermont, births 1921, certificate 58. Invented for this example."
+  },
+  "ex_mar_peter": {
+   "kind": "Civil record",
+   "cite": "Gloucester, Massachusetts, marriages 1948, certificate 133. Invented for this example."
+  },
+  "ex_death_peter": {
+   "kind": "Civil record",
+   "cite": "Gloucester, Massachusetts, deaths 1990, certificate 72. Invented for this example."
+  },
+  "ex_death_assunta": {
+   "kind": "Gravestone",
+   "cite": "Marchetti stone, Hope Cemetery, Barre, Vermont. Invented for this example."
+  },
+  "ex_bap_einar": {
+   "kind": "Church register",
+   "cite": "Vågan parish, Norway, baptisms 1894, boys, number 22. Invented for this example."
+  },
+  "ex_birth_signe": {
+   "kind": "Church register",
+   "cite": "St Mary’s parish, Bergen, baptisms 1900, girls, number 40. Invented for this example."
+  },
+  "ex_mar_einar": {
+   "kind": "Civil record",
+   "cite": "Gloucester, Massachusetts, marriages 1924, certificate 96. Invented for this example."
+  },
+  "ex_death_einar": {
+   "kind": "Civil record",
+   "cite": "Gloucester, Massachusetts, deaths 1957, certificate 15. Invented for this example."
+  },
+  "ex_burial_ole": {
+   "kind": "Church register",
+   "cite": "Vågan parish, Norway, burials 1921, men, number 7. Invented for this example."
+  },
+  "ex_birth_ingrid": {
+   "kind": "Civil record",
+   "cite": "Gloucester, Massachusetts, births 1926, certificate 188. Invented for this example."
+  },
+  "ex_death_ingrid": {
+   "kind": "Newspaper",
+   "cite": "Death notice for Ingrid (Solheim) Marchetti, 2014. Invented for this example."
+  },
+  "ex_dust": {
+   "kind": "Book",
+   "cite": "U.S. Public Health Service, The Health of Workers in Dusty Trades, part II: Exposure to Siliceous Dust (Granite Industry), Public Health Bulletin 187, 1929."
+  }
+ },
+ "artifacts": [
+  {
+   "id": "ex-baptism-manuel",
+   "title": "Manuel’s baptism in Horta",
+   "kind": "Births and baptisms",
+   "type": "Church register",
+   "date": "20 August 1893",
+   "place": "Horta, Azores",
+   "src": "ex_bap_manuel",
+   "people": [
+    "ex_manuel",
+    "ex_antonio",
+    "ex_isabel"
+   ],
+   "img": [
+    "baptism-manuel-1893.jpg"
+   ],
+   "rows": [
+    [
+     "Child",
+     "Manuel, born 9 August at four in the morning"
+    ],
+    [
+     "Father",
+     "António de Avelar, seaman"
+    ],
+    [
+     "Mother",
+     "Isabel da Silveira"
+    ],
+    [
+     "Home",
+     "Rua do Mar"
+    ],
+    [
+     "Godparents",
+     "José da Silveira, cooper, and Rosa de Avelar"
+    ]
+   ],
+   "analysis": "It calls António a seaman, which is the first solid support for the family’s story about him. The parents match those on Manuel’s marriage certificate in New Bedford."
+  },
+  {
+   "id": "ex-crew-list",
+   "title": "A ship’s boy called Antone Avellar",
+   "kind": "Work",
+   "type": "Crew list",
+   "date": "17 June 1879",
+   "place": "New Bedford, Massachusetts",
+   "src": "ex_crew",
+   "people": [
+    "ex_antonio"
+   ],
+   "img": [
+    "crew-list-1879.jpg"
+   ],
+   "rows": [
+    [
+     "Name",
+     "Antone Avellar"
+    ],
+    [
+     "Station",
+     "Boy"
+    ],
+    [
+     "Place of birth",
+     "Fayal"
+    ],
+    [
+     "Age",
+     "18"
+    ],
+    [
+     "Note",
+     "Left the ship at New Bedford, November 1880. Wages not claimed"
+    ]
+   ],
+   "analysis": "The right age, the right island, and a boy who left without his pay. It fits the story of jumping ship very well, but Avelar was a common name on Faial, so this stays a lead.",
+   "hyp": true
+  },
+  {
+   "id": "ex-marriage-manuel",
+   "title": "Manuel and Maria’s marriage certificate",
+   "kind": "Marriages",
+   "type": "Marriage certificate",
+   "date": "5 February 1921",
+   "place": "New Bedford, Massachusetts",
+   "src": "ex_mar_manuel",
+   "people": [
+    "ex_manuel",
+    "ex_maria",
+    "ex_antonio",
+    "ex_isabel"
+   ],
+   "img": [
+    "marriage-avelar-darosa-1921.jpg"
+   ],
+   "rows": [
+    [
+     "Groom",
+     "Manuel Avelar, 27, stevedore"
+    ],
+    [
+     "His parents",
+     "Antonio Avelar and Isabel Silveira"
+    ],
+    [
+     "Bride",
+     "Maria da Rosa, 21, cotton spinner"
+    ],
+    [
+     "Her parents",
+     "João da Rosa and Ana Dutra"
+    ]
+   ],
+   "analysis": "It names both sets of parents. Manuel’s match his baptism in Horta, and that is what carries this line back across the Atlantic."
+  },
+  {
+   "id": "ex-census-1901",
+   "title": "Hanora Quinlan’s household",
+   "kind": "Census",
+   "type": "Census return",
+   "date": "31 March 1901",
+   "place": "Queenstown, County Cork",
+   "src": "ex_census_1901",
+   "people": [
+    "ex_hanora",
+    "ex_patrick"
+   ],
+   "img": [
+    "census-quinlan-1901.jpg"
+   ],
+   "rows": [
+    [
+     "Hanora Quinlan",
+     "31, laundress, widow"
+    ],
+    [
+     "Mary Quinlan",
+     "8, daughter"
+    ],
+    [
+     "Patrick Quinlan",
+     "5, son"
+    ],
+    [
+     "Ellen Walsh",
+     "66, mother"
+    ]
+   ],
+   "analysis": "Hanora is already a widow, so Patrick’s father died before April 1901. Her mother’s surname tells us that Hanora was born Walsh."
+  },
+  {
+   "id": "ex-passenger-patrick",
+   "title": "Patrick sails for Boston",
+   "kind": "Journeys",
+   "type": "Passenger list",
+   "date": "21 April 1913",
+   "place": "Boston, Massachusetts",
+   "src": "ex_ship_patrick",
+   "people": [
+    "ex_patrick"
+   ],
+   "img": [
+    "passenger-list-1913.jpg"
+   ],
+   "rows": [
+    [
+     "Name",
+     "Patrick Quinlan, 17, labourer"
+    ],
+    [
+     "Last home",
+     "Queenstown"
+    ],
+    [
+     "Going to",
+     "Fall River, Massachusetts"
+    ],
+    [
+     "Joining",
+     "Uncle, John Walsh, 40 Mill Street"
+    ]
+   ],
+   "analysis": "The uncle is a Walsh, his mother’s family. That is how we know this is our Patrick and not another boy of the same name."
+  },
+  {
+   "id": "ex-death-lucia",
+   "title": "Lucia’s death certificate",
+   "kind": "Deaths and burials",
+   "type": "Death certificate",
+   "date": "9 October 1918",
+   "place": "Barre, Vermont",
+   "src": "ex_death_lucia",
+   "people": [
+    "ex_lucia",
+    "ex_carlo"
+   ],
+   "img": [
+    "death-lucia-1918.jpg"
+   ],
+   "rows": [
+    [
+     "Name",
+     "Lucia Marchetti, born Bertoni"
+    ],
+    [
+     "Age",
+     "26 years, 4 months"
+    ],
+    [
+     "Cause",
+     "Influenza, six days, then pneumonia"
+    ],
+    [
+     "Husband",
+     "Carlo Marchetti, granite carver"
+    ],
+    [
+     "Note",
+     "No public funeral, by order"
+    ]
+   ],
+   "analysis": "She was buried the next day with no public funeral, because gatherings had been stopped. Aldo was three."
+  },
+  {
+   "id": "ex-citizen-carlo",
+   "title": "Carlo becomes a citizen",
+   "kind": "Journeys",
+   "type": "Certificate of citizenship",
+   "date": "14 May 1926",
+   "place": "Barre, Vermont",
+   "src": "ex_citizen",
+   "people": [
+    "ex_carlo",
+    "ex_assunta",
+    "ex_aldo",
+    "ex_peter"
+   ],
+   "img": [
+    "naturalization-carlo-1926.jpg"
+   ],
+   "rows": [
+    [
+     "Name",
+     "Carlo Marchetti, 38, stone carver"
+    ],
+    [
+     "Wife",
+     "Assunta, 29"
+    ],
+    [
+     "Children",
+     "Aldo, 10; Peter, 5"
+    ],
+    [
+     "Marks",
+     "Scar, left thumb"
+    ]
+   ],
+   "analysis": "It puts both sons in one household and gives the only description we have of Carlo: five foot six, already grey at thirty-eight."
+  },
+  {
+   "id": "ex-census-1930",
+   "title": "The Marchettis on Blackwell Street",
+   "kind": "Census",
+   "type": "Census page",
+   "date": "8 April 1930",
+   "place": "Barre, Vermont",
+   "src": "ex_census_barre",
+   "people": [
+    "ex_carlo",
+    "ex_assunta",
+    "ex_aldo",
+    "ex_peter"
+   ],
+   "img": [
+    "census-barre-1930.jpg"
+   ],
+   "rows": [
+    [
+     "Carlo Marchetti",
+     "42, carver, granite shed"
+    ],
+    [
+     "Assunta",
+     "33, wife"
+    ],
+    [
+     "Aldo",
+     "14, son"
+    ],
+    [
+     "Peter",
+     "9, son"
+    ],
+    [
+     "Enrico Rossi",
+     "51, lodger, polisher"
+    ]
+   ],
+   "analysis": "The census calls both boys sons of the house and does not mention that Aldo had a different mother. His birth record does."
+  },
+  {
+   "id": "ex-telegram",
+   "title": "The telegram about Aldo",
+   "kind": "War",
+   "type": "Telegram",
+   "date": "3 October 1944",
+   "place": "Barre, Vermont",
+   "src": "ex_telegram",
+   "people": [
+    "ex_aldo",
+    "ex_assunta"
+   ],
+   "img": [
+    "telegram-aldo-1944.jpg"
+   ],
+   "rows": [
+    [
+     "To",
+     "Mrs Assunta Marchetti, Blackwell Street"
+    ],
+    [
+     "Message",
+     "Your son Sergeant Aldo C. Marchetti was killed in action on fourteen September in Italy"
+    ],
+    [
+     "Received",
+     "3 October 1944, 9.42 in the morning"
+    ]
+   ],
+   "analysis": "It took nineteen days to reach her. It says “your son”, and nobody in the family ever put it another way."
+  },
+  {
+   "id": "ex-baptism-einar",
+   "title": "Einar’s baptism in Lofoten",
+   "kind": "Births and baptisms",
+   "type": "Church register",
+   "date": "11 March 1894",
+   "place": "Vågan, Norway",
+   "src": "ex_bap_einar",
+   "people": [
+    "ex_einar",
+    "ex_ole"
+   ],
+   "img": [
+    "baptism-einar-1894.jpg"
+   ],
+   "rows": [
+    [
+     "Child",
+     "Einar, born 2 February"
+    ],
+    [
+     "Father",
+     "Ole Hansen Solheim, fisherman"
+    ],
+    [
+     "Mother",
+     "Berit Nilsdatter"
+    ],
+    [
+     "Home",
+     "Svolvær"
+    ]
+   ],
+   "analysis": "He was baptised five weeks after he was born, in the middle of the winter cod season. The mother’s name is here, but we have not yet found her anywhere else."
+  },
+  {
+   "id": "ex-postcard",
+   "title": "Signe’s postcard home",
+   "kind": "Letters and papers",
+   "type": "Postcard",
+   "date": "22 June 1924",
+   "place": "Gloucester, Massachusetts",
+   "src": "ex_postcard",
+   "people": [
+    "ex_signe",
+    "ex_einar"
+   ],
+   "img": [
+    "postcard-signe-1924.jpg"
+   ],
+   "rows": [
+    [
+     "To",
+     "Miss Kari Dahl, Strandgaten, Bergen"
+    ],
+    [
+     "Message",
+     "“It is done. We were married on Saturday in the seamen’s church, with rain on the roof the whole time, so I felt at home.”"
+    ],
+    [
+     "Also",
+     "“Tell Mother I have the fiddle safe.”"
+    ]
+   ],
+   "analysis": "She wrote it the day after the wedding. Kari’s granddaughter posted it back to the family in 1998. It also dates the fiddle’s crossing."
+  },
+  {
+   "id": "ex-wedding-1950",
+   "title": "A wedding in three languages",
+   "kind": "Newspapers",
+   "type": "Newspaper cutting",
+   "date": "12 June 1950",
+   "place": "Fall River, Massachusetts",
+   "src": "ex_clipping",
+   "people": [
+    "ex_joseph",
+    "ex_margaret",
+    "ex_patrick",
+    "ex_bridget",
+    "ex_manuel",
+    "ex_maria"
+   ],
+   "img": [
+    "newspaper-wedding-1950.jpg"
+   ],
+   "rows": [
+    [
+     "Bride",
+     "Margaret Quinlan, in ivory satin and her mother’s lace"
+    ],
+    [
+     "Groom",
+     "Joseph Avelar, baker"
+    ],
+    [
+     "Breakfast",
+     "For sixty, at the Azorean hall"
+    ],
+    [
+     "Toasts",
+     "In three languages"
+    ]
+   ],
+   "analysis": "Both sets of parents are named. It also has the lace collar and the sweet bread, which the family still has in different ways."
+  },
+  {
+   "id": "ex-recipe",
+   "title": "Maria’s sweet bread",
+   "kind": "Letters and papers",
+   "type": "Recipe card",
+   "date": "1951",
+   "place": "Fall River, Massachusetts",
+   "src": "ex_recipe",
+   "people": [
+    "ex_maria",
+    "ex_margaret",
+    "ex_manuel"
+   ],
+   "img": [
+    "recipe-sweet-bread.jpg"
+   ],
+   "rows": [
+    [
+     "Flour",
+     "5 pounds"
+    ],
+    [
+     "Eggs",
+     "1 dozen, warm"
+    ],
+    [
+     "Method",
+     "Knead until it stops talking back"
+    ],
+    [
+     "Rising",
+     "Wrap in Manuel’s coat. Leave till morning"
+    ]
+   ],
+   "analysis": "Margaret wrote it down while Maria talked. The quantities would feed a street, which was the point."
+  },
+  {
+   "id": "ex-burials-michael",
+   "title": "Two burials, one name",
+   "kind": "Deaths and burials",
+   "type": "Church register",
+   "date": "1896 and 1899",
+   "place": "Queenstown, County Cork",
+   "src": "ex_michaels",
+   "people": [
+    "ex_michael"
+   ],
+   "rows": [
+    [
+     "19 June 1896",
+     "Michael Quinlan, railway porter, aged 41"
+    ],
+    [
+     "8 November 1899",
+     "Michael Quinlan, ship’s carpenter, aged 33, drowned"
+    ]
+   ],
+   "analysis": "Hanora was widowed by 1901, and either man could have been her husband. The carpenter is nearer her age. That is a reason to look, not a reason to decide.",
+   "hyp": true
+  },
+  {
+   "id": "ex-interview-rose",
+   "title": "Rose and the tin box",
+   "kind": "Family memories",
+   "type": "Interview",
+   "date": "March 2026",
+   "place": "Fall River, Massachusetts",
+   "src": "ex_rose_talk",
+   "people": [
+    "ex_rose",
+    "ex_antonio",
+    "ex_maria",
+    "ex_manuel"
+   ],
+   "rows": [
+    [
+     "On António",
+     "“He jumped ship. That was always the story. Nobody said from what.”"
+    ],
+    [
+     "On Maria",
+     "“She hated the mill. She’d show you her hands.”"
+    ],
+    [
+     "On the coat",
+     "“It smelled of tar and bread. I’d know it now.”"
+    ]
+   ],
+   "analysis": "Rose is our only source for the jumping ship story. She heard it from her grandfather Manuel, António’s son, so it is one step away from the man himself."
+  }
+ ],
+ "pictures": {
+  "ex_horta": {
+   "file": "horta_whalers.jpg",
+   "group": "Azores",
+   "title": "Whalers in Horta harbour, 1848",
+   "text": "Part of a long painting of a whaling voyage. American whaleships stopped at Horta for food, water and crew.",
+   "people": [
+    "ex_antonio",
+    "ex_isabel"
+   ],
+   "place": "horta",
+   "by": "Russell & Purrington",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Horta_purrington_%26_russel.jpg"
+  },
+  "ex_chart": {
+   "file": "horta_chart.jpg",
+   "group": "Azores",
+   "title": "A sailor’s chart of Horta Bay, 1884",
+   "text": "Printed about when António was going to sea. The figures are depths.",
+   "people": [
+    "ex_antonio",
+    "ex_manuel"
+   ],
+   "place": "horta",
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:IMRAY(1884)_p0069_HORTA_BAY.jpg"
+  },
+  "ex_scrimshaw": {
+   "file": "scrimshaw.jpg",
+   "group": "Azores",
+   "title": "A ship scratched into a whale’s tooth",
+   "text": "Whalemen made these to pass the time. This one is in a library in Sydney and is not the family’s.",
+   "people": [
+    "ex_antonio"
+   ],
+   "pos": 55,
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Whale_Tooth_Scrimshaw_State_Library_of_New_South_Wales_SAFE_DR_40.jpg"
+  },
+  "ex_queenstown": {
+   "file": "queenstown.jpg",
+   "group": "Ireland",
+   "title": "Queenstown from the water, about 1900",
+   "text": "The town as Patrick and Bridget knew it, with the cathedral still without its spire.",
+   "people": [
+    "ex_patrick",
+    "ex_bridget",
+    "ex_hanora"
+   ],
+   "place": "queenstown",
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Queenstown._County_Cork,_Ireland-LCCN2002717381.jpg"
+  },
+  "ex_harbour": {
+   "file": "queenstown_harbour.jpg",
+   "group": "Ireland",
+   "title": "Queenstown harbour, about 1900",
+   "text": "Ships for America called here for passengers and post.",
+   "people": [
+    "ex_patrick",
+    "ex_michael"
+   ],
+   "place": "queenstown",
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Queenstown_Harbor._County_Cork,_Ireland-LCCN2002717382.jpg"
+  },
+  "ex_mill": {
+   "file": "fallriver_mill.jpg",
+   "group": "Massachusetts",
+   "title": "The Pocasset Mills, Fall River",
+   "text": "One of the cotton mills that drew people to Fall River. We do not know which mill Patrick worked in.",
+   "people": [
+    "ex_patrick",
+    "ex_maria"
+   ],
+   "place": "fallriver",
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Pocasset_Mills_Fall_River.jpg"
+  },
+  "ex_gloucester": {
+   "file": "gloucester_schooner.jpg",
+   "group": "Massachusetts",
+   "title": "A schooner off the New England shore, 1900",
+   "text": "Einar’s kind of boat, from a book about this coast.",
+   "people": [
+    "ex_einar",
+    "ex_peter"
+   ],
+   "place": "gloucester",
+   "by": "",
+   "lic": "No restrictions",
+   "url": "https://commons.wikimedia.org/wiki/File:Seashore_of_New_England_(1900)_(14755869191).jpg"
+  },
+  "ex_genoa": {
+   "file": "genoa.jpg",
+   "group": "Italy",
+   "title": "Genoa and its lighthouse, about 1890",
+   "text": "The port that Carlo and Lucia sailed from.",
+   "people": [
+    "ex_carlo",
+    "ex_lucia",
+    "ex_assunta"
+   ],
+   "place": "genoa",
+   "by": "The Library of Congress",
+   "lic": "No restrictions",
+   "url": "https://commons.wikimedia.org/wiki/File:View_towards_the_lighthouse,_Genoa,_Italy_(LOC)_(4711364515).jpg"
+  },
+  "ex_quarry": {
+   "file": "barre_quarry.jpg",
+   "group": "Vermont",
+   "title": "A granite quarry in Vermont",
+   "text": "From a 1915 schoolbook. The stone went from quarries like this to the carving sheds.",
+   "people": [
+    "ex_carlo"
+   ],
+   "place": "barre",
+   "by": "Mason S. Stone",
+   "lic": "No restrictions",
+   "url": "https://commons.wikimedia.org/wiki/File:A_text_book_of_the_geography,_history,_constitution_and_civil_government_of_Vermont;_also_Constitution_and_civil_government_of_the_U._S.,_a_publication_expressly_prepared_to_comply_with_Vermont%27s_(14590739488).jpg"
+  },
+  "ex_accordion": {
+   "file": "accordion.jpg",
+   "group": "Things",
+   "title": "An accordion",
+   "text": "Peter played his at every wedding in Gloucester, invited or not. This much grander one is French, from the 1800s, and is in the Metropolitan Museum in New York.",
+   "people": [
+    "ex_peter"
+   ],
+   "by": "Alexandre Pere & Fils",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Accordion_MET_DP105215.jpg"
+  },
+  "ex_svolvaer": {
+   "file": "svolvaer.jpg",
+   "group": "Norway",
+   "title": "Svolvær in Lofoten, about 1900",
+   "text": "Einar was a small boy here when this was made.",
+   "people": [
+    "ex_einar",
+    "ex_ole"
+   ],
+   "place": "svolvaer",
+   "pos": 70,
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Svolv%C3%A6r_Photochrom_LOC.jpg"
+  },
+  "ex_boat": {
+   "file": "nordland_boat.jpg",
+   "group": "Norway",
+   "title": "A Nordland boat under sail, about 1900",
+   "text": "Families in northern Norway fished and carried cargo in open boats like this one.",
+   "people": [
+    "ex_ole",
+    "ex_einar"
+   ],
+   "by": "The Library of Congress",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:In_Nordlandsbaad,_Nordland,_Norway_(LOC).jpg"
+  },
+  "ex_bergen": {
+   "file": "bergen_harbour.jpg",
+   "group": "Norway",
+   "title": "Bergen harbour, about 1900",
+   "text": "The year Signe was born.",
+   "people": [
+    "ex_signe"
+   ],
+   "place": "bergen",
+   "by": "Photochrom Print Collection",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:General_view_from_Walkendorff%27s_Tower,_Bergen,_Norway-LCCN2001699454.jpg"
+  },
+  "ex_market": {
+   "file": "bergen_market.jpg",
+   "group": "Norway",
+   "title": "The fish market in Bergen, about 1900",
+   "text": "Strandgaten, where Signe’s sister lived, runs back from the harbour here.",
+   "people": [
+    "ex_signe"
+   ],
+   "place": "bergen",
+   "by": "",
+   "lic": "Public domain",
+   "url": "https://commons.wikimedia.org/wiki/File:Fish_market,_Bergen,_Norway_(LOC).jpg"
+  },
+  "ex_fiddle": {
+   "file": "hardanger_fiddle.jpg",
+   "group": "Things",
+   "title": "A Hardanger fiddle",
+   "text": "The kind of fiddle Signe carried over, with extra strings that hum beneath the bow. This one is in the Metropolitan Museum in New York.",
+   "people": [
+    "ex_signe",
+    "ex_daniel"
+   ],
+   "by": "",
+   "lic": "CC0",
+   "url": "https://commons.wikimedia.org/wiki/File:Hardanger_Fiddle_MET_DP167430.jpg"
+  }
+ },
+ "parts": [
+  {
+   "title": "How they got here",
+   "note": "Four harbours, and what we can and cannot prove about leaving them."
+  },
+  {
+   "title": "Work and war",
+   "note": "The Marchettis in Vermont and Italy."
+  },
+  {
+   "title": "At home",
+   "note": ""
+  }
+ ],
+ "partOrder": [
+  "How they got here",
+  "Work and war",
+  "At home"
+ ],
+ "chapters": [
+  {
+   "id": "ex-lofoten",
+   "part": "How they got here",
+   "title": "From one cod to another",
+   "dek": "A fisherman, a fiddle and a borrowed collar",
+   "when": "1894 to 1957",
+   "shot": "ex_svolvaer",
+   "paras": [
+    "[[ex_einar|Einar Solheim]] was born in February, when the cod come in to Lofoten and every man who can hold a line is out after them. He was five weeks old before anyone had time to baptise him.",
+    "His father [[ex_ole|Ole]] fished, so Einar fished. At some point he left, and we do not know how. No passenger list has his name. He may have come over as crew, walked down the gangway and kept walking.",
+    "He walked as far as Gloucester, Massachusetts, where men went out after cod.",
+    "[[ex_signe|Signe Dahl]] came from Bergen, a city, and let people know it. She had brought her father’s Hardanger fiddle across the ocean wrapped in a petticoat. They married on 21 June 1924. The next day she wrote to her sister: “Einar wore a borrowed collar. There were eleven at table and one whole halibut.”",
+    "The postcard reached Bergen and stayed there for seventy-four years, until her sister’s granddaughter posted it back. The fiddle never left. [[ex_daniel|Daniel]] has it now.",
+    "How sure is this? The baptism, the marriage and the postcard are all here to see. How Einar crossed is a guess. That the hats were better in Gloucester is what he told [[ex_ingrid|Ingrid]], and we have not looked into it."
+   ],
+   "pics": [
+    [
+     0,
+     "ex_svolvaer"
+    ],
+    [
+     1,
+     "ex_boat"
+    ],
+    [
+     3,
+     "ex_fiddle"
+    ],
+    [
+     4,
+     "ex_bergen"
+    ]
+   ],
+   "docs": [
+    "ex-baptism-einar",
+    "ex-postcard"
+   ]
+  },
+  {
+   "id": "ex-jumped-ship",
+   "part": "How they got here",
+   "title": "The boy who jumped ship",
+   "dek": "A family legend, a crew list and a common name",
+   "when": "1879 to 1912",
+   "shot": "ex_horta",
+   "paras": [
+    "Every family has one story it tells without being asked. In ours, [[ex_antonio|António de Avelar]] jumped ship.",
+    "Nobody could say which ship, or where, or why. [[ex_rose|Rose]] had it from her grandfather [[ex_manuel|Manuel]], who was António’s son, and he told it as if everyone already knew the rest.",
+    "It is the right island for such a story. For most of the 1800s, whaleships from New Bedford stopped at Horta for water, vegetables and men. A boy with no money could step aboard and find himself, two years later, in Massachusetts.",
+    "Then a crew list turned up. In June 1879 the bark Marguerite Penn left New Bedford with a ship’s boy called Antone Avellar, eighteen, born on Fayal. At the bottom of the page, in another hand, someone has written that Avellar left the ship in November 1880 and never came for his wages.",
+    "Whoever he was, our António did not stay away. By January 1888 he was back in Horta, marrying [[ex_isabel|Isabel da Silveira]], a cooper’s daughter from the street by the harbour. When Manuel was baptised five years later, the priest wrote down his father’s trade: seaman.",
+    "António died in February 1912. In May, Manuel stepped off a schooner in New Bedford, the very port his father may once have run from.",
+    "How sure is this? António’s marriage, work and death are in the Horta registers. The jumping ship is family memory. The crew list fits, but Avelar is a common name on the island, so we have marked it as a lead. His seaman’s papers in Horta could settle it."
+   ],
+   "pics": [
+    [
+     2,
+     "ex_horta"
+    ],
+    [
+     3,
+     "ex_chart"
+    ],
+    [
+     4,
+     "ex_scrimshaw"
+    ]
+   ],
+   "docs": [
+    "ex-crew-list",
+    "ex-baptism-manuel",
+    "ex-interview-rose"
+   ]
+  },
+  {
+   "id": "ex-two-michaels",
+   "part": "How they got here",
+   "title": "Two men called Michael Quinlan",
+   "dek": "Why there is a gap in the tree, and why it is staying there",
+   "when": "1895 to 1901",
+   "shot": "ex_queenstown",
+   "paras": [
+    "[[ex_patrick|Patrick Quinlan]] told his children that his father was “lost”. They took it to mean drowned. It might have meant that nobody spoke of him.",
+    "In the 1901 census Patrick is five. His mother [[ex_hanora|Hanora]] is thirty-one, a widow, and takes in washing. So his father had died by then. His baptism ought to give the name, and it nearly does: the page is torn, and what is left reads “Mich”.",
+    "The burial register has a Michael Quinlan who fits. [[ex_michael|He was a ship’s carpenter]], thirty-three, drowned in the harbour in November 1899. Lost, in fact.",
+    "It also has another one. This Michael Quinlan was a railway porter who died in June 1896, aged forty-one, when Patrick was eight months old.",
+    "It would be easy to choose the carpenter. He is closer to Hanora’s age, he drowned, and he makes the better story. Those are the reasons to be careful. If we are wrong, every generation behind him belongs to someone else.",
+    "How sure is this? Hanora is confirmed as Patrick’s mother. His father is not known. The carpenter is shown with a dotted line, and will stay that way until we find Hanora’s marriage or a clean copy of the baptism."
+   ],
+   "pics": [
+    [
+     1,
+     "ex_queenstown"
+    ],
+    [
+     2,
+     "ex_harbour"
+    ]
+   ],
+   "docs": [
+    "ex-census-1901",
+    "ex-burials-michael",
+    "ex-passenger-patrick"
+   ]
+  },
+  {
+   "id": "ex-dust",
+   "part": "Work and war",
+   "title": "The rose carver",
+   "dek": "Carlo Marchetti cut flowers into granite, and it cost him his life",
+   "when": "1888 to 1936",
+   "shot": "ex_quarry",
+   "paras": [
+    "[[ex_carlo|Carlo Marchetti]] grew up beneath mountains of white marble. His father [[ex_pietro|Pietro]] cut it out of the hill, and Carlo learned to carve it.",
+    "He married [[ex_lucia|Lucia Bertoni]] in Carrara in April 1912, and about a year later they sailed from Genoa. They were going to Barre, Vermont, where the stone was grey and hard, and a good carver could earn far more than at home. Many of the men in the sheds spoke Italian.",
+    "Their son [[ex_aldo|Aldo]] was born in 1915. In October 1918 influenza went through Barre, and Lucia was dead in six days. There was no funeral, because gatherings had been stopped.",
+    "Carlo married again in 1920. [[ex_assunta|Assunta Orsini]] took on the boy as well as the man, and [[ex_peter|Peter]] was born the year after.",
+    "What Carlo did best was roses. Granite does not want to be a rose. It has to be worked with air-driven tools, close to the face, and it comes off as a dust as fine as flour. In winter the shed doors were kept shut.",
+    "He died in March 1936, at forty-eight. The certificate says silicosis. Assunta went to the shed for his tools, brought them home and told Peter that he could carve anything he liked, so long as it was wood.",
+    "How sure is this? The marriages, births and deaths are all in the records. The year they sailed is worked out from Aldo’s birth. What Assunta said about the tools comes from [[ex_ellen|Ellen]], who was told it by her father. She still has the chisels."
+   ],
+   "pics": [
+    [
+     1,
+     "ex_genoa"
+    ],
+    [
+     4,
+     "ex_quarry"
+    ]
+   ],
+   "docs": [
+    "ex-death-lucia",
+    "ex-citizen-carlo",
+    "ex-census-1930"
+   ]
+  },
+  {
+   "id": "ex-aldo",
+   "part": "Work and war",
+   "title": "Twenty-five miles from Carrara",
+   "dek": "Aldo Marchetti went to Italy once",
+   "when": "1915 to 1944",
+   "paras": [
+    "[[ex_aldo|Aldo Marchetti]] was three when his mother died and four when his father married again. By the 1930 census he was fourteen, and the man with the clipboard wrote him down as Assunta’s son. She did not correct it.",
+    "He grew up on stories of Carrara: the white hills, the saints’ days, the cousins. He had the language and all the street names, and had never seen it.",
+    "In September 1944 he was a sergeant with the American army in Tuscany, moving north. On a clear day he could have seen the marble from where he was.",
+    "He was killed on the fourteenth. The telegram reached Blackwell Street nineteen days later. It was addressed to [[ex_assunta|Assunta]], and it said “your son”.",
+    "How sure is this? The date comes from the telegram, which says only “in Italy”. That he was near Lucca is what [[ex_peter|Peter]] told his daughter. His army file would show exactly where, and we have not sent for it yet."
+   ],
+   "pics": [],
+   "docs": [
+    "ex-telegram",
+    "ex-census-1930"
+   ],
+   "quote": "It said “your son”, and nobody ever put it another way."
+  },
+  {
+   "id": "ex-tin-box",
+   "part": "At home",
+   "title": "Knead until it stops talking back",
+   "dek": "A coat, a recipe and a wedding in three languages",
+   "when": "1920 to today",
+   "shot": "ex_mill",
+   "paras": [
+    "[[ex_maria|Maria da Rosa]] came to New Bedford in 1920 to spin cotton. She hated the noise. Sixty years later she would still hold out her hands to show you what the thread had done.",
+    "What she liked was bread, and one bread above all: the sweet loaf made for the feast of the Holy Ghost, when every Azorean parish feeds whoever comes. She made it at night, said the blessing over the dough, wrapped the bowl in [[ex_manuel|Manuel]]’s dockside coat and left it until morning.",
+    "In 1950 her son [[ex_joseph|Joseph]] married [[ex_margaret|Margaret Quinlan]], whose father mended looms. The Fall River paper noted the lace collar, which was from Queenstown, the sweet bread, which was from Horta, and the toasts, which were in three languages “and understood in all of them”.",
+    "The next year Margaret sat her mother-in-law down and wrote out the recipe. It serves a street. “I asked why the coat,” she put at the bottom. “She said ‘it is the warm one’.”",
+    "Joseph baked it on Alden Street for thirty years. The card lives in a tin box, and the tin box lives with [[ex_rose|Rose]].",
+    "How do we know? The recipe and the cutting are in the box. The hands and the smell of the coat are Rose’s memory. The third language was probably Irish, but nobody who was there is left to ask."
+   ],
+   "pics": [
+    [
+     0,
+     "ex_mill"
+    ]
+   ],
+   "docs": [
+    "ex-recipe",
+    "ex-wedding-1950",
+    "ex-marriage-manuel",
+    "ex-interview-rose"
+   ]
+  }
+ ],
+ "groups": [
+  {
+   "id": "ex-sea",
+   "title": "Went to sea",
+   "head": "Work",
+   "people": [
+    "ex_antonio",
+    "ex_ole",
+    "ex_einar",
+    "ex_joseph",
+    "ex_michael"
+   ]
+  },
+  {
+   "id": "ex-stone",
+   "title": "Worked in stone",
+   "head": "Work",
+   "people": [
+    "ex_pietro",
+    "ex_carlo"
+   ]
+  },
+  {
+   "id": "ex-crossed",
+   "title": "Crossed the Atlantic",
+   "head": "Journeys",
+   "people": [
+    "ex_antonio",
+    "ex_manuel",
+    "ex_maria",
+    "ex_patrick",
+    "ex_bridget",
+    "ex_carlo",
+    "ex_lucia",
+    "ex_assunta",
+    "ex_einar",
+    "ex_signe"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "kind": "Ask the family",
+   "title": "Ask Ellen about the chisels",
+   "text": "Some have initials stamped on them. If any say P.M., they may have been [[ex_pietro|Pietro]]’s before they were Carlo’s.",
+   "cost": "Free"
+  },
+  {
+   "kind": "Ask the family",
+   "title": "Photograph everything in the tin box",
+   "text": "Rose has said yes. Do both sides of each thing, including the blank ones.",
+   "cost": "Free"
+  },
+  {
+   "kind": "Look online",
+   "title": "Look for Hanora’s marriage outside Queenstown",
+   "text": "It is not in St Colman’s, so try the parishes around the harbour, 1888 to 1893. It would name [[ex_patrick|Patrick]]’s father.",
+   "cost": "Free"
+  },
+  {
+   "kind": "Look online",
+   "title": "Find Carlo and Lucia’s ship",
+   "text": "Genoa to New York, April 1912 to early 1915. Try Marchetti and Bertoni, since Italian wives were often listed under their own names.",
+   "cost": "Free"
+  },
+  {
+   "kind": "Send for",
+   "title": "Aldo’s army file",
+   "text": "It should show where he was killed. Files from that war can be incomplete.",
+   "cost": "Small fee, ask first"
+  }
+ ],
+ "log": [
+  {
+   "family": "Quinlan",
+   "search": "St Colman’s, Queenstown, marriages 1885 to 1895",
+   "result": "Not found",
+   "date": "April 2026",
+   "note": "Read every page. No Quinlan and Walsh marriage"
+  },
+  {
+   "family": "Quinlan",
+   "search": "St Colman’s, Queenstown, burials 1890 to 1900",
+   "result": "Two men",
+   "date": "April 2026",
+   "note": "Two called Michael Quinlan, 1896 and 1899"
+  },
+  {
+   "family": "Avelar",
+   "search": "New Bedford crew lists 1875 to 1885, Avelar and spellings like it",
+   "result": "One lead",
+   "date": "May 2026",
+   "note": "Antone Avellar, 1879. Not proven"
+  },
+  {
+   "family": "Marchetti",
+   "search": "Boston passenger lists 1912 to 1915, Marchetti",
+   "result": "Not found",
+   "date": "May 2026",
+   "note": "Several men of the name, none from Carrara"
+  },
+  {
+   "family": "Solheim",
+   "search": "Boston and New York passenger lists 1912 to 1924, Einar Solheim",
+   "result": "Not found",
+   "date": "June 2026",
+   "note": "He may have crossed as crew"
+  }
+ ]
+}

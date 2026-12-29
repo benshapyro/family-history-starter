@@ -1,0 +1,64 @@
+# Family history starter
+
+A private website for your family's history, and the instructions that let an AI agent help you research it. It opens on your own computer, without the internet, and nothing in it goes anywhere.
+
+It comes with an invented family, so you can look round before you add anyone.
+
+## Look at the example
+
+You need [Node.js](https://nodejs.org) 20 or newer. If you don't have it, download the version marked "LTS" and run the installer. Nothing else is needed. Then, in this folder:
+
+```
+node scripts/build.mjs
+```
+
+Open `site/index.html` in your browser.
+
+You will see a family spreading out from the person in the middle, one ring for each generation. Click anyone for a small card, or open their full page. There is also a tree, a fan chart, a line for each life, a map that plays through the years, the records behind it all, and short stories. Links that nobody has proved are dotted.
+
+## Start your own
+
+You don't need to be technical. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, checks that it works and starts asking about your family.
+
+**Download a copy. Do not press "Fork" on GitHub.** A fork of a public project is public, and your family would be too.
+
+Your family lives in the `family/` folder and nowhere else. As soon as it has one person in it, the site shows your family and the invented one is gone. The two cannot mix: the build stops if anyone from the example turns up in your family. You can delete `example/` whenever you like.
+
+Already have a tree on Ancestry, MyHeritage or somewhere else? Export it as a GEDCOM file and ask your agent to import it. Its links start as unproven, and you prove them one at a time.
+
+## Make it yours
+
+`family/settings.json` has the title, the colours, the fonts and which pages to show. [docs/family-file.md](docs/family-file.md) explains that file and the family file.
+
+## How the research works
+
+The rules are in [AGENTS.md](AGENTS.md), and your agent reads them every time. The main ones: never invent anyone, show the evidence before adding a parent, say how sure each link is, respect each website's rules, and leave living people alone unless you ask.
+
+AI agents make mistakes, and a wrong grandparent makes everyone behind them wrong. Look at the records yourself.
+
+## Privacy
+
+- The site makes no requests to the internet. Links to sources open only when you click them.
+- Your agent is a different matter. What you tell it, and the papers you show it, go to the company that runs it, under your agreement with them.
+- Back up `family/` yourself. Nobody else has a copy.
+- Before you give the site to anyone, think about the living people in it.
+
+## Moving to a newer version
+
+Download the new version into a new folder, copy your `family/` folder into it in place of the empty one, and build. If you changed the code yourself, ask your agent to compare the two first.
+
+## Checking it
+
+```
+node scripts/check.mjs
+```
+
+This checks your family file, the links and the pictures. With an optional test browser it also opens every page at the size of a phone, a tablet and a laptop, and it tells you how to install that. `node tests/run.mjs` tests the starter itself.
+
+## Sending back a fix
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It is about making sure that your family does not come along with your fix.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE), and [CREDITS.md](CREDITS.md) for the pictures, the maps and the research toolkit this builds on.

@@ -1,0 +1,65 @@
+0 HEAD
+1 SOUR TestTree
+1 GEDC
+2 VERS 5.5.1
+1 CHAR UTF-8
+0 @I1@ INDI
+1 NAME Maren /Oakhollow/
+2 GIVN Maren
+2 SURN Oakhollow
+1 SEX F
+1 BIRT
+2 DATE 4 MAY 1985
+2 PLAC Halifax, Nova Scotia, Canada
+1 FAMC @F1@
+0 @I2@ INDI
+1 NAME Edmund /Oakhollow/
+1 SEX M
+1 BIRT
+2 DATE ABT 1950
+2 PLAC Halifax, Nova Scotia, Canada
+3 MAP
+4 LATI N44.6488
+4 LONG W63.5752
+1 BIRT
+2 DATE 1951
+1 FAMC @F2@
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Sigrún /Jónsdóttir/
+1 SEX F
+1 BIRT
+2 DATE BET 1951 AND 1953
+2 SOUR @S1@
+1 DEAT Y
+1 FAMS @F1@
+0 @I4@ INDI
+1 NAME Edmund /Oakhollow/
+1 SEX M
+1 DEAT
+2 DATE BEF 3 JAN 1990
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Wilf /Adopted/
+1 SEX M
+1 FAMC @F1@
+2 PEDI adopted
+0 @I6@ INDI
+1 NAME //
+1 SEX F
+1 FAMS @F2@
+0 @F1@ FAM
+1 HUSB @I2@
+1 WIFE @I3@
+1 CHIL @I1@
+1 CHIL @I5@
+1 MARR
+2 DATE 12 JUN 1980
+2 PLAC Reykjavík, Iceland
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I6@
+1 CHIL @I2@
+0 @S1@ SOUR
+1 TITL Someone else's online tree
+0 TRLR

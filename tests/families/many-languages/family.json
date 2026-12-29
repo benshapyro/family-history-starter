@@ -1,0 +1,247 @@
+{
+ "people": [
+  {
+   "id": "n1",
+   "name": "נועה בן־ארי",
+   "call": "נועה",
+   "sex": "f",
+   "alive": true,
+   "father": "n2",
+   "mother": "n3",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1992",
+     "place": "haifa",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n2",
+   "name": "יוסף בן־ארי",
+   "sex": "m",
+   "alive": true,
+   "father": "n4",
+   "mother": "n5",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1960",
+     "place": "haifa",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n3",
+   "name": "Đặng Thị Ngọc Ánh",
+   "surname": "Đặng",
+   "call": "Ánh",
+   "sex": "f",
+   "alive": true,
+   "father": "n6",
+   "mother": "n7",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1963",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "spouse": [
+    "n2"
+   ]
+  },
+  {
+   "id": "n4",
+   "name": "محمد عبد الرحمن الحسيني",
+   "sex": "m",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1930",
+     "place": "cairo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1999",
+     "place": "haifa",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n5",
+   "name": "Александра Константиновна Преображенская-Воскресенская",
+   "sex": "f",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1934",
+     "place": "kazan",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2011",
+     "place": "haifa",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "spouse": [
+    "n4"
+   ]
+  },
+  {
+   "id": "n6",
+   "name": "Đặng Văn Minh",
+   "surname": "Đặng",
+   "call": "Minh",
+   "sex": "m",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1935",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1990",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "n7",
+   "name": "陳美玲",
+   "sex": "f",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1938",
+     "place": "xiamen",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2015",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "maybe": {
+    "father": "n8"
+   }
+  },
+  {
+   "id": "n8",
+   "name": "陳大文",
+   "sex": "m",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1905",
+     "place": "xiamen",
+     "conf": "Possible",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "proof": "A clan book naming his daughters would prove it."
+  }
+ ],
+ "places": {
+  "haifa": {
+   "name": "Haifa, Israel",
+   "lat": 32.79,
+   "lon": 34.99
+  },
+  "hue": {
+   "name": "Huế, Vietnam",
+   "lat": 16.46,
+   "lon": 107.59
+  },
+  "cairo": {
+   "name": "القاهرة",
+   "lat": 30.04,
+   "lon": 31.24
+  },
+  "kazan": {
+   "name": "Казань, Россия",
+   "lat": 55.79,
+   "lon": 49.12
+  },
+  "xiamen": {
+   "name": "廈門, 福建",
+   "lat": 24.48,
+   "lon": 118.09
+  },
+  "nowhere": {
+   "name": "A village nobody can find"
+  }
+ },
+ "sources": {
+  "fam": {
+   "kind": "Family memory",
+   "cite": "Told by the family. Invented for this test."
+  },
+  "reg": {
+   "kind": "Civil record",
+   "cite": "Town register. Invented for this test."
+  }
+ },
+ "chapters": [
+  {
+   "id": "names",
+   "title": "שמות 名字 Имена",
+   "dek": "One family, five alphabets",
+   "when": "1930 to 1992",
+   "paras": [
+    "[[n4|محمد]] and [[n5|Александра]] met in Haifa.",
+    "How sure is this? It is invented for a test."
+   ]
+  }
+ ]
+}

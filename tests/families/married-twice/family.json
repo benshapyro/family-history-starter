@@ -1,0 +1,262 @@
+{
+ "people": [
+  {
+   "id": "k",
+   "name": "Priya Lindqvist-Raman",
+   "sex": "f",
+   "alive": true,
+   "father": "f",
+   "mother": "m2",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1980",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "h",
+   "name": "Oskar Lindqvist",
+   "sex": "m",
+   "alive": true,
+   "father": "f",
+   "mother": "m1",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1968",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f",
+   "name": "Gustav Lindqvist",
+   "sex": "m",
+   "spouse": [
+    "m1",
+    "m2"
+   ],
+   "father": "gf",
+   "mother": "gm",
+   "parentLink": "Strong",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1939",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Married Birgitta Holm",
+     "date": "1965",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Married Meera Raman",
+     "date": "1977",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2010",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "m1",
+   "name": "Birgitta Holm",
+   "sex": "f",
+   "spouse": [
+    "f"
+   ],
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1942",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1974",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ],
+   "link": "Confirmed"
+  },
+  {
+   "id": "m2",
+   "name": "Meera Raman",
+   "sex": "f",
+   "alive": true,
+   "spouse": [
+    "f",
+    "x"
+   ],
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1950",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Married Gustav Lindqvist",
+     "date": "1977",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "x",
+   "name": "Dev Raman",
+   "sex": "m",
+   "alive": true,
+   "link": "Confirmed",
+   "facts": [
+    {
+     "label": "Married Meera Raman",
+     "date": "1972",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Anil Raman",
+   "alive": true,
+   "father": "x",
+   "mother": "m2",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1973",
+     "place": "pune",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gf",
+   "name": "Sven Lindqvist",
+   "sex": "m",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1905",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1960",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gm",
+   "name": "Elsa Berg",
+   "sex": "f",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1909",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1999",
+     "place": "malmo",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  }
+ ],
+ "places": {
+  "malmo": {
+   "name": "Malmö, Sweden",
+   "lat": 55.605,
+   "lon": 13
+  },
+  "pune": {
+   "name": "Pune, India",
+   "lat": 18.52,
+   "lon": 73.856
+  }
+ },
+ "sources": {
+  "fam": {
+   "kind": "Family memory",
+   "cite": "Told by the family. Invented for this test."
+  },
+  "reg": {
+   "kind": "Civil record",
+   "cite": "Town register. Invented for this test."
+  }
+ }
+}

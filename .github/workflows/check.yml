@@ -1,0 +1,17 @@
+# Refuses a change that holds anyone's family, and tests the starter.
+name: Check
+on: [pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/contribution-check.mjs --base "${{ github.event.pull_request.base.sha }}"
+      - run: node tests/run.mjs --no-browser

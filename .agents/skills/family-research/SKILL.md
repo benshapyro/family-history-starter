@@ -1,0 +1,59 @@
+---
+name: family-research
+description: Interview the family, find records, judge them and add people, facts, places and stories to family/family.json. Use when starting a family history, looking for an ancestor, reading an old document, adding a person, or importing a tree file.
+---
+
+# Family research
+
+The rules in `AGENTS.md` come first. `docs/family-file.md` has the format.
+
+## Interview
+
+Ask one to three questions at a time. "I don't know" is a fine answer. Start with the person themselves, then their parents and grandparents: names, including maiden names and nicknames, rough dates, places, religion, work, who moved country. Then ask what is in the house: certificates, letters, photos, a tree someone made. Then ask who the oldest relatives are, because they come before any archive.
+
+After a few answers, stop and build. Add the people they knew first-hand, run `node scripts/build.mjs`, and show them their own family on the screen. One real tree with seven people is worth more than a long plan. Then say in a few lines what you will do next, and carry on.
+
+If they have a tree file, import it. Every link arrives as only possible, and you prove them from the nearest outwards.
+
+## Look
+
+1. Read `family/notes.md` and the `log` in `family.json`, so you do not repeat a search.
+2. Write down the question. "Who was Clara's father?" is better than "research Clara".
+3. Work out which records would answer it, who holds them and what they cost. The toolkit has guides for each country and a page on archive manners: if `toolkit/autoresearch-genealogy/` is there, start with its `archives/README.md`. To get it, run `node scripts/get-toolkit.mjs`. Without it, work from the archives' own websites.
+4. Check the website's rules before you use tools on it. If it is closed to you, write a list for the person with the exact site, spellings, years and places to type.
+5. Try other spellings, neighbouring parishes, and brothers, sisters and witnesses. They often have the record your ancestor lacks.
+6. Log the search in `log`, whatever it found.
+
+## Judge
+
+For each candidate, ask: is it the right name, the right age, the right place, and the right people around them? Then count everyone else in that place with that name. If a second person fits, you do not have an answer yet.
+
+| Grade | When |
+|---|---|
+| Confirmed | A record names the relationship and nobody else fits, or close family knew it first-hand |
+| Strong | Several independent records fit, rivals have been looked for and ruled out, final proof is still to come |
+| Possible | A good lead, or one of two people who fit. Goes in `maybe` with `proof`, never in `father` or `mother` |
+| Unconfirmed | The family says so, or an unchecked tree does. No record yet |
+
+If someone asks you to add a person that the evidence does not support, say plainly what is missing, and offer to keep them beside the tree as possible.
+
+Show the evidence before you add a parent from beyond living memory: the record, what it says, who else it could be, and the grade you would give.
+
+## Add
+
+One of you edits `family.json`, never two at once. Give each fact its source, its place and its grade. Give each town its position, so that the map appears. Save the scan in `family/scans/` and add a record for it: what it says in `rows`, what it tells us in `analysis`. Write what is still unknown in `open`. Then build, and fix what the build complains about. Do not get round a complaint by raising a grade.
+
+## Be ambitious
+
+- Aim for more than names and dates: what people did, where they lived, what they lived through, and pictures of their places and papers. A minute of someone's voice can matter more than another generation.
+- Keep going without waiting. When one line is stuck, log it and move to another.
+- Stop only for something you need from the person: a memory, a sign-in, a payment, a page you cannot open, or a decision that is theirs. Save those up and ask together.
+- Before a big push that could use a lot of their allowance, tell them and let them decide.
+
+## Helpers
+
+If you can run subagents, use them for jobs that are truly separate: one family line, one country's archives, one person's life, or checking someone else's work. Start with two or three. Give each a clear question, what is known, what has been searched, the rules in `AGENTS.md`, and a file in `family/inbox/` to write to. Keep the interview and every change to `family.json` for yourself. What a helper brings back is a claim to check.
+
+## Credit
+
+The method builds on Matt Prusak's MIT-licensed toolkit, https://github.com/mattprusak/autoresearch-genealogy. Where it differs from `AGENTS.md`, `AGENTS.md` wins. This project keeps everything in `family/family.json`, so skip the toolkit's own vault and file layout.
