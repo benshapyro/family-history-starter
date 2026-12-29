@@ -30,9 +30,18 @@ Your family lives in the `family/` folder and nowhere else. As soon as it has on
 
 Already have a tree on Ancestry, MyHeritage or somewhere else? Export it as a GEDCOM file and ask your agent to import it. Its links start as unproven, and you prove them one at a time.
 
+## What's in it, and what isn't
+
+| | |
+|---|---|
+| **Included** | The charts, a page for each person, the map, records, stories and search. Rules and four guides for your agent: setting up, research, checking a link, and the website. Tools to bring in a tree file, back up and update |
+| **Optional** | [A research toolkit](https://github.com/mattprusak/autoresearch-genealogy) by Matt Prusak, with guides to the archives of many countries. Your agent can download it when it is useful |
+| **Not included** | Accounts and invitations, relatives adding things themselves, and connecting the site to an AI assistant. You can still put the site online behind a hosting company's own sign-in, and [the setup guide](.agents/skills/family-setup/SKILL.md) says how |
+
 ## Make it yours
 
-`family/settings.json` has the title, the colours, the fonts and which pages to show. [docs/family-file.md](docs/family-file.md) explains that file and the family file.
+- **Settings.** `family/settings.json` has the title, the colours and the fonts. The tree, the fan chart, the lifelines, the map, the records, the stories and the research notes can each be switched off there. An update keeps all of this. [docs/family-file.md](docs/family-file.md) explains that file and the family file.
+- **The code.** You can change anything else too. An update replaces the starter's own files, so it warns you first and keeps a copy of yours.
 
 ## How the research works
 
@@ -64,7 +73,7 @@ This checks your family file, the links and the pictures. With an optional test 
 
 ## Sending back a fix
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It is about making sure that your family does not come along with your fix.
+Fixes and ideas are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first. It is about making sure that your family does not come along with your fix.
 
 ## Licence
 

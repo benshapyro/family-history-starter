@@ -32,6 +32,7 @@ Read the skill you need, in `.agents/skills/`, before you start that kind of wor
 
 - Read `family/notes.md` first, and the `next` and `log` lists in `family/family.json`. Bring them up to date before you stop.
 - If git is set up here, commit when a piece of work is finished.
+- About once a month, offer to look for a newer version of the starter. `node scripts/update.mjs` lists what is new and changes nothing. Write the date you looked in `family/notes.md`.
 - When you stop, say in a few lines: the best find, the biggest doubt, what you need from the family, and what you would do next.
 - When someone corrects you or makes a choice that will come up again, write it in `family/notes.md`.
 

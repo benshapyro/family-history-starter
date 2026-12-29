@@ -130,4 +130,7 @@ console.log('Bringing in a newer version');
   save(join(newer, 'family'), FAMILY); test('refuses a copy that has a family in it', !run(mine, 'update.mjs', newer).ok); mkdirSync(join(work, 'nothing')); test('refuses a folder that is not the starter', !run(mine, 'update.mjs', join(work, 'nothing')).ok); test('refuses its own folder', !run(mine, 'update.mjs', mine).ok);
   save(join(newer, 'family'), { people: [] }); const zip = join(work, 'newer.zip'), z = spawnSync('zip', ['-qr', zip, 'newer'], { cwd: work }); if (z.status === 0) { r = run(mine, 'update.mjs', zip); test('reads a ZIP file with a folder inside it', r.ok && /docs\/x\.md/.test(r.out) && /toolkit\/newer-starter-/.test(r.out), r.out); } else console.log('not run: a ZIP file (there is no zip tool here)'); }
 
+{ const me = starter('toolkit-kept'), kit = join(me, 'toolkit', 'autoresearch-genealogy'), now = readFileSync(join(me, 'scripts', 'get-toolkit.mjs'), 'utf8').match(/VERSION = '([0-9a-f]{40})'/)[1]; mkdirSync(kit, { recursive: true }); writeFileSync(join(kit, 'mine.md'), 'x\n'); writeFileSync(kit + '.version', now + '\n');
+  const r = run(me, 'get-toolkit.mjs'); test('the research toolkit is not fetched again when it is up to date', r.ok && /Already here/.test(r.out) && existsSync(join(kit, 'mine.md')), r.out); }
+
 rmSync(work, { recursive: true, force: true }); console.log('\n' + (bad ? bad + ' of ' + n + ' tests failed.' : 'All ' + n + ' tests passed.')); process.exit(bad ? 1 : 0);

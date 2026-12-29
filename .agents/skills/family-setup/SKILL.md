@@ -49,7 +49,8 @@ What needs keeping is `family/`. The rest can be downloaded again, unless they c
 3. Show them the list in plain words. If it warns that they changed some of those files themselves, say what they would lose, and ask.
 4. After their yes, run the command it prints. It copies everything to `backups/` first, and never touches `family/`.
 5. Put back any changes of their own that they still want, by hand, into the new files.
-6. Read `AGENTS.md` again. Run `node scripts/check.mjs`, build, look at the site with them, and commit.
+6. If `toolkit/autoresearch-genealogy/` is there, run `node scripts/get-toolkit.mjs`. It fetches a newer one if this version of the starter uses one.
+7. Read `AGENTS.md` again. Run `node scripts/check.mjs`, build, look at the site with them, and commit.
 
 If it goes wrong, copy everything except `family/` back from `backups/`.
 
