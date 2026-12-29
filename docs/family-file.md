@@ -34,7 +34,7 @@ Ids and keys use plain letters, numbers and `_`.
 | Field | Meaning |
 |---|---|
 | `id`, `name` | Both needed. Use the name they were born with, or the one the family uses |
-| `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname |
+| `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname. For a name with the surname first, or with two surnames, give `surname`, so that a phone does not cut it |
 | `sex` | `"m"` or `"f"`, for words like "aunt". Leave it out if unknown |
 | `alive` | `true` or `false`. Without it, someone born in the last 100 years with no death is treated as living |
 | `father`, `mother` | Ids. Only for links graded Confirmed or Strong |
@@ -134,7 +134,9 @@ Write `cite` so that someone else could find it again.
 }
 ```
 
-- `paper` is the background, `ink` the text, `soft` the quieter text, `rule` the thin lines and `wash` the shaded boxes. `families` has one colour for each branch. Colours are six-digit codes. The build warns you if something would be hard to read.
+- `paper` is the background, `ink` the text, `soft` the quieter text, `rule` the thin lines and `wash` the shaded boxes. `families` has one colour for each branch. Colours are six-digit codes. Set as many or as few as you like. If you set only `paper`, light or dark, the rest are worked out to suit it.
+- Everything else, from the labels to the map, follows from those. To choose one yourself, add it to `colours` by name: `sure` (the Confirmed label), `sureWash` and `sureInk` (Strong), `maybeWash`, `maybeInk` and `maybe` (Possible, its words and its edge), `land`, `sea`, `coast`, `heat` (land where many of the family lived), `time` (the bars beside the map), `band` (shaded years). `scripts/lib/colours.mjs` has the full list.
+- The build warns you about text, labels, buttons, map colours or family colours that would be hard to see.
 - `files` gives a font of your own, kept in `family/fonts/`. Then name it in `body` or `headings`.
 - `pages`: `tree`, `fan`, `time`, `places`, `records`, `stories` and `research` can be switched off with `false`.
 - `showPossible`: `true` draws possible parents, dotted, as soon as the charts open. `false` keeps them hidden until someone picks "Show possible links" in the menu. Without it, they are drawn from the start only when most of the tree is unproven.

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { locate, areaWords } from './map.mjs';
+import { NAMES, isHex, palette, hardToSee } from './colours.mjs';
 
 if (+process.versions.node.split('.')[0] < 20) { console.error('This needs Node.js 20 or newer. You have ' + process.version + '. Get the current version from https://nodejs.org'); process.exit(1); }
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -20,26 +21,21 @@ export function readJson(path) {
 /* ---------- Settings ---------- */
 export const DEFAULTS = {
   title: 'Our family history',
-  colours: { paper: '#ffffff', ink: '#1c1c1a', soft: '#62625d', rule: '#e3e3de', wash: '#f6f6f4', families: ['#3f5fa8', '#96508a', '#1f7f78', '#b8602c', '#7a6a1c', '#4f7a34', '#a8434b', '#5a6d86'] },
+  colours: {}, // colours.mjs has the site's own
   fonts: { body: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', headings: '', files: {} },
   pages: Object.fromEntries(PAGES.map(p => [p, true])),
   timelineBands: [[1914, 1918], [1939, 1945]],
 };
 export function readSettings(folder) {
   const path = join(folder, 'settings.json'), own = existsSync(path) ? readJson(path) : {};
-  return { ...DEFAULTS, ...own, colours: { ...DEFAULTS.colours, ...own.colours }, fonts: { ...DEFAULTS.fonts, ...own.fonts }, pages: { ...DEFAULTS.pages, ...own.pages, family: true } };
+  return { ...DEFAULTS, ...own, colours: palette(own.colours), fonts: { ...DEFAULTS.fonts, ...own.fonts }, pages: { ...DEFAULTS.pages, ...own.pages, family: true } };
 }
-const channel = c => { c /= 255; return c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; };
-const light = h => { const [r, g, b] = [1, 3, 5].map(i => channel(parseInt(h.slice(i, i + 2), 16))); return .2126 * r + .7152 * g + .0722 * b; };
-const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + .05) / (y + .05); };
-export function checkSettings(s, folder, wrong, advice) {
-  const hex = /^#[0-9a-f]{6}$/i, { families, ...named } = s.colours;
-  for (const [k, v] of Object.entries(named)) if (!hex.test(v)) wrong.push('settings: the colour "' + k + '" must look like #1c1c1a, not ' + v);
-  if (!Array.isArray(families) || !families.length || families.some(c => !hex.test(c))) wrong.push('settings: "families" must be a list of colours like #3f5fa8');
+export function checkSettings(s, folder, wrong, advice, lines = []) {
+  const { families, ...named } = s.colours;
+  for (const [k, v] of Object.entries(named)) if (!NAMES.includes(k)) wrong.push('settings: there is no colour called "' + k + '". docs/family-file.md lists them'); else if (!isHex(v)) wrong.push('settings: the colour "' + k + '" must look like #1c1c1a, not ' + v);
+  if (!Array.isArray(families) || !families.length || !families.every(isHex)) wrong.push('settings: "families" must be a list of colours like #3f5fa8');
   if (wrong.length) return;
-  if (contrast(named.ink, named.paper) < 7) advice.push('settings: the main text colour is hard to read on that background');
-  if (contrast(named.soft, named.paper) < 4.5) advice.push('settings: the softer text colour is hard to read on that background');
-  families.forEach(c => { if (contrast(c, named.paper) < 3) advice.push('settings: the family colour ' + c + ' is hard to see on that background'); });
+  advice.push(...hardToSee(s.colours, lines));
   for (const f of Object.values(s.fonts.files || {})) if (!existsSync(join(folder, f))) wrong.push('settings: missing font file ' + f);
   for (const f of [s.fonts.body, s.fonts.headings]) if (/[<>{};]/.test(f)) wrong.push('settings: a font should be a list of font names, with nothing else');
 }
@@ -151,7 +147,7 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
   }
   // Places: the country and area come from the position, so nobody has to know what the map calls them.
   for (const [k, x] of Object.entries(d.places)) { need(/^\w+$/.test(k), 'place ' + k + ': use plain letters, numbers and _ for its key'); if (!need(x.name, 'place ' + k + ': needs a name')) x.name = k;
-    if (x.lat == null || x.lon == null) { delete x.lat; delete x.lon; x.country ||= ''; advice.push('place ' + k + ': has no lat and lon, so it is not on the map'); continue; }
+    if (x.lat == null || x.lon == null) { delete x.lat; delete x.lon; x.country ||= ''; advice.push('place ' + k + ': has no lat and lon, so it is not on the map. The position of a town is common knowledge, so add it'); continue; }
     if (!need(Math.abs(x.lat) <= 90 && Math.abs(x.lon) <= 180, 'place ' + k + ': lat must be -90 to 90 and lon -180 to 180')) continue;
     if (!x.country || !x.region) { const at = locate(x.lat, x.lon, x.country); if (!x.country && !at.country) advice.push('place ' + k + ': the map has no land there. Check lat and lon, or add its "country"'); x.country ||= at.country || 'Elsewhere'; if (at.region) x.region ||= at.region; } }
   for (const c of new Set(Object.values(d.places).map(x => x.country))) { const l = Object.values(d.places).filter(x => x.country === c && x.lat != null); if (l.some(x => x.region)) for (const x of l) x.region ||= 'Elsewhere in ' + c; }
@@ -168,6 +164,8 @@ export function fillIn(d, folder, settings, wrong, advice, today = new Date().to
   for (const g of d.groups) { g.head ||= 'Groups'; g.people = list(g.people); }
   if (!d.meta.best) d.meta.best = d.artifacts.filter(a => a.img && !a.hyp).slice(0, 6).map(a => a.id);
   branches(d, P); delete d.partOrder;
+  // In some languages the surname comes first. A child who shares a father's first word but not the last word shows it, and so does a "surname" or a "call" that says so. The phone then keeps the whole name.
+  for (const p of d.people) { const w = p.name.split(' '), f = (P.get?.(p.father || p.maybe?.father) || d.people.find(x => x.id === (p.father || p.maybe?.father)))?.name.split(' '); if (p.surname && p.name.startsWith(p.surname + ' ') || w.length > 2 && (p.call && p.name.endsWith(' ' + p.call) || f?.length > 2 && f[0] === w[0] && f.at(-1) !== w.at(-1))) p.lastFirst = true; }
   d.lines = d.lines.map(({ id, title, colour }, i) => ({ id, title, colour: colour || settings.colours.families[i % settings.colours.families.length] }));
   const possible = new Set(d.people.flatMap(p => Object.values(p.maybe || {}))).size, proven = new Set(d.people.flatMap(p => [p.father, p.mother]).filter(Boolean)).size;
   d.meta.maybe = typeof settings.showPossible === 'boolean' ? settings.showPossible : possible > proven; // a tree that is mostly leads opens with them showing, dotted
@@ -246,7 +244,7 @@ export function check(d, P, folder, wrong, advice) {
 export function openFamily(folder, { example = false } = {}) {
   const path = join(folder, 'family.json'), settings = readSettings(folder), wrong = [], advice = [], data = readJson(path);
   if (!Array.isArray(data.people)) data.people = [];
-  checkSettings(settings, folder, wrong, advice); if (!example) wrong.push(...exampleTraces(folder, data));
+  checkSettings(settings, folder, wrong, advice, (data.lines || []).map(l => l.colour).filter(isHex)); if (!example) wrong.push(...exampleTraces(folder, data));
   const P = fillIn(data, folder, settings, wrong, advice); if (P.has(data.meta.root)) check(data, P, folder, wrong, advice);
   if (example) data.meta.example = true;
   return { data, settings, wrong: [...new Set(wrong)], advice: [...new Set(advice)] };

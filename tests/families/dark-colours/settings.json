@@ -1,0 +1,11 @@
+{
+ "title": "A dark-coloured family",
+ "colours": {
+  "paper": "#14181c",
+  "ink": "#f2f2ee",
+  "soft": "#b4b8b6",
+  "rule": "#333a40",
+  "wash": "#1e2429"
+ },
+ "showPossible": true
+}

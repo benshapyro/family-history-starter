@@ -6,6 +6,7 @@ import { cpus } from 'node:os';
 import vm from 'node:vm';
 import { basename, join, resolve } from 'node:path';
 import { root, openFamily, hasPeople, PAGES } from './lib/family.mjs';
+import { css } from './lib/colours.mjs';
 import { areasOf, world } from './lib/map.mjs';
 
 const own = join(root, 'family'), sample = join(root, 'example');
@@ -75,9 +76,8 @@ const free = M.lines.filter(l => l.free).map(l => [l.p, l.f, inkAt(l.c), l.born]
 const columns = (rows, steps) => (rows[0] || []).map((_, i) => rows.map((r, j) => steps.includes(i) && j ? r[i] - rows[j - 1][i] : r[i]));
 const early = { maybe: data.meta.maybe, M: { part: true, R: M.R, deep: M.deep, group: false, root: M.root, edge: M.edge, below: M.below, label: M.label, named: M.named }, inks, free, who: columns(who, []), dots: columns(dots, [0, 1, 2]), lines: columns(lines.map(l => [take(l.a), take(l.b), l.f]).map(([a, b, f]) => [a, b - a, f]), [0]) };
 
-const c = settings.colours, mix = (a, b, part) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * part + parseInt(b.slice(i, i + 2), 16) * (1 - part)).toString(16).padStart(2, '0')).join('');
 for (const f of Object.values(settings.fonts.files || {})) { mkdirSync(join(out, 'fonts'), { recursive: true }); copyFileSync(join(folder, f), join(out, 'fonts', basename(f))); }
-const theme = '--paper:' + c.paper + ';--ink:' + c.ink + ';--soft:' + c.soft + ';--rule:' + c.rule + ';--wash:' + c.wash + ';--living:' + mix(c.soft, c.paper, .95) + ';--grid:' + mix(c.ink, c.paper, .08) + ';--band:' + mix('#9a8450', c.paper, .13) + ';' + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';').join('') + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
+const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';').join('') + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
 const faces = Object.entries(settings.fonts.files || {}).map(([name, f]) => '@font-face{font-family:"' + name.replace(/["\\<]/g, '') + '";src:url("fonts/' + encodeURIComponent(basename(f)) + '");font-weight:100 900}').join('');
 let page = src('index.html'); const put = (k, v) => { page = page.replaceAll('<!--' + k + '-->', () => v); };
 put('title', html(settings.title)); put('notice', example ? '<p class="notice"><b>An invented family.</b> Nobody here is real.<span> This shows what the site can do, and yours will replace it.</span></p>' : '');

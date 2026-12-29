@@ -48,4 +48,4 @@ The skills are in `.agents/skills/`: **family-research** for finding and grading
 
 ## Changing the code
 
-Everything about this family belongs in `family/`, so that a newer version of the starter can replace the rest. If a name, a place or a colour needs to change, it is a line in `family.json` or `settings.json`. After a change to `src/` or `scripts/`, run `node tests/run.mjs`.
+Everything about this family belongs in `family/`, so that a newer version of the starter can replace the rest. If a name, a place or a colour needs to change, it is a line in `family.json` or `settings.json`. In the code, use the named colours from `scripts/lib/colours.mjs`, never a fixed one. After a change to `src/` or `scripts/`, run `node tests/run.mjs`.

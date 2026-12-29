@@ -1,0 +1,327 @@
+{
+ "meta": {
+  "root": "ines"
+ },
+ "people": [
+  {
+   "id": "ines",
+   "name": "Inês da Fontanova",
+   "sex": "f",
+   "alive": true,
+   "father": "rui",
+   "mother": "mai",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1988",
+     "place": "porto",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rui",
+   "name": "Rui Miguel da Fontanova",
+   "sex": "m",
+   "alive": true,
+   "father": "abel",
+   "mother": "saskia",
+   "fatherLink": "Strong",
+   "motherLink": "Confirmed",
+   "spouse": [
+    "mai"
+   ],
+   "bio": "Your father, who kept bees on the roof.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1955",
+     "place": "porto",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mai",
+   "name": "Trương Thị Mai",
+   "call": "Mai",
+   "surname": "Trương",
+   "sex": "f",
+   "alive": true,
+   "father": "long",
+   "parentLink": "Confirmed",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1958",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "long",
+   "name": "Trương Văn Long",
+   "call": "Long",
+   "surname": "Trương",
+   "sex": "m",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1930",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1999",
+     "place": "hue",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abel",
+   "name": "Abel Tomás da Fontanova",
+   "sex": "m",
+   "alive": false,
+   "maybe": {
+    "father": "osric",
+    "mother": "ann"
+   },
+   "spouse": [
+    "saskia"
+   ],
+   "bio": "A printer who set type by hand.",
+   "open": [
+    "Who were his parents?"
+   ],
+   "facts": [
+    {
+     "label": "Born",
+     "date": "3 May 1925",
+     "place": "porto",
+     "conf": "Strong",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Married Saskia van der Zandkuil",
+     "date": "1950",
+     "place": "utrecht",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Working as a printer",
+     "date": "1951",
+     "place": "porto",
+     "conf": "Unconfirmed",
+     "src": [
+      "told"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "1990",
+     "place": "porto",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "saskia",
+   "name": "Saskia Johanna van der Zandkuil",
+   "sex": "f",
+   "alive": false,
+   "facts": [
+    {
+     "label": "Born",
+     "date": "1928",
+     "place": "utrecht",
+     "conf": "Confirmed",
+     "src": [
+      "reg"
+     ]
+    },
+    {
+     "label": "Died",
+     "date": "2001",
+     "place": "porto",
+     "conf": "Confirmed",
+     "src": [
+      "told"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "osric",
+   "name": "Sir Osric Bram Zandhill of Fontanova",
+   "sex": "m",
+   "alive": false,
+   "link": "Possible",
+   "proof": "A baptism that names Abel and both parents.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1890",
+     "place": "porto",
+     "conf": "Possible",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ann",
+   "name": "Ann Mary Zandhill",
+   "sex": "f",
+   "alive": false,
+   "link": "Possible",
+   "proof": "The same baptism.",
+   "facts": [
+    {
+     "label": "Born",
+     "date": "about 1895",
+     "place": "porto",
+     "conf": "Possible",
+     "src": [
+      "reg"
+     ]
+    }
+   ]
+  }
+ ],
+ "places": {
+  "porto": {
+   "name": "Porto, Portugal",
+   "lat": 41.15,
+   "lon": -8.61
+  },
+  "utrecht": {
+   "name": "Utrecht, Netherlands",
+   "lat": 52.09,
+   "lon": 5.12
+  },
+  "hue": {
+   "name": "Huế, Vietnam",
+   "lat": 16.46,
+   "lon": 107.6
+  }
+ },
+ "sources": {
+  "told": {
+   "kind": "Family memory",
+   "cite": "Inês, in conversation. Invented for this test."
+  },
+  "reg": {
+   "kind": "Register",
+   "cite": "An invented register, page 4."
+  }
+ },
+ "artifacts": [
+  {
+   "id": "wedding",
+   "title": "Abel marries Saskia",
+   "kind": "Marriages",
+   "type": "Register entry",
+   "date": "1950",
+   "place": "Utrecht",
+   "src": "reg",
+   "people": [
+    "abel",
+    "saskia"
+   ],
+   "rows": [
+    [
+     "Groom",
+     "Abel da Fontanova, printer"
+    ],
+    [
+     "Bride",
+     "Saskia van der Zandkuil"
+    ]
+   ],
+   "analysis": "It names his trade."
+  },
+  {
+   "id": "lead",
+   "title": "A baptism that may be his",
+   "kind": "Baptisms",
+   "type": "Register entry",
+   "date": "1925",
+   "place": "Porto",
+   "src": "reg",
+   "people": [
+    "abel"
+   ],
+   "hyp": true,
+   "rows": [
+    [
+     "Child",
+     "Abel"
+    ]
+   ],
+   "analysis": "No parents are named."
+  }
+ ],
+ "chapters": [
+  {
+   "id": "type",
+   "part": "Work",
+   "title": "Ink on his sleeves",
+   "dek": "A printer’s life, set by hand",
+   "when": "1950 to 1990",
+   "quote": "He read everything backwards",
+   "paras": [
+    "[[abel|Abel]] set type by hand.",
+    "How sure is this? The trade is in the register. The rest is family memory."
+   ],
+   "docs": [
+    "wedding"
+   ]
+  }
+ ],
+ "next": [
+  {
+   "kind": "Records",
+   "title": "Find the baptism",
+   "text": "It may name his parents.",
+   "cost": "Free"
+  }
+ ],
+ "log": [
+  {
+   "family": "da Fontanova",
+   "search": "Baptisms, Porto, 1925",
+   "result": "no match",
+   "date": "2026-12-01",
+   "note": ""
+  }
+ ]
+}

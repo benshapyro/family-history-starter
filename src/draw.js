@@ -151,6 +151,17 @@ function ringBounds(M) {
   if (!M.edge) { const met = new Set(), b = [Infinity, Infinity, -Infinity, -Infinity]; for (const d of M.dots) { if (met.has(d.id)) continue; met.add(d.id); b[0] = Math.min(b[0], d.x); b[1] = Math.min(b[1], d.y); b[2] = Math.max(b[2], d.x); b[3] = Math.max(b[3], d.y); } M.edge = b; }
   return M;
 }
+/* A phone has room for a first name and a surname. "Ann Mary Example of Hill" is Ann Example and "Ana Pia da Fontanova" is Ana da Fontanova. "Edith of Hill" and "Osric II of Hill" stay whole, and so does a name that is all one piece: one with the surname first, or in a script without capitals, where nothing shows which part is which.
+   last: the surname, if the family file gives it. lastFirst: the build saw that the surname comes first. */
+const TITLE = /^(Sir|Dame|Rev\.?|Lady|Lord|Dr\.?|Mrs?\.?|Miss|Ms\.?)$/, CROWN = /^(King|Queen|Emperor|Empress|Prince|Princess|Count|Countess|Duke|Duchess|Saint|St\.?)$/;
+function phoneName(s, last, lastFirst) {
+  const t = s.replace(/ \(.*\)|,.*/g, '').replace(/^The (?=\S+ \S+$)/, ''); if (lastFirst || !/\p{Lu}/u.test(t) || last && t.startsWith(last + ' ')) return t;
+  const w = t.split(' '), n = TITLE.test(w[0]) ? 2 : 1; if (CROWN.test(w[0]) || /^[IVX]+$/.test(w[n])) return t;
+  const of = w.indexOf('of'); if (of > 0) { if (of <= n) return t; w.length = of; } // "of" and a place, after a surname, can go
+  let i = w.length - 1; if (last && w.join(' ').endsWith(' ' + last)) i = w.length - last.split(' ').length;
+  else { if (i > n && /^(Jr|Sr|Junior|Senior|[IVX]+)\.?$/.test(w[i])) i--; while (i > n && /^(\p{Ll}.*|Van|Von|De|Den|Der|Da|Di|Du|Del|Della|La|Le|El|Al|Bin|Ibn|Ben|St\.?)$/u.test(w[i - 1])) i--; }
+  return i <= n ? w.join(' ') : [...w.slice(0, n), ...w.slice(i)].join(' ');
+}
 /* Draws a model made by ringModel(). A dot is { id, x, y, r, f, c, born, g, text, sub, tight } and a line is { a, b, f, c, born }, from dot a out to dot b. */
 function rings(box, M, open) {
   const R = M.R;
@@ -200,7 +211,7 @@ function rings(box, M, open) {
     st.fly([b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy], big ? [70, 610, 70, 150] : [50, 110, Math.max(60, svg.getBoundingClientRect().bottom - innerHeight * .5 + 30), 60], () => { label(); then(); }); label(); };
   const untrace = () => { tr = null; under.forEach(c => c.classList.remove('faint')); traced.innerHTML = ''; label(); };
   function label() { if (!view) return; const k = grow() / view.u;
-    if (tr) { write(names(tr.ids.map(p => { const [x, y] = POS.get(p.id); return { p, x, y, g: p === tr.first ? 1 : 2, r: 8 * k, text: innerWidth > 900 ? p.short || p.name : (p.short || p.name).replace(/ \(.*\)|,.*/g, '').replace(/^The (?=\S+ \S+$)/, '').replace(/^((?:Sir |Dame )?\S+) .* (\S+)$/, '$1 $2'), sub: shortYears(p.years), word: tr.wordOf.get(p.id) }; }), view, { words: tr.steps.map(s => ({ id: s.b.id, text: s.word, len: s.len, x: (s.ax + 2 * s.cx + s.bx) / 4, y: (s.ay + 2 * s.cy + s.by) / 4 })), dots: tr.ids.map(p => [...POS.get(p.id), 7 * k + 2]), edge: view.w - (innerWidth > 900 ? 430 : 6) })); return; }
+    if (tr) { write(names(tr.ids.map(p => { const [x, y] = POS.get(p.id); return { p, x, y, g: p === tr.first ? 1 : 2, r: 8 * k, text: innerWidth > 900 ? p.short || p.name : phoneName(p.short || p.name, p.surname, p.lastFirst), sub: shortYears(p.years), word: tr.wordOf.get(p.id) }; }), view, { words: tr.steps.map(s => ({ id: s.b.id, text: s.word, len: s.len, x: (s.ax + 2 * s.cx + s.bx) / 4, y: (s.ay + 2 * s.cy + s.by) / 4 })), dots: tr.ids.map(p => [...POS.get(p.id), 7 * k + 2]), edge: view.w - (innerWidth > 900 ? 430 : 6) })); return; }
     const h = hot && items.find(i => i.id === hot), l = S.year || h ? items.filter(i => i !== h && !late(i)) : items, inside = d => d.x > view.x0 && d.y > view.y0 && d.x < view.x0 + view.w * view.u && d.y < view.y0 + view.h * view.u;
     write(names(h ? [{ ...h, force: true }, ...l] : l, view, { k, dots: view.close > 1.3 ? l.filter(d => !(d.f & (SIB | WED | KID)) && inside(d)).map(d => [d.x, d.y, d.r * k + 1]) : [], always: view.close < 1.4 ? (M.named < 70 ? 6 : M.named < 220 ? 5 : 3) : innerWidth > 900 ? 6 : 5, each: .5, edge: view.w - 4, words: (R[4] - R[3]) / view.u < 44 ? [] : R.slice(2, 8).map((r, i) => ({ id: 'ring' + i, text: RING[i], len: 1e9, x: 0, y: -r })).concat(M.below ? [{ id: 'ringkids', text: M.below, len: 1e9, x: 0, y: R[2] + 42 * view.u }] : []) }));
     const b = $('#zoom .fit'), t = view.close < 1.12 && opened > 1.15 ? 'Close family' : 'Show all'; if (b && b.textContent !== t) b.textContent = t; }
