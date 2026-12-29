@@ -200,7 +200,7 @@ function sure(p) {
 }
 /* An honest count of how many ancestors are fully proven, and how far back. */
 function tally() {
-  const l = F.people.filter(p => MINE.role(p) === 'ancestor'); if (!l.length) return ''; const sureOnes = l.filter(p => { const w = steps(p).ups.at(-1); return w && w.conf === 'Confirmed'; }).length;
+  const l = F.people.filter(p => MINE.role(p) === 'ancestor' && !NAMELESS(p)); if (!l.length) return ''; const sureOnes = l.filter(p => { const w = steps(p).ups.at(-1); return w && w.conf === 'Confirmed'; }).length;
   const rest = l.length - sureOnes;
   return '<p>' + (l.length === 1 ? 'There is one proven ancestor in the tree so far.' : 'Of the ' + l.length + ' proven ancestors in ' + (KEEPING ? 'the main' : 'your') + ' tree, ' + (rest ? sureOnes + (sureOnes === 1 ? ' has' : ' have') + ' a confirmed link to the child before them. The other ' + rest + (rest === 1 ? ' is' : ' are') + ' strong, not certain.' : 'every one has a confirmed link to the child before them.')) + ' The further back you go, the more likely it is that something is wrong.</p>';
 }
@@ -238,9 +238,9 @@ function timeline() {
   jumping();
 }
 
-/* How many generations back each grandparent's family goes, counting the start as the first: with every step confirmed, and with strong steps too. The first count stops at the first link that is not confirmed, even a parent's. */
+/* How many generations back each grandparent's family goes, counting the start as the first: with every step confirmed, and with strong steps too. The first count stops at the first link that is not confirmed, even a parent's. A parent with no name does not add a generation. */
 function reaches(start) {
-  const memo = new Map(), long = (p, sure) => { const key = p.id + sure; if (!memo.has(key)) memo.set(key, 1 + Math.max(0, ...parentsOf(p).filter(([k]) => !sure || gradeOf(p, k) === 'Confirmed').map(([, q]) => long(q, sure)))); return memo.get(key); };
+  const memo = new Map(), long = (p, sure) => { const key = p.id + sure; if (!memo.has(key)) { const up = Math.max(0, ...parentsOf(p).filter(([k]) => !sure || gradeOf(p, k) === 'Confirmed').map(([, q]) => long(q, sure))); memo.set(key, NAMELESS(p) && !up ? 0 : 1 + up); } return memo.get(key); };
   return parentsOf(start).flatMap(([k, q]) => parentsOf(q).map(([j, p]) => [p, gradeOf(start, k) !== 'Confirmed' ? 1 : gradeOf(q, j) !== 'Confirmed' ? 2 : 2 + long(p, true), 2 + long(p, false)]));
 }
 function depths() {

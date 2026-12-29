@@ -36,8 +36,8 @@ Ids and keys use plain letters, numbers and `_`.
 | `id`, `name` | Both needed. Use the name they were born with, or the one the family uses |
 | `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname. For a name with the surname first, or with two surnames, give `surname`, so that a phone does not cut it |
 | `sex` | `"m"` or `"f"`, for words like "aunt". Leave it out if unknown |
-| `alive` | `true` or `false`. Without it, someone born in the last 100 years with no death is treated as living, and someone with no dates is written about as if they had died. So always set it for parents, grandparents and anyone else who may be living |
-| `father`, `mother` | Ids. Only for links graded Confirmed or Strong, unless the setting `possibleInTree` is on |
+| `alive` | `true` or `false`, or `"unknown"` if you asked and nobody can say: they are then written about as if they had died. Without it, someone born in the last 100 years with no death is treated as living, and someone with no dates is written about as if they had died. So always set it for parents, grandparents and anyone else who may be living |
+| `father`, `mother` | Ids. Only for links graded Confirmed or Strong, unless the setting `possibleInTree` is on. Brothers and sisters are joined by a shared parent. If nobody knows that parent's name, add one person called "Father of Ravi, name not known", with `"short": "Name not known"`, and give that id to each of them. They are not counted as a proven ancestor |
 | `parentLink` | The grade of those links. Use `fatherLink` and `motherLink` if they differ |
 | `maybe` | A possible parent, as `{ "father": "id" }`. Drawn dotted, outside the main tree |
 | `proof` | On the possible parent or the child: what would settle it |
@@ -117,7 +117,7 @@ Write `cite` so that someone else could find it again.
 - `lines`: the branches and their names, worked out from the four grandparents. To choose your own: `[{ "from": "mary", "title": "The Cork family", "colour": "#094bae" }]`.
 - `groups`: `[{ "id": "sea", "title": "Went to sea", "head": "Work", "people": ["john"] }]`. Readers find them under Options, in "Pick out a group".
 - `next`: what to do next: `{ "kind", "title", "text", "cost" }`.
-- `log`: searches tried: `{ "family", "search", "result", "date", "note" }`.
+- `log`: searches you have really made: `{ "family", "search", "result", "date", "note" }`. A search you only plan to make goes in `next`.
 
 # The settings
 

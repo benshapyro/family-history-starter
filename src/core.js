@@ -41,6 +41,7 @@ const badge = c => '<span class="badge ' + c + '" title="' + c + ': ' + MEANS[c]
 const link = p => '<a href="#/person/' + p.id + '">' + esc(p.name) + '</a>';
 const place = k => k ? F.places[k].name : '';
 const town = k => place(k).split(',')[0].replace(/ \(.*\)/, '');
+const NAMELESS = p => /\b(unknown|not known)\b/i.test(p.name); // a parent who joins two people, but whose name nobody knows
 const shortYears = y => y.replace('Dates not yet found', 'dates unknown').replace(' – date of death unknown', ' – ?').replace(/ – no record of a death found| – not found/, ' –').replace('about ', 'c. ').replace('after ', 'aft. ');
 const listYears = y => shortYears(y).replace('c. ', 'about ').replace('aft. ', 'after ');
 const rich = s => esc(s).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (_, id, t) => '<a href="#/person/' + id + '">' + t + '</a>');

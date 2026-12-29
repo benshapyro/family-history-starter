@@ -22,7 +22,7 @@ The round button at the top right opens your own page and the research notes: ho
 
 ## Start your own
 
-You don't need to be technical. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, checks that it works and starts asking about your family.
+You don't need to be technical. The kit is free, but the AI agent is a separate product and may need a paid plan. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, checks that it works and starts asking about your family.
 
 **Clone or download a copy. Do not press "Fork" on GitHub.** A fork of a public project is public, and your family would be too.
 
@@ -61,7 +61,7 @@ AI agents make mistakes, and a wrong grandparent makes everyone behind them wron
 
 Ask your agent: "back it up", "is there a newer version?" or "my cousins want to see it". It follows [the setup guide](.agents/skills/family-setup/SKILL.md), which starts with the simplest way.
 
-To update by hand, run `node scripts/update.mjs`. It lists what would change before it changes anything, makes a copy first, and never touches `family/`.
+To update by hand, run `node scripts/update.mjs`. It says [what's new](docs/whats-new.md) and what would change before it changes anything, makes a copy first, and never touches `family/`.
 
 ## Checking it
 

@@ -6,6 +6,7 @@
 
 Good to know before you start:
 
+- **The kit is free.** The AI agent is a separate product, and it may need a paid plan.
 - **Rough memories are enough.** Have names, dates, old papers and photos handy if you can.
 - **It may ask to install Node.js,** a free program that builds the website. That is expected.
 - **The website stays on your computer.** What you tell the agent, and the papers you show it, go to the company that runs it.

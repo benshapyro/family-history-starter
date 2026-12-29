@@ -8,9 +8,9 @@ Your copy has no link to this project, so nothing arrives by itself, and you don
 node scripts/update.mjs
 ```
 
-It lists what is new and changes nothing. If you go ahead, it copies everything to `backups/` first and never touches `family/`. If you changed any of the starter's own files, it warns you, because the new ones replace them.
+It says what is new and changes nothing. If you go ahead, it copies everything to `backups/` first and never touches `family/`. If you changed any of the starter's own files, it warns you, because the new ones replace them.
 
-To see what has changed lately, look at the [list of changes](https://github.com/benshapyro/family-history-starter/commits/main) on GitHub.
+[What's new](docs/whats-new.md) lists the changes in each version.
 
 ## Sending back a fix or an idea
 
@@ -45,6 +45,7 @@ For a bug report without a fix, do steps 2, 3, 8 and 9, and open an issue on Git
 - Things that help many families. Something for one family belongs in that family's own copy
 - No packages. The site is plain JavaScript that opens without the internet
 - Invented people only. Pictures must be public domain or CC0, with their source
+- If people will notice the change, add a line about it to the newest version in `docs/whats-new.md`. Whoever publishes a new version gives it the next number
 - After changing `example/`, run `node scripts/mark-example.mjs`
 
 By sending a change you agree to share it under the MIT licence.

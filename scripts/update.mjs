@@ -2,7 +2,7 @@
 // Usage: node scripts/update.mjs                  downloads the newest version and lists what would change
 //        node scripts/update.mjs FOLDER_OR_ZIP    the same, for a version you already have
 //        node scripts/update.mjs FOLDER --yes     goes ahead. It copies everything here, your family too, into backups/ first
-import { constants, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { constants, copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { dirname, join, relative, resolve } from 'node:path';
 import { root, hasPeople } from './lib/family.mjs';
@@ -30,6 +30,11 @@ if (!isStarter(from)) { const inner = readdirSync(from).map(n => join(from, n)).
 if (realpathSync.native(from) === realpathSync.native(root)) stop('That is this folder. Give the folder that holds the newer version.');
 if (hasPeople(join(from, 'family'))) stop('That copy has a family in it, so it is not a clean starter. Nothing was changed.');
 
+/* ---------- Is it newer? ---------- */
+const news = d => { const f = join(d, 'docs', 'whats-new.md'); return existsSync(f) ? readFileSync(f, 'utf8').split(/^(?=## )/m).flatMap(t => { const m = t.match(/^## Version (\d+)/); return m ? [{ n: +m[1], text: t.replace(/^## /, '').trim() }] : []; }) : []; }, newest = l => Math.max(0, ...l.map(x => x.n));
+const have = newest(news(root)), offered = news(from), got = newest(offered);
+if (got < have) { console.log('You have version ' + have + ', which is newer than the one there. There is nothing to bring in, and nothing was changed.'); process.exit(0); }
+
 /* ---------- What would change ---------- */
 const before = arrived(root), now = prints(root), next = prints(from), noExample = !existsSync(join(root, 'example')), sample = f => noExample && f.startsWith('example/');
 for (const f of Object.keys(next)) if (sample(f)) delete next[f]; // you deleted the example, so it stays deleted
@@ -37,6 +42,7 @@ const added = Object.keys(next).filter(f => !(f in now)), changed = Object.keys(
 const odds = added.filter(f => existsSync(join(root, f))); if (odds.length) stop('These are links or folders here, not ordinary files, so they cannot be replaced. Nothing was changed:\n- ' + odds.join('\n- '));
 if (!added.length && !changed.length && !removed.length) { console.log('You already have this version. There is nothing to change.'); process.exit(0); }
 const show = (title, l) => l.length ? '\n\n' + title + ' (' + l.length + '):\n' + l.slice(0, 40).map(f => '- ' + f).join('\n') + (l.length > 40 ? '\n- and ' + (l.length - 40) + ' more' : '') : '';
+const fresh = offered.filter(x => x.n > have); if (fresh.length && !go) console.log('What is new:\n\n' + fresh.map(x => x.text).join('\n\n') + '\n');
 console.log((go ? 'Updating.' : 'Nothing has been changed yet. This is what would change.') + ' Your family/ folder is never touched.' + show('New', added) + show('Replaced', changed) + show('Taken away', removed));
 if (mine.length) console.log(show('WARNING. You changed these yourself, and the update replaces your changes', mine) + '\nThe old ones are kept in backups/. Afterwards, compare the two and put back what you still want.');
 else if (!before && changed.length) console.log('\nWARNING. There is no note of what the starter looked like when it arrived, so this cannot say which of the replaced files you changed yourself. The old ones are kept in backups/.');

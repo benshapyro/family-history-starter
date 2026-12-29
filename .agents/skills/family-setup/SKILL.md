@@ -45,8 +45,8 @@ What needs keeping is `family/`. The rest can be downloaded again, unless they c
 ## Bring in a newer version
 
 1. Finish and commit what you are doing.
-2. Run `node scripts/update.mjs`. It downloads the newest version and lists what would change. Nothing changes yet. If they already have the new version, give its folder or ZIP file: `node scripts/update.mjs PATH`.
-3. Show them the list in plain words. If it warns that they changed some of those files themselves, say what they would lose, and ask.
+2. Run `node scripts/update.mjs`. It downloads the newest version, says what is new and lists the files that would change. Nothing changes yet. If yours is as new or newer, it says so. If they already have the new version, give its folder or ZIP file: `node scripts/update.mjs PATH`.
+3. Tell them what is new in plain words. If it warns that they changed some of those files themselves, say what they would lose, and ask.
 4. After their yes, run the command it prints. It copies everything to `backups/` first, and never touches `family/`.
 5. Put back any changes of their own that they still want, by hand, into the new files.
 6. If `toolkit/autoresearch-genealogy/` is there, run `node scripts/get-toolkit.mjs`. It fetches a newer one if this version of the starter uses one.
