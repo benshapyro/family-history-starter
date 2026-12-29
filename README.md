@@ -20,7 +20,7 @@ You will see a family spreading out from the person in the middle, one ring for 
 
 You don't need to be technical. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, checks that it works and starts asking about your family.
 
-**Download a copy. Do not press "Fork" on GitHub.** A fork of a public project is public, and your family would be too.
+**Clone or download a copy. Do not press "Fork" on GitHub.** A fork of a public project is public, and your family would be too.
 
 Your family lives in the `family/` folder and nowhere else. As soon as it has one person in it, the site shows your family and the invented one is gone. The two cannot mix: the build stops if anyone from the example turns up in your family. You can delete `example/` whenever you like.
 
