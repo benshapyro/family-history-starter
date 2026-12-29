@@ -1,8 +1,8 @@
 // Which files belong to the starter, and what they looked like when they arrived. setup.mjs, update.mjs and check.mjs use this.
 import { createHash } from 'node:crypto';
-import { chmodSync, existsSync, lstatSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, lstatSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, resolve } from 'node:path';
+import { join } from 'node:path';
 
 const RECORD = '.starter.json';
 /* Never compared or replaced: the family, git's own folder, and anything built, downloaded or copied here. */
@@ -20,7 +20,7 @@ export const noteArrival = (root, files) => writeFileSync(join(root, RECORD), JS
 const ask = (root, ...a) => { try { return execFileSync('git', ['-C', root, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 /* none (no git history here), inside (this folder is part of a bigger one), off or on. */
 export function guard(root) {
-  const top = ask(root, 'rev-parse', '--show-toplevel'); if (!top) return 'none'; if (realpathSync(resolve(top)) !== realpathSync(root)) return 'inside';
+  const top = ask(root, 'rev-parse', '--show-toplevel'); if (!top) return 'none'; if (ask(root, 'rev-parse', '--show-prefix')) return 'inside'; // Git answers this itself, because Windows can write one folder two ways.
   return ask(root, 'config', '--get', 'core.hooksPath') === '.githooks' && existsSync(join(root, '.githooks', 'pre-push')) ? 'on' : 'off';
 }
 /* Ours is added after any setting that is already there. Git uses the last one, and ours passes on to the one before it. */

@@ -4,7 +4,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve, relative, sep } from 'node:path';
 import { root, readJson } from './lib/family.mjs';
-import { startOf, changes, git, SHIPPED } from './lib/changes.mjs';
+import { startOf, changes, withoutPixels, git, SHIPPED } from './lib/changes.mjs';
 import { familyIn } from './lib/push.mjs';
 
 const opt = k => { const i = process.argv.indexOf(k); return i < 0 ? null : process.argv[i + 1]; }, stop = s => { console.error(s); process.exit(1); };
@@ -36,7 +36,7 @@ const common = new Set([...maybe.keys()].filter(t => find(old, t).length)), know
 const search = (where, text) => { const t = fold(text).replace(/\s+/g, ' '); for (const [term, why] of sure) for (const s of find(t, term)) (known.has(term) ? looks : hits).push([where, term, why, s]); for (const [term, why] of maybe) if (!sure.has(term)) for (const s of find(t, term)) if (common.has(term)) quiet.add(term); else looks.push([where, term, why, s]); };
 for (const [where, text] of change.texts) search(where, text);
 for (const f of change.names) search('the file name ' + f, f.replace(/[/_.-]/g, ' ') + ' ' + f);
-for (const [f, b] of change.pictures) { search('inside the picture or file ' + f, b.toString('latin1').replace(/[^\x20-\x7e]+/g, ' ')); search('inside the picture or file ' + f, b.toString('utf8').replace(/[^\p{L}\p{N}\p{P}]+/gu, ' ')); }
+for (const [f, whole] of change.pictures) { const b = withoutPixels(whole); search('inside the picture or file ' + f, b.toString('latin1').replace(/[^\x20-\x7e]+/g, ' ')); search('inside the picture or file ' + f, b.toString('utf8').replace(/[^\p{L}\p{N}\p{P}]+/gu, ' ')); }
 // The empty files that the project ships in family/ may change. Nothing else there may be sent, and neither may a version with people in it, even one that was later emptied.
 const kept = change.names.filter(f => f.split('/')[0].toLowerCase() === 'family' && !SHIPPED.includes(f)), held = familyIn(root, ['HEAD']);
 if (kept.length) hits.push(['the changed files', 'family/', 'nothing of yours in this folder may be sent', kept.join(', ')]); else if (held) hits.push(['the files being sent', 'a family', 'it must never be sent', held]);

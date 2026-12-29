@@ -28,7 +28,7 @@ If they have a tree file, import it. Every link arrives as only possible, and yo
 3. Work out which records would answer it, who holds them and what they cost. The toolkit has guides for each country and a page on archive manners: if `toolkit/autoresearch-genealogy/` is there, start with its `archives/README.md`. To get it, run `node scripts/get-toolkit.mjs`. Without it, work from the archives' own websites.
 4. Search. FamilySearch bans scraping, so automated searching there could cost someone their account. FreeREG and FreeBMD are searched by hand. If a site won't let your tools in, give the person exactly what to type: the site, the spellings, the years and the places.
 5. Before you trust "no match", search the same collection for something you know is there. Then try other spellings, neighbouring parishes, and brothers, sisters and witnesses. They often have the record your ancestor lacks.
-6. Read the original page, not just an index or a typed copy. Keep a foreign record's own wording beside the translation. A scan, its typed copy and its translation are one source, not three.
+6. Read the original page, not just an index or a typed copy. Keep a foreign record's own wording beside the translation. A scan, its typed copy and its translation are one source, not three. A record seen only in an index is not Confirmed by that alone. Say in the source how you saw it: the original page, a typed copy or an index.
 7. Log the search in `log`, whatever it found.
 
 ## Judge

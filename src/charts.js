@@ -113,7 +113,7 @@ function timeModel(b0) {
 const timeFor = b => kept('time' + Math.round(b.width) + 'x' + Math.round(b.height), () => timeModel(b));
 function time(box, open) {
   const b0 = box.getBoundingClientRect(), { bars, ties, items, hidden, lo, hi, H, k, thick, wide, X, met } = timeFor(b0);
-  box.innerHTML = '<canvas class="sheet"></canvas><svg class="art" role="group" aria-label="One line for each life, from birth to death"><g class="lbs"></g></svg><div class="axis" aria-hidden="true"></div>' + (hidden ? '<p class="aside">' + hidden + (hidden === 1 ? ' person has' : ' people have') + ' no dates yet and ' + (hidden === 1 ? 'is' : 'are') + ' not shown.</p>' : '');
+  box.innerHTML = '<canvas class="sheet"></canvas><svg class="art" tabindex="0" role="application" aria-label="Lifelines. One line for each life, from birth to death. Use the up and down arrow keys to move between people and Enter to open one."><g class="lbs"></g></svg><p class="sr" aria-live="polite"></p><div class="axis" aria-hidden="true"></div>' + (hidden ? '<p class="aside">' + hidden + (hidden === 1 ? ' person' : ' people') + ' without dates ' + (hidden === 1 ? 'is' : 'are') + ' not shown.</p>' : '');
   const svg = $('svg', box), axis = $('.axis', box), lbs = $('.lbs', box), page = layer($('canvas', box), 'time0'); let hot = null, over = null, on = null, view, said = '', scale = '', years = [];
   const label = () => { if (!view) return; const h = items.find(i => i.p.id === (hot || on)), o = on && items.find(i => i.p.id === on), t = names(h ? [{ ...h, g: h === o ? 1 : h.g, force: true, sub: shortYears(h.p.years) }, ...(o && o !== h ? [o] : []), ...items.filter(i => i !== h && i !== o)] : items, view, { side: 'end', always: items.length < 80 ? 99 : 3, edge: view.w - (wide && on ? 440 : 4) }); if (t !== said) { said = t; lbs.innerHTML = t; } };
   const paint = moved => { const l = years; if (view) page.paint(view, moved, (x, part) => draw(x, part, l)); };
@@ -128,7 +128,10 @@ function time(box, open) {
     const px = 1000 / (hi - lo) / v.u, every = [10, 20, 50, 100, 200, 250, 500].find(s => s * px > 46) || 500; let a = ''; years = [];
     for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) { const x = (X(y) - v.x0) / v.u; if (x < 0 || x > v.w) continue; years.push(y); a += '<span style="left:' + x.toFixed(1) + 'px">' + y + '</span>'; }
     paint(v.zoomed ? 'zoom' : 'slide'); label(); if (a !== scale) { scale = a; axis.innerHTML = a; } } });
-  st.fit([0, 0, 1000, H * k], wide ? [20, 215, 100, 40] : [20, 172, 100, 14]);
+  st.fit([0, 0, 1000, H * k], wide ? [20, 215, 100 + (REM - 1) * 74, 40] : [20, 172, 100 + (REM - 1) * 30, 14]);
+  // With the keyboard, the arrows go down the lines in the order they are drawn.
+  svg.onkeydown = e => { const k = e.key, at = bars.indexOf(over) < 0 ? bars.findIndex(b => b.id === (on || ROOT.id)) : bars.indexOf(over); if (k === 'Enter' && over) return open(over.id); if (k !== 'ArrowUp' && k !== 'ArrowDown') return;
+    e.preventDefault(); const b = bars[over || on ? Math.min(bars.length - 1, Math.max(0, at + (k === 'ArrowDown' ? 1 : -1))) : Math.max(0, at)], p = P.get(b.id); over = b; hot = b.id; $('.sr', box).textContent = (p.short || p.name) + ', ' + shortYears(p.years) + '. ' + relates(p); paint(); label(); reveal(b); };
   // Slides over, without zooming, until the whole line and its name are clear of the open card.
   const reveal = b => { const { u, w, h, x0, y0 } = view, m = wide ? [70, 450, 130, 40] : [28, 14, Math.max(0, svg.getBoundingClientRect().bottom - innerHeight + $('#panel').offsetHeight) + 40, 14], name = wide ? 200 : 150;
     const shift = (a, z, from, to) => a < from || z - a > to - from ? a - from : z > to ? z - to : 0, dx = shift((b.x - x0) / u, (b.e - x0) / u + name, m[3], w - m[1]), dy = shift((b.y - y0) / u, (b.y - y0) / u, m[0], h - m[2]);
@@ -166,7 +169,7 @@ function places(box, open, openPlace) {
   const weigh = new Map(PLACE.map(p => [p.k, who.filter(x => PLACED.get(x.id).includes(p.k)).length]));
   // A county is framed around the places that hold nearly everyone, so that one far-off town does not shrink the rest.
   const core = (c, r) => { const l = inUnit(c, r).filter(p => weigh.get(p.k)), all = l.reduce((s, p) => s + weigh.get(p.k), 0); if (!all) return inUnit(c, r); const [mx, my] = ['x', 'y'].map(q => l.reduce((s, p) => s + p[q] * weigh.get(p.k), 0) / all), far = p => Math.hypot(p.x - mx, p.y - my); let sum = 0; return l.sort((a, b) => far(a) - far(b)).filter(p => { const keep = sum < all * .97; sum += weigh.get(p.k); return keep; }); };
-  const pad = big ? [60, 120, 110, 380] : [140, 46, 56, 34];
+  const pad = big ? [60, 120, 110, 380] : [140 * REM, 46, 56, 34];
   const bounds = ({ c, r }) => { const l = !c || r || !HAS_COUNTIES.has(c) ? core(c, r) : inUnit(c, r), least = !c ? 240 : r ? 1.6 : HAS_COUNTIES.has(c) ? 26 : 6, xs = l.map(p => p.x), ys = l.map(p => p.y), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], gx = Math.max(0, least - (b[2] - b[0])) / 2, gy = Math.max(0, least - (b[3] - b[1])) / 2; return [b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy]; };
   const units = [...new Set(PLACE.map(p => p.c))].map(c => ({ c, r: null })).concat([...new Set(PLACE.filter(p => p.r && HAS_COUNTIES.has(p.c)).map(p => p.c + '|' + p.r))].map(z => ({ c: z.split('|')[0], r: z.split('|')[1] }))).map(z => ({ ...z, b: bounds(z) }));
   // Which country or county the reader is looking at, worked out from the middle of the view.
@@ -234,7 +237,8 @@ function places(box, open, openPlace) {
     if (zs.length > 3 && Math.max(b[2] - b[0], b[3] - b[1]) > .5) { held = true; st.fly(b, pad.map(n => n + 50), () => { held = false; st.draw(); }); return; } on = zs[0]; openPlace(ks); aside(ks[0]); };
   const st = stage(svg, { pick: '[data-z],[data-u]', near: .0006, far: 1.05, onPick: choose, onDraw: v => { const again = !view || v.zoomed; view = v; if (!held) { const f = looking(); if (f.c !== focus.c || f.r !== focus.r) { focus = f; mapAt = f; ledger(); draw(); return; } } if (again) draw(); } });
   held = true; st.fit([MX(-170), MY(72), MX(178), MY(-50)]); // sets the zoom limits
-  focus = mapAt; st.fit(bounds(focus), pad, false); held = false; ledger(); draw();
+  focus = mapAt; ledger(); if (!big) pad[0] = Math.max(pad[0], $('.ledger', box).offsetHeight + 16); // on a phone the list sits over the top of the map
+  st.fit(bounds(focus), pad, false); held = false; ledger(); draw();
   svg.onkeydown = e => { const g = e.target.closest('.town'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g); } };
   return { ...st, zoom: f => st.zoom(f, [view.x0 + (pad[3] + (view.w - pad[1] - pad[3]) / 2) * view.u, view.y0 + view.h * view.u / 2]), reset: () => go({ c: null, r: null }), goTo: (c, r) => go({ c: c || null, r: r || null }), focus: () => {}, clear: () => { on = null; draw(); }, year: () => { ledger(); draw(); }, showPlace: k => { const p = AT.get(k); focus = mapAt = { c: p.c, r: HAS_COUNTIES.has(p.c) && p.r || null }; held = true; ledger(); st.fit(bounds(focus), pad, false); on = '@' + k; aside(k); } };
 }
