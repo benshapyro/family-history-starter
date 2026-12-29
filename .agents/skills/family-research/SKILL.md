@@ -13,6 +13,8 @@ Ask one to three questions at a time. "I don't know" is a fine answer. Start wit
 
 Ask gently, and never assume. Families include adoption, step-parents, donors, estrangement and loss. "Who did you grow up with?" and "Which grandparents do you remember?" are good questions. "Did you know both your parents?" is not. How well they knew someone only matters when you have to grade what they said, and their own words often show it already. If something sounds painful, leave it and move on. If there is more than one family, ask which they would like to start with, and look into the other only if they ask you to.
 
+**Private matters stay off the site until they say yes.** Adoption, donor conception, estrangement, a child nobody talks about, illness, prison, how someone died if it was painful: write these in `family/notes.md` only. That means no fact, note, story, source, open question or search log about them in `family.json`, because the site shows all of those. Ask whether they want it there, and in what words. Telling you is not a yes to showing it, and neither is a record that says it. If leaving it out would make the tree say something untrue, ask before you build.
+
 Then ask what is in the house: certificates, letters, photos, a tree someone made. Then ask who the oldest relatives are, because they come before any archive.
 
 After a few answers, stop and build. Add the people they knew first-hand, run `node scripts/build.mjs`, and show them their own family on the screen. Suggest a title from what they have told you, such as the surnames or a place, put it in `family/settings.json`, and say that they can change it. One real tree with seven people is worth more than a long plan. Then say in a few lines what you will do next, and carry on.

@@ -242,11 +242,14 @@ function timeline() {
   jumping();
 }
 
-/* How many generations back each family goes, with every step confirmed and with strong steps too. */
-function depths() {
-  const gp = parentsOf(READER).flatMap(([, q]) => parentsOf(q)).map(x => x[1]); if (!gp.length) return ''; const plainly = new Set(gp.map(p => p.line)).size === gp.length;
+/* How many generations back each grandparent's family goes, counting the start as the first: with every step confirmed, and with strong steps too. The first count stops at the first link that is not confirmed, even a parent's. */
+function reaches(start) {
   const memo = new Map(), long = (p, sure) => { const key = p.id + sure; if (!memo.has(key)) memo.set(key, 1 + Math.max(0, ...parentsOf(p).filter(([k]) => !sure || gradeOf(p, k) === 'Confirmed').map(([, q]) => long(q, sure)))); return memo.get(key); };
-  return '<p>How many generations back each family goes, counting ' + (KEEPING ? esc(callName(READER)) : 'you') + ' as the first:</p><table class="lines"><thead><tr><th scope="col">Family</th><th scope="col">Every step confirmed</th><th scope="col">Including strong steps</th></tr></thead><tbody>' + gp.map(p => '<tr><td>' + dot(p.line) + esc(plainly && LINES[p.line] || p.short || p.name) + '</td><td>' + (2 + long(p, true)) + '</td><td>' + (2 + long(p, false)) + '</td></tr>').join('') + '</tbody></table>';
+  return parentsOf(start).flatMap(([k, q]) => parentsOf(q).map(([j, p]) => [p, gradeOf(start, k) !== 'Confirmed' ? 1 : gradeOf(q, j) !== 'Confirmed' ? 2 : 2 + long(p, true), 2 + long(p, false)]));
+}
+function depths() {
+  const rows = reaches(READER); if (!rows.length) return ''; const plainly = new Set(rows.map(([p]) => p.line)).size === rows.length;
+  return '<p>How many generations back each family goes, counting ' + (KEEPING ? esc(callName(READER)) : 'you') + ' as the first:</p><table class="lines"><thead><tr><th scope="col">Family</th><th scope="col">Every step confirmed</th><th scope="col">Including strong steps</th></tr></thead><tbody>' + rows.map(([p, sure, all]) => '<tr><td>' + dot(p.line) + esc(plainly && LINES[p.line] || p.short || p.name) + '</td><td>' + sure + '</td><td>' + all + '</td></tr>').join('') + '</tbody></table>';
 }
 const GRADES1 = () => '<ul class="grades">' + Object.entries(MEANS).map(([k, v]) => '<li>' + badge(k) + ' ' + v + '</li>').join('') + '</ul>';
 const READING = () => (F.meta.dates ? '<h2>How to read the dates</h2><p>' + esc(F.meta.dates) + '</p>' : '') + (OFF.has('places') ? '' : '<h2>The map</h2><p>Someone is counted in every place a record names. In a single year they appear at the last place a record put them, so a move shows when it was first written down, which may be later than it happened. The borders are today’s, not those of the time. They come from Natural Earth.</p>') + '<p class="muted">Last updated ' + new Date(F.meta.updated + 'T12:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '</p>';

@@ -27,6 +27,7 @@ Pages with nothing in them stay hidden until there is something to show.
 - `bio` is one or two sentences about who the person was. Facts and sources are shown separately, so do not repeat dates in it. If it runs over 40 words, add a short `card` for the small card beside the charts.
 - Write to the person in the middle: "your grandmother". The site changes the words when someone else is looking.
 - A story in `chapters` is a few short paragraphs in plain words. Lead with what happened. Link people with `[[id|the words to show]]`. End with a paragraph that starts "How sure is this?" and separates what records show from what the family remembers.
+- Leave out private matters, such as an adoption or an estrangement, unless they have said they want them on the site. **family-research** has the rule.
 - Never write a thought, a feeling or a line of speech that no source gives.
 
 ## Pictures and recordings
