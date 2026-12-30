@@ -48,7 +48,7 @@ function ringLayout() {
 
 /* ---------- Family ---------- */
 /* Dots and lines as plain numbers. rings() in draw.js draws them. */
-const shade = p => p === ROOT || p === READER ? 'ink' : tone(p.line);
+const shade = p => p === ROOT || p === READER ? 'ink' : hue(p);
 const flags = (p, maybe) => (inGroup(p) ? 0 : DIM) + (maybe || role(p) === 'possible' ? MAYBE : 0) + (p.link === 'Confirmed' ? 0 : LESS);
 function ringModel() {
   const L = ringLayout(), R = L.R, turn = a => Math.PI / 2 + a * 2 * Math.PI, circle = (v, r) => [r * Math.cos(turn(v)), r * Math.sin(turn(v))];
@@ -90,157 +90,64 @@ const modelOf = () => kept('family', ringModel), family = (box, open) => rings(b
 const whenIdle = f => window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(() => f({ timeRemaining: () => 8 }), 60);
 
 /* ---------- Time: one line for each life ---------- */
+/* Everyone in order of birth, the latest at the top, so the lines make one sweep from the oldest ancestor up to today. Because of that order, nobody is ever drawn to the left of where a line starts: names go there. */
 function timeModel(b0) {
-  const L = layout(true, shown), rows = [], first = new Map(), rowOf = new Map();
+  const L = layout(true, shown), rows = [], first = new Map();
   // Someone reached through several lines is drawn once, at the nearest place.
   for (const q = [L.top]; q.length;) { const t = q.shift(); if (!t || first.has(t.p.id)) continue; first.set(t.p.id, t); q.push(...t.up); }
-  const once = l => l.filter(s => !first.has(s.id) && first.set(s.id, null));
+  const mains = [...first.values()], once = l => l.filter(s => !first.has(s.id) && first.set(s.id, null));
   // Close family brings a husband or wife and children along: brothers and sisters, aunts and uncles, and the person in the middle.
   const along = (s, g) => (g > 2 ? [] : [...wedTo(s), ...under(s).flatMap(c => [c, ...along(c, g)])]).filter(shown);
-  const put = (s, t) => rows.push({ p: s, g: t.g + (t.g < 3 ? 1 : 2), maybe: t.maybe, sib: 1 });
-  const heads = []; // a gap and a name above each side of the family
-  (function walk(t) { if (!t || first.get(t.p.id) !== t) return; if (LINES[t.p.line] && (t.g === 3 || t.g === 2 && !t.up.length)) heads.push([rows.length, t.p.line]); const [f, m] = [t.up.find(x => x.n % 2 === 0), t.up.find(x => x.n % 2)], sibs = once(t.sibs.flatMap(s => [s, ...along(s, t.g)])), own = t.g === 1 ? once(along(t.p, 1)) : [], half = Math.ceil(sibs.length / 2);
-    walk(f); if (t.g === 1) heads.push([rows.length, null]); sibs.slice(0, half).forEach(s => put(s, t)); rows.push({ p: t.p, g: t.g, maybe: t.maybe, t }); own.forEach(s => put(s, t)); sibs.slice(half).forEach(s => put(s, t)); walk(m); })(L.top);
-  rows.forEach((r, i) => rowOf.set(r.p.id, i));
-  const dated = rows.filter(r => LIFE.get(r.p.id)), lo = Math.floor(Math.min(...dated.map(r => LIFE.get(r.p.id).a)) / 50) * 50, hi = NOW + 4, wide = innerWidth > 900;
-  const H = Math.max(520, b0.height - (innerWidth > 900 ? 144 : 110)), X = y => (y - lo) * (1000 / (hi - lo)), k = 1000 / Math.max(300, b0.width - (wide ? 300 : 40)), gap = 34 * REM * 1000 / Math.max(180, b0.width - (wide ? 255 : 186)), step = Math.max(H * k - gap * heads.length, H * k * .4) / rows.length, Y = i => i * step + heads.filter(h => h[0] <= i).reduce((s, h) => s + (h[1] ? gap : gap / 3), 0), thick = Math.min(7, Math.max(1.2, step * .55));
-  const bars = [], ties = [], items = [];
-  rows.forEach((r, i) => { const l = LIFE.get(r.p.id); if (!l) return; const x = X(l.a), e = Math.max(X(l.b), x + 3);
-    bars.push({ id: r.p.id, x, e, y: Y(i), f: flags(r.p, r.maybe) + (r.sib ? SIB : 0), c: shade(r.p), w: +(r.g < 4 ? Math.max(thick, 4) : thick).toFixed(2) });
-    items.push({ p: r.p, g: r.g, x: e, y: Y(i), r: 3, text: r.p.short || r.p.name, sub: null });
-    for (const q of r.t?.up || []) if (LIFE.get(q.p.id)) ties.push({ x: n1(x), a: n1(Y(i)), b: n1(Y(rowOf.get(q.p.id))), c: shade(q.p) }); });
-  items.sort((a, b) => a.g - b.g); return { bars, ties, items, sides: heads.map(([i, l], j) => l && { side: tone(l), text: sideOf(l), pin: true, at: [[0, Y(i) - Math.max(step / 2, 3 * k) - gap * .42]] }).filter(Boolean), hidden: rows.length - dated.length, lo, hi, H, k, thick, wide, X, met: new Set(bars.map(b => b.id)) };
+  for (const t of mains) { rows.push({ p: t.p, g: t.g, maybe: t.maybe, t }); for (const s of once([...t.sibs.flatMap(s => [s, ...along(s, t.g)]), ...(t.g === 1 ? along(t.p, 1) : [])])) rows.push({ p: s, g: t.g + (t.g < 3 ? 1 : 2), maybe: t.maybe, sib: 1 }); }
+  const dated = rows.filter(r => LIFE.get(r.p.id)).sort((a, b) => LIFE.get(b.p.id).a - LIFE.get(a.p.id).a || a.g - b.g), big = innerWidth > 900;
+  const lo = Math.floor(Math.min(...dated.map(r => LIFE.get(r.p.id).a)) / 50) * 50, hi = NOW + 4, X = y => (y - lo) * (1000 / (hi - lo)), pad = big ? [60, 52, 124 + (REM - 1) * 100, 52] : [20, 20, 100 + (REM - 1) * 30, 16];
+  // The closest family get room for a name each, and so does anyone born among them if there is space. Everyone else shares what is left.
+  const k = 1000 / Math.max(200, b0.width - pad[1] - pad[3]), H = Math.max(260, b0.height - pad[0] - pad[2]), close = r => r.g < 4, last = dated.findLastIndex(close) + 1, upper = H * (big ? .54 : .62), among = last * (big ? 18 : 16) * REM <= upper, near = r => among ? dated.indexOf(r) < last : close(r), n = dated.filter(near).length, most = 22 * REM, room = Math.min(most, upper / Math.max(1, n)), share = (H - room * n) / Math.max(1, dated.length - n), step = share < room / 2 ? 14 * REM : 0, rest = Math.min(room, share - step / Math.max(1, dated.length - n)); // a small step sets the closest family apart when the rest are packed tightly
+  let y = 0, was = true; const bars = dated.map(r => { const l = LIFE.get(r.p.id), h = (near(r) ? room : rest) * k, x = X(l.a); if (was && !near(r)) y += step * k; was = near(r); y += h; return { id: r.p.id, p: r.p, g: r.g, x, e: Math.max(X(l.b), x + 3), y: y - h / 2, h, f: flags(r.p, r.maybe) + (r.sib ? SIB : 0), c: shade(r.p), near: near(r) }; }), of = new Map(bars.map(b => [b.id, b]));
+  // Each side of the family is named where its oldest life begins.
+  const sides = Object.keys(LINES).map(l => ({ l, b: bars.findLast(b => b.c === tone(l)) })).filter(s => s.b);
+  // Further back, one person is named in each stretch: the ancestor we know most about.
+  const far = bars.filter(b => !b.near), tall = far.length ? far.at(-1).y - far[0].y : 0, parts = Math.min(9, Math.floor(tall / k / (44 * REM))), marks = new Set();
+  for (let i = 0; i < parts; i++) { const l = far.filter(b => !(b.f & (SIB | MAYBE)) && Math.floor((b.y - far[0].y) / (tall + 1) * parts) === i); if (l.length) marks.add(l.reduce((a, b) => b.p.facts.length > a.p.facts.length ? b : a)); }
+  const items = bars.map(b => ({ p: b.p, b, g: b.near || marks.has(b) ? Math.min(b.g, 3) : b.g, x: b.x, y: b.y, r: 3, text: b.p.short || b.p.name, sub: null, room: b.h })).sort((a, b) => a.b.near === b.b.near ? a.b.g - b.b.g : a.b.near ? -1 : 1);
+  return { bars, of, items, sides, hidden: rows.length - dated.length, lo, hi, H: y, X, pad, k };
 }
 const timeFor = b => kept('time' + Math.round(b.width) + 'x' + Math.round(b.height), () => timeModel(b));
 function time(box, open) {
-  const b0 = box.getBoundingClientRect(), { bars, ties, items, sides, hidden, lo, hi, H, k, thick, wide, X, met } = timeFor(b0);
-  box.innerHTML = '<canvas class="sheet"></canvas><svg class="art" tabindex="0" role="application" aria-label="Lifelines. One line for each life, from birth to death. Use the up and down arrow keys to move between people and Enter to open one."><g class="lbs"></g></svg><p class="sr" aria-live="polite"></p><div class="axis" aria-hidden="true"></div>' + (hidden ? '<p class="aside">' + hidden + (hidden === 1 ? ' person' : ' people') + ' without dates ' + (hidden === 1 ? 'is' : 'are') + ' not shown.</p>' : '');
+  const b0 = box.getBoundingClientRect(), { bars, of, items, sides, hidden, lo, hi, H, X, pad, k } = timeFor(b0), big = innerWidth > 900;
+  box.innerHTML = '<canvas class="sheet"></canvas><svg class="art" tabindex="0" role="application" aria-label="Lifelines. One line for each life, from birth to death, with the latest born at the top. Use the up and down arrow keys to move between people and Enter to open one."><g class="lbs"></g></svg><p class="sr" aria-live="polite"></p><div class="axis" aria-hidden="true"></div>' + (hidden ? '<p class="aside">' + hidden + (hidden === 1 ? ' person' : ' people') + ' without dates ' + (hidden === 1 ? 'is' : 'are') + ' not shown.</p>' : '');
   const svg = $('svg', box), axis = $('.axis', box), lbs = $('.lbs', box), page = layer($('canvas', box), 'time0'); let hot = null, over = null, on = null, view, said = '', scale = '', years = [];
-  const label = () => { if (!view) return; const h = items.find(i => i.p.id === (hot || on)), o = on && items.find(i => i.p.id === on), t = names(h ? [{ ...h, g: h === o ? 1 : h.g, force: true, sub: shortYears(h.p.years) }, ...(o && o !== h ? [o] : []), ...items.filter(i => i !== h && i !== o)] : items, view, { words: sides, side: 'end', always: items.length < 80 ? 99 : 3, edge: view.w - (wide && on ? 440 : 4) }); if (t !== said) { said = t; lbs.innerHTML = t; } };
-  const paint = moved => { const l = years; if (view) page.paint(view, moved, (x, part) => draw(x, part, l)); };
-  const draw = (x, { v: { u }, x0, y0, x1, y1 }, years) => { x0 -= 2 * u; y0 -= 2 * u; x1 += 2 * u; y1 += 2 * u;
-    x.fillStyle = ink('band'); for (const [a, b] of F.meta.bands || []) x.fillRect(X(a), y0, X(b) - X(a), y1 - y0);
+  // The parents and children of the person picked, joined to them by a thin line.
+  const kin = b => [...parentsOf(b.p, S.maybe).map(([, q]) => [of.get(q.id), b]), ...[...(KIDS.get(b.id) || []), ...(S.maybe && MAYBE_KIDS.get(b.id) || [])].map(q => [b, of.get(q.id)])].filter(([a, c]) => a && c);
+  // Where the lines around a height start and stop, so that a name beside them is in clear space.
+  const clear = (b, d = 9 * REM * view.u) => { const i = bars.indexOf(b); let x = b.x, e = b.e; for (const s of [-1, 1]) for (let j = i + s; bars[j] && Math.abs(bars[j].y - b.y) < d; j += s) { x = Math.min(x, bars[j].x); e = Math.max(e, bars[j].e); } return [x, e]; };
+  // The name of a side goes left of its oldest life. Where the page ends first, it goes just above, or after the end of that life.
+  const named = ({ l, b }) => { const { u, x0 } = view, text = sideOf(l), fs = 14 * REM, W = (wide(text, true) * fs + fs * 2) * u, T = fs * 1.75 * u, g = 10 * u, at = [[clear(b, T / 2 + 2 * u)[0] - g - W / 2, b.y]], left = Math.max(b.x, x0 + 8 * u), over = bars.findLast(q => q.x > left + W + g); if (over && b.y - over.y < 60 * REM * u) at.push([left + W / 2, Math.min(over.y, b.y - 4 * u) - T / 2]); if (big || (b.y - view.y0) / u < view.h - 130 * REM) at.push([clear(b, T / 2)[1] + g + W / 2, b.y]); if (b.near) at.splice(0, at.length, [clear(b, T / 2)[1] + g + W / 2, b.y]); /* never where the name of someone close goes */ return { side: tone(l), text, at }; };
+  const label = () => { if (!view) return; const h = hot || on, lit = of.get(h), words = sides.map(named), dots = lit ? [[lit.e + 14 * view.u, lit.y, 12 * REM]] : []; // nobody else's name goes at the end of the line picked out
+    const l = items.map(i => i.p.id === h ? { ...i, g: 0, force: true, sub: shortYears(i.p.years) } : i.p.id === on ? { ...i, g: 1 } : i).sort((a, b) => a.g < 2 || b.g < 2 ? a.g - b.g : 0), t = names(l, view, { words, dots, side: 'start', always: items.length < 80 ? 99 : 3, edge: view.w - 4, ends: i => clear(i.b) }); if (t !== said) { said = t; lbs.innerHTML = t; } };
+  const paint = moved => { const l = years, h = of.get(on || hot); if (view) page.paint(view, moved, (x, part) => draw(x, part, l, h)); };
+  const draw = (x, { v: { u }, x0, y0, x1, y1 }, years, h) => { x0 -= 2 * u; y0 -= 2 * u; x1 += 2 * u; y1 += 2 * u;
+    if (!h) { x.fillStyle = ink('band'); for (const [a, b] of F.meta.bands || []) x.fillRect(X(a), y0, X(b + 1) - X(a), y1 - y0); } // years the family chose to shade
+    if (h) { x.fillStyle = ink('band'); x.fillRect(h.x, y0, h.e - h.x, y1 - y0); } // everyone whose line crosses this band was alive in this person's lifetime
     x.strokeStyle = ink('grid'); x.lineWidth = u; for (const y of years) { x.beginPath(); x.moveTo(X(y), y0); x.lineTo(X(y), y1); x.stroke(); }
-    x.globalAlpha = .28; for (const t of ties) { if (t.x < x0 - u || t.x > x1 + u) continue; x.strokeStyle = ink(t.c); x.beginPath(); x.moveTo(t.x, t.a); x.lineTo(t.x, t.b); x.stroke(); }
-    x.lineCap = 'round'; for (const b of bars) { if (b.e + b.w < x0 || b.x - b.w > x1 || b.y + b.w < y0 || b.y - b.w > y1) continue; const lit = b === over || b.id === on; x.globalAlpha = lit ? 1 : b.f & MAYBE ? .5 : b.f & SIB ? .42 : b.f & LESS ? .72 : 1; x.strokeStyle = lit ? ink('ink') : ink(b.c); x.lineWidth = b.w; x.setLineDash(b.f & MAYBE ? [4, 5] : []); const y = +b.y.toFixed(1); x.beginPath(); x.moveTo(+b.x.toFixed(1), y); x.lineTo(+b.e.toFixed(1), y); x.stroke(); }
-    x.lineCap = 'butt'; x.setLineDash([]); };
-  const nearest = ([x, y]) => { let best = null, least = Infinity; for (const s of bars) { const gap = Math.hypot(Math.max(0, s.x - x, x - s.e), s.y - y) / view.u - thick / 2; if (gap < least) { least = gap; best = s; } } return best && { gap: least, dataset: { p: best.id }, s: best }; };
-  const st = stage(svg, { nearest, onPick: el => open(el.dataset.p), onHover: el => { const id = el?.dataset.p || null, s = el?.gap <= 0 ? el.s : null; if (s !== over) { over = s; paint(); } if (id !== hot) { hot = id; label(); } }, onDraw: v => { view = v;
-    const px = 1000 / (hi - lo) / v.u, every = [10, 20, 50, 100, 200, 250, 500].find(s => s * px > 46) || 500; let a = ''; years = [];
-    for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) { const x = (X(y) - v.x0) / v.u; if (x < 0 || x > v.w) continue; years.push(y); a += '<span style="left:' + x.toFixed(1) + 'px">' + y + '</span>'; }
+    x.lineCap = 'round'; for (const b of bars) { const w = Math.min(6, Math.max(b.near ? Math.min(3.5, b.h / k * .5) : 1, b.h / u * .5)) * u; if (b.e + w < x0 || b.x - w > x1 || b.y + w < y0 || b.y - w > y1) continue; const lit = b === over || b === h; x.globalAlpha = lit ? 1 : on && h && (b.e < h.x || b.x > h.e) ? .16 : b.f & DIM ? .2 : b.f & MAYBE ? .5 : b.f & SIB ? .5 : b.f & LESS ? .75 : 1; x.strokeStyle = ink(lit ? 'ink' : b.c); x.lineWidth = lit ? Math.max(w, 3 * u) : w; x.setLineDash(b.f & MAYBE ? [4 * u, 5 * u] : []); x.beginPath(); x.moveTo(b.x, b.y); x.lineTo(b.e, b.y); x.stroke(); }
+    x.lineCap = 'butt'; x.setLineDash([]); x.globalAlpha = 1; if (h) { x.strokeStyle = ink('ink'); x.lineWidth = 1.25 * u; for (const [a, c] of kin(h)) { x.beginPath(); x.moveTo(c.x, a.y); x.lineTo(c.x, c.y); x.stroke(); } } };
+  const nearest = ([x, y]) => { let best = null, least = Infinity; for (const s of bars) { const gap = Math.hypot(Math.max(0, s.x - x, x - s.e), s.y - y) / view.u - 2; if (gap < least) { least = gap; best = s; } } return best && { gap: least, dataset: { p: best.id }, s: best }; };
+  const st = stage(svg, { nearest, onPick: el => open(el.dataset.p), onHover: el => { const id = el?.dataset.p || null; if (id === hot) return; hot = id; over = of.get(id) || null; paint(); label(); }, onDraw: v => { view = v;
+    const px = 1000 / (hi - lo) / v.u, every = [10, 20, 50, 100, 200, 250, 500].find(s => s * px > 60 * REM) || 500; let a = ''; years = [];
+    for (let y = Math.ceil(lo / every) * every; y <= hi; y += every) { const x = (X(y) - v.x0) / v.u; if (x < 0 || x > v.w) continue; years.push(y); const m = 21 * REM; if (x > m - 14 * REM && x < v.w - m + 14 * REM) a += '<span style="left:' + Math.max(m, Math.min(v.w - m, x)).toFixed(1) + 'px">' + y + '</span>'; }
     paint(v.zoomed ? 'zoom' : 'slide'); label(); if (a !== scale) { scale = a; axis.innerHTML = a; } } });
-  st.fit([0, 0, 1000, H * k], wide ? [52, 215, 92 + (REM - 1) * 74, 40] : [20, 172, 100 + (REM - 1) * 30, 14]);
+  st.fit([0, 0, 1000, H], pad);
   // With the keyboard, the arrows go down the lines in the order they are drawn.
-  svg.onkeydown = e => { const k = e.key, at = bars.indexOf(over) < 0 ? bars.findIndex(b => b.id === (on || ROOT.id)) : bars.indexOf(over); if (k === 'Enter' && over) return open(over.id); if (k !== 'ArrowUp' && k !== 'ArrowDown') return;
-    e.preventDefault(); const b = bars[over || on ? Math.min(bars.length - 1, Math.max(0, at + (k === 'ArrowDown' ? 1 : -1))) : Math.max(0, at)], p = P.get(b.id); over = b; hot = b.id; $('.sr', box).textContent = (p.short || p.name) + ', ' + shortYears(p.years) + '. ' + relates(p); paint(); label(); reveal(b); };
+  svg.onkeydown = e => { const k = e.key, at = bars.indexOf(over || of.get(on || ROOT.id)); if (k === 'Enter' && over) return open(over.id); if (k !== 'ArrowUp' && k !== 'ArrowDown') return;
+    e.preventDefault(); const b = bars[over || on ? Math.min(bars.length - 1, Math.max(0, at + (k === 'ArrowDown' ? 1 : -1))) : Math.max(0, at)], p = b.p; over = b; hot = b.id; $('.sr', box).textContent = (p.short || p.name) + ', ' + shortYears(p.years) + '. ' + relates(p); paint(); label(); reveal(b); };
   // Slides over, without zooming, until the whole line and its name are clear of the open card.
-  const reveal = b => { const { u, w, h, x0, y0 } = view, m = wide ? [70, 450, 130, 40] : [28, 14, Math.max(0, svg.getBoundingClientRect().bottom - innerHeight + $('#panel').offsetHeight) + 40, 14], name = wide ? 200 : 150;
-    const shift = (a, z, from, to) => a < from || z - a > to - from ? a - from : z > to ? z - to : 0, dx = shift((b.x - x0) / u, (b.e - x0) / u + name, m[3], w - m[1]), dy = shift((b.y - y0) / u, (b.y - y0) / u, m[0], h - m[2]);
+  const reveal = b => { const { u, w, h, x0, y0 } = view, m = big ? [70, clearOf(450, 20), 130, 20] : [40, 14, Math.max(0, svg.getBoundingClientRect().bottom - innerHeight + $('#panel').offsetHeight) + 40, 8], name = Math.min(wide(b.p.short || b.p.name, true) * 15 * REM + 16, w - m[1] - m[3] - (b.e - b.x) / u);
+    const shift = (a, z, from, to) => a < from || z - a > to - from ? a - from : z > to ? z - to : 0, dx = shift((b.x - x0) / u - name, (b.e - x0) / u, m[3], w - m[1]), dy = shift((b.y - y0) / u, (b.y - y0) / u, m[0], h - m[2]);
     if (dx || dy) st.slide(dx, dy); };
-  return { ...st, sheets: [page], zoom: f => st.zoom(f), focus: id => { if (on === id) return; hot = null; on = met.has(id) ? id : null; paint(); label(); if (on) reveal(bars.find(b => b.id === on)); else if (!id) st.back(); } };
+  return { ...st, sheets: [page], zoom: f => { const c = [view.x0 + view.w * view.u / 2, view.y0 + view.h * view.u / 2], b = of.get(on) || nearest(c)?.s; st.zoom(f, b ? [Math.max(b.x, Math.min(b.e, c[0])), b.y] : c); }, focus: id => { if (on === id && id) return on; hot = over = null; on = of.has(id) ? id : null; paint(); label(); if (on) reveal(of.get(on)); else if (!id) st.back(); return on; } };
 }
 
 const FIRST = Math.floor(Math.min(NOW - 20, ...F.people.filter(p => role(p) && (role(p) !== 'possible' || inTree(p))).map(bornAbout)) / 10) * 10;
 
-/* ---------- Places ---------- */
-/* Three levels that follow the zoom: countries, then their counties, states or provinces, then towns with a dot for each person. A country with places in only one area goes straight to its towns.
-   The list beside the map always matches what the map shows. The build works out the country and area of each place from its position. */
-const MX = lon => lon * 10, MY = lat => -Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) * 1800 / Math.PI;
-const PLACE = Object.entries(F.places).filter(([k]) => MAPPED(k)).map(([k, p]) => ({ k, c: p.country, r: p.region, x: MX(p.lon), y: MY(p.lat) })), AT = new Map(PLACE.map(p => [p.k, p]));
-const HAS_COUNTIES = new Set(PLACE.map(p => p.c).filter(c => new Set(PLACE.filter(p => p.c === c && p.r).map(p => p.r)).size > 1));
-const inUnit = (c, r) => PLACE.filter(p => (!c || p.c === c) && (!r || p.r === r));
-let mapAt = { c: null, r: null }, LAND = null; // the land is made once, then used again
-/* Makes the shapes of the land, a few at a time if there is a time limit. Gives back true when they are all made. */
-const COAST = []; let coast = null;
-function landShapes(left) {
-  if (LAND) return true;
-  const ring = r => { let x = 0, y = 0, d = ''; for (let i = 0; i < r.length; i += 2) { x += r[i]; y += r[i + 1]; d += (i ? 'L' : 'M') + tidy(MX(x / 1000), 1000, 3) + ' ' + tidy(MY(y / 1000), 1000, 3); } return d + 'Z'; };
-  // Layer "" is the countries. Each country with areas of its own has a layer named after it.
-  const layers = ['', ...Object.keys(window.OUTLINES.areas)], known = new Set(PLACE.flatMap(p => [p.c, p.c + '|' + p.r]));
-  coast ||= layers.flatMap(k => (k ? window.OUTLINES.areas[k] : window.OUTLINES.countries).map(([n, rs]) => [k, n, rs]));
-  while (COAST.length < coast.length) { const [k, n, rs] = coast[COAST.length], id = k ? k + '|' + n : n, u = known.has(id) && id; COAST.push('<path class="land" data-n="' + esc(n) + '"' + (u ? ' data-u="' + esc(u) + '"' : '') + ' d="' + rs.map(ring).join('') + '"/>'); if (left && left.timeRemaining() < 4) return false; }
-  const t = document.createElement('template'); t.innerHTML = '<svg>' + layers.map(k => '<g class="lay" data-c="' + esc(k) + '">' + COAST.filter((_, i) => coast[i][0] === k).join('') + '</g>').join('') + '</svg>'; LAND = [...t.content.firstChild.childNodes]; return true;
-}
-function places(box, open, openPlace) {
-  const big = innerWidth > 900;
-  const who = F.people.filter(p => shown(p) && PLACED.get(p.id).length), ids = new Set(who.map(p => p.id)), moves = MOVES.filter(m => ids.has(m.p.id));
-  box.innerHTML = '<svg class="art sea" role="group" aria-label="Map of where the family was">' + '<g class="flows"></g><g class="pins"></g></svg><section class="ledger" aria-label="Places on the map"><nav class="crumbs" aria-label="Part of the map"></nav><p class="said"></p><div class="span1" aria-hidden="true"><span>' + FIRST + '</span><span>' + NOW + '</span></div><ol></ol></section>';
-  landShapes(); $('svg', box).prepend(...LAND);
-  const svg = $('svg', box), pins = $('.pins', box), flows = $('.flows', box), list = $('.ledger ol', box), shapes = $$('.land[data-u]', svg); let view, on = null, focus = { c: null, r: null }, held = false, listed = '';
-  const weigh = new Map(PLACE.map(p => [p.k, who.filter(x => PLACED.get(x.id).includes(p.k)).length]));
-  // A county is framed around the places that hold nearly everyone, so that one far-off town does not shrink the rest.
-  const core = (c, r) => { const l = inUnit(c, r).filter(p => weigh.get(p.k)), all = l.reduce((s, p) => s + weigh.get(p.k), 0); if (!all) return inUnit(c, r); const [mx, my] = ['x', 'y'].map(q => l.reduce((s, p) => s + p[q] * weigh.get(p.k), 0) / all), far = p => Math.hypot(p.x - mx, p.y - my); let sum = 0; return l.sort((a, b) => far(a) - far(b)).filter(p => { const keep = sum < all * .97; sum += weigh.get(p.k); return keep; }); };
-  const pad = big ? [60, 120, 110, 380] : [140 * REM, 46, 56, 34];
-  const bounds = ({ c, r }) => { const l = !c || r || !HAS_COUNTIES.has(c) ? core(c, r) : inUnit(c, r), least = !c ? 240 : r ? 1.6 : HAS_COUNTIES.has(c) ? 26 : 6, xs = l.map(p => p.x), ys = l.map(p => p.y), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], gx = Math.max(0, least - (b[2] - b[0])) / 2, gy = Math.max(0, least - (b[3] - b[1])) / 2; return [b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy]; };
-  const units = [...new Set(PLACE.map(p => p.c))].map(c => ({ c, r: null })).concat([...new Set(PLACE.filter(p => p.r && HAS_COUNTIES.has(p.c)).map(p => p.c + '|' + p.r))].map(z => ({ c: z.split('|')[0], r: z.split('|')[1] }))).map(z => ({ ...z, b: bounds(z) }));
-  // Which country or county the reader is looking at, worked out from the middle of the view.
-  const looking = () => { const { u, w, h, x0, y0 } = view, X = x0 + (pad[3] + (w - pad[1] - pad[3]) / 2) * u, Y = y0 + (pad[0] + (h - pad[0] - pad[2]) / 2) * u; let best = { c: null, r: null }, size = 1e9;
-    for (const z of units) { const [a, b, c, d] = z.b, full = Math.max((c - a) / (w - pad[1] - pad[3]), (d - b) / (h - pad[0] - pad[2])), ex = (c - a) * .4, ey = (d - b) * .4; if (u > full * 2.5 || X < a - ex || X > c + ex || Y < b - ey || Y > d + ey) continue; if (full < size || z.r && !best.r) { size = full; best = { c: z.c, r: z.r }; } }
-    return best; };
-  // The name of the thing on the map that stands for a town at this level.
-  const unit = k => { const p = AT.get(k); return p.c !== focus.c ? p.c : HAS_COUNTIES.has(p.c) && !focus.r ? p.c + '|' + p.r : '@' + k; };
-  const called = z => z[0] === '@' ? town(z.slice(1)) : z.split('|').at(-1), keysOf = z => z[0] === '@' ? [z.slice(1)] : inUnit(...z.split('|')).map(p => p.k);
-  const count = f => { const m = new Map(); for (const p of who) for (const z of new Set((S.year ? [whereIn(p, S.year)].filter(Boolean) : PLACED.get(p.id)).map(f))) { if (!m.has(z)) m.set(z, []); m.get(z).push(p); } return m; };
-  const middle = z => { let l = keysOf(z).map(k => AT.get(k)); if (Math.max(...l.map(p => p.x)) - Math.min(...l.map(p => p.x)) > 150) { const top = l.reduce((a, b) => weigh.get(b.k) > weigh.get(a.k) ? b : a); l = l.filter(p => p.r === top.r); } const n = l.reduce((s, p) => s + weigh.get(p.k) + .01, 0); return ['x', 'y'].map(q => l.reduce((s, p) => s + p[q] * (weigh.get(p.k) + .01), 0) / n); };
-  const MID = new Map(); const mid = z => { if (!MID.has(z)) MID.set(z, middle(z)); return MID.get(z); };
-
-  const draw = () => { const { u, x0, y0, w, h } = view, at = count(unit), sets = [], dots = n => 4.6 * Math.sqrt(n) + 4, disc = n => big ? 13 + 1.9 * Math.sqrt(n) : 12 + 1.1 * Math.sqrt(n);
-    for (const [z, l] of [...at].sort((a, b) => b[1].length - a[1].length)) { const [x, y] = mid(z), one = z[0] === '@', r = one ? dots(l.length) : disc(l.length);
-      // Towns closer together than their dots are drawn as one, and come apart as you zoom in.
-      const near = one && sets.find(s => s.one && Math.hypot(s.x - x, s.y - y) / u < (s.r + r) * .8); if (near) { near.who = [...new Set([...near.who, ...l])]; near.zs.push(z); near.r = dots(near.who.length); } else sets.push({ x, y, r, one, zs: [z], who: [...l] }); }
-    for (let k = 0; k < 30; k++) for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) { const a = sets[i], b = sets[j], dx = b.x - a.x || u, dy = b.y - a.y, d = Math.hypot(dx, dy), lap = (a.r + b.r + 3) * u - d; if (lap > 0) { const wa = b.who.length / (a.who.length + b.who.length); a.x -= dx / d * lap * wa; a.y -= dy / d * lap * wa; b.x += dx / d * lap * (1 - wa); b.y += dy / d * lap * (1 - wa); } }
-    const seen = new Map(sets.flatMap(s => s.zs.map(z => [z, s])));
-    // Journeys: thin where people set out, thicker where they arrived. In a given year, only the last ten years show.
-    const flow = new Map(); for (const m of moves) { if (S.year && (m.y > S.year || m.y <= S.year - 10)) continue; const a = seen.get(unit(m.a)) || mid(unit(m.a)), b = seen.get(unit(m.b)) || mid(unit(m.b)); if (a === b || unit(m.a) === unit(m.b)) continue; const k = unit(m.a) + '>' + unit(m.b); if (!flow.has(k)) flow.set(k, { a, b, l: [] }); flow.get(k).l.push(m.p); }
-    const spotOf = q => Array.isArray(q) ? q : [q.x, q.y];
-    flows.innerHTML = [...flow.values()].map(({ a, b, l }) => { const [ax, ay] = spotOf(a), [bx, by] = spotOf(b), d = Math.hypot(bx - ax, by - ay) || 1, nx = -(by - ay) / d, ny = (bx - ax) / d, up = nx * .16 * d * (ny > 0 ? -1 : 1), vp = ny * .16 * d * (ny > 0 ? -1 : 1), cx = (ax + bx) / 2 + up, cy = (ay + by) / 2 + vp, W = Math.min(9, 1.4 + Math.sqrt(l.length) * 1.3) * u / 2, e = d => d.toFixed(4), ex = bx - cx, ey = by - cy, el = Math.hypot(ex, ey) || 1, px = -ey / el * W, py = ex / el * W;
-      return '<path class="flow" style="--c:' + color(l[0]) + '" d="M' + e(ax + px * .2) + ' ' + e(ay + py * .2) + 'Q' + e(cx + px * .5) + ' ' + e(cy + py * .5) + ' ' + e(bx + px) + ' ' + e(by + py) + 'L' + e(bx - px) + ' ' + e(by - py) + 'Q' + e(cx - px * .5) + ' ' + e(cy - py * .5) + ' ' + e(ax - px * .2) + ' ' + e(ay - py * .2) + 'Z"/>'; }).join('');
-    const L = x0 + 3 * u, T = y0 + 3 * u, E = x0 + (w - 3) * u, B = y0 + (h - 3) * u; // the part of the map that shows, where a name must fit whole
-    const used = sets.map(s => [s.x - s.r * u, s.y - s.r * u, s.x + s.r * u, s.y + s.r * u]); let text = '';
-    pins.innerHTML = sets.map((s, si) => { const r = s.r * u, more = s.zs.length - 1, name = more > 1 ? 'Around ' + called(s.zs[0]) : more ? called(s.zs[0]) + ' and ' + called(s.zs[1]) : called(s.zs[0]), W = (wide(name, true) * 14 * REM + 5) * u, H = 17 * u, n = s.who.length;
-      s.who.sort((a, b) => (a.line || '').localeCompare(b.line || '') || bornAbout(a) - bornAbout(b)); let inside = '';
-      if (s.one) inside = s.who.map((p, i) => { const q = 4.6 * Math.sqrt(i + .35) * u, t = i * 2.39996; return '<circle class="pd' + cls(p) + '" cx="' + (s.x + q * Math.cos(t)).toFixed(4) + '" cy="' + (s.y + q * Math.sin(t)).toFixed(4) + '" r="' + (3.3 * u).toFixed(5) + '" style="--c:' + color(p) + '"/>'; }).join('');
-      else { const by = new Map(); for (const p of s.who) by.set(color(p), (by.get(color(p)) || 0) + 1); let from = 0; const rr = r - 3 * u;
-        for (const [c, k] of by) { const part = k / n * 100; inside += '<circle class="arc2" cx="' + s.x + '" cy="' + s.y + '" r="' + rr + '" pathLength="100" stroke-width="' + 5 * u + '" stroke-dasharray="' + (by.size > 1 ? Math.max(.5, part - 1.2) + ' 100' : '100 0') + '" stroke-dashoffset="' + -from + '" style="--c:' + c + '" transform="rotate(-90 ' + s.x + ' ' + s.y + ')"/>'; from += part; }
-        inside += '<text class="num" x="' + s.x + '" y="' + (s.y + 4.8 * u) + '" font-size="' + 14 * u + '">' + n + '</text>'; }
-      const put = [[s.x + r + 4 * u, s.y, 'start'], [s.x - r - 4 * u, s.y, 'end'], [s.x, s.y + r + 11 * u, 'middle'], [s.x, s.y - r - 8 * u, 'middle'], ...[s.y + r + 11 * u, s.y - r - 8 * u].map(y => [Math.max(L + W / 2, Math.min(E - W / 2, s.x)), y, 'middle'])].map(([x, y, a]) => { const l = a === 'start' ? x : a === 'end' ? x - W : x - W / 2; return { x, y, a, b: [l, y - H / 2, l + W, y + H / 2] }; }).find(t => t.b[0] >= L && t.b[2] <= E && t.b[1] >= T && t.b[3] <= B && !used.some((o, oi) => oi !== si && t.b[0] < o[2] && t.b[2] > o[0] && t.b[1] < o[3] && t.b[3] > o[1]));
-      if (put && s.x > x0 && s.x < x0 + w * u && s.y > y0 && s.y < y0 + h * u) { used.push(put.b); text += '<text class="tn" x="' + put.x + '" y="' + (put.y + 4.6 * u) + '" text-anchor="' + put.a + '" font-size="' + 14 * REM * u + '">' + esc(name) + '</text>'; }
-      return '<g class="town' + (on && s.zs.includes(on) ? ' on' : '') + '" data-z="' + esc(s.zs.join('^')) + '" tabindex="0" role="button" aria-label="' + esc(called(s.zs[0]) + (more ? ' and ' + more + ' more' : '') + ', ' + count1(n, 'person', 'people')) + '"><circle class="halo" cx="' + s.x + '" cy="' + s.y + '" r="' + r + '"/>' + inside + '</g>'; }).join('') + text;
-    // Land is tinted by how many people were there.
-    const c = count(k => AT.get(k).c), r = count(k => AT.get(k).c + '|' + AT.get(k).r), top = m => Math.max(1, ...[...m.values()].map(l => l.length)), tc = top(c), tr = top(r);
-    for (const el of shapes) { const z = el.dataset.u, n = (z.includes('|') ? r : c).get(z)?.length || 0; el.style.setProperty('--t', n ? (.14 + .5 * Math.sqrt(n / (z.includes('|') ? tr : tc))).toFixed(2) : 0); }
-    const inner = LAND.some(g => g.dataset.c && g.dataset.c === focus.c); for (const g of LAND) g.style.display = !g.dataset.c || g.dataset.c === focus.c ? 'inline' : 'none'; for (const el of LAND[0].children) el.style.display = inner && el.dataset.n === focus.c ? 'none' : ''; };
-
-  /* The list beside the map. */
-  const strip = v => { const m = Math.max(1, ...v); return '<svg class="strip" viewBox="0 0 ' + v.length + ' 10" preserveAspectRatio="none" aria-hidden="true">' + v.map((n, i) => n ? '<rect x="' + i + '" width="1.05" height="10" fill-opacity="' + (.18 + .82 * Math.sqrt(n / m)).toFixed(2) + '"/>' : '').join('') + '</svg>'; };
-  const N = 66, bin = y => Math.max(0, Math.min(N - 1, Math.floor((y - FIRST) / (NOW - FIRST) * N))), PAST = who.flatMap(p => { const l = STEPS.get(p.id); return l.map((s, i) => [s.k, bin(s.y), bin(l[i + 1]?.y ?? LIFE.get(p.id).b)]); });
-  const rowOf = k => { const p = AT.get(k); return !focus.c ? p.c : p.c !== focus.c ? null : HAS_COUNTIES.has(p.c) && !focus.r ? p.c + '|' + p.r : focus.r && p.r !== focus.r ? null : '@' + k; };
-  const ledger = () => { const now = count(k => rowOf(k)), inside = k => rowOf(k) !== null, key = focus.c + '|' + focus.r;
-    if (listed !== key) { listed = key; const y0 = S.year; S.year = null; const all = count(k => rowOf(k)); S.year = y0; const past = new Map(); PAST.forEach(([k, a, b]) => { const z = rowOf(k); if (!z) return; if (!past.has(z)) past.set(z, Array(N).fill(0)); for (let i = a; i <= b; i++) past.get(z)[i]++; });
-      const steps = [['World', null, null], ...(focus.c ? [[focus.c, focus.c, null]] : []), ...(focus.r ? [[focus.r, focus.c, focus.r]] : [])];
-      $('.crumbs', box).innerHTML = steps.map(([t, c, r], i) => i === steps.length - 1 ? '<b aria-current="true">' + esc(t) + '</b>' : '<button data-c="' + esc(c || '') + '">' + esc(t) + '</button><span aria-hidden="true">›</span>').join('');
-      $$('.crumbs button', box).forEach(b => b.onclick = () => go({ c: b.dataset.c || null, r: null }));
-      list.innerHTML = [...all].filter(([z]) => z).sort((a, b) => b[1].length - a[1].length || called(a[0]).localeCompare(called(b[0]))).map(([z, l]) => '<li><button data-z="' + esc(z) + '"><span class="who1">' + esc(called(z)) + '</span><span class="num1">' + l.length + '</span>' + strip(past.get(z) || []) + '</button></li>').join(''); list.scrollTop = 0; list.scrollLeft = 0;
-      $$('button', list).forEach(b => { b.onclick = () => pickOne(b.dataset.z); b.onpointerenter = () => { on = b.dataset.z; draw(); }; b.onpointerleave = () => { if (panel.hidden) on = null; draw(); }; }); }
-    const total = new Set([...now].filter(([z]) => z).flatMap(([, l]) => l)).size, where = focus.r || focus.c, words = !focus.c ? ['country', 'countries'] : HAS_COUNTIES.has(focus.c) && !focus.r ? F.areaWords?.[focus.c] || ['area', 'areas'] : ['place', 'places'], n = list.children.length;
-    $('.said', box).innerHTML = S.year ? 'Last known places in ' + S.year + ': <b>' + count1(total, 'person', 'people') + '</b>' + (where ? ' here' : '') + '.' : '<b>' + count1(total, 'person', 'people') + '</b> in ' + n + ' ' + words[n === 1 ? 0 : 1] + '.' + (where ? ' <button class="see">See who</button>' : '');
-    if ($('.see', box)) $('.see', box).onclick = () => openPlace(inUnit(focus.c, focus.r).map(p => p.k), where);
-    box.classList.toggle('dated', !!S.year); box.style.setProperty('--when', S.year ? ((S.year - FIRST) / (NOW - FIRST)).toFixed(4) : 0);
-    $$('button', list).forEach(b => { const k = now.get(b.dataset.z)?.length || 0; $('.num1', b).textContent = k; b.classList.toggle('none', !k); }); };
-
-  const go = z => { focus = { c: z.c, r: z.r }; mapAt = focus; on = null; held = true; ledger(); st.fly(bounds(focus), pad, () => { held = false; draw(); }); };
-  // Brings a town into the part of the map that the open panel leaves clear.
-  const aside = k => { const { u, w, h } = view, p = AT.get(k), q = big ? [60, 470, 110, 380] : pad, a = Math.max(20, w - q[1] - q[3]) * u / 2, b = Math.max(20, h - q[0] - q[2]) * u / 2; held = true; st.fly([p.x - a, p.y - b, p.x + a, p.y + b], q, () => { held = false; draw(); }); };
-  const pickOne = z => { if (z[0] === '@') { on = z; openPlace([z.slice(1)]); aside(z.slice(1)); } else { const [c, r] = z.split('|'); go({ c, r: r || null }); } };
-  // A circle that stands for a country, a county or many towns zooms in. One that stands for a few towns opens them.
-  const choose = el => { if (el.dataset.u) { const [c, r] = el.dataset.u.split('|'); if (c !== focus.c || (r || null) !== focus.r) go({ c, r: r || null }); return; }
-    const zs = el.dataset.z.split('^'); if (zs.length === 1) return pickOne(zs[0]); const ks = zs.map(z => z.slice(1)), xs = ks.map(k => AT.get(k).x), ys = ks.map(k => AT.get(k).y), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    if (zs.length > 3 && Math.max(b[2] - b[0], b[3] - b[1]) > .5) { held = true; st.fly(b, pad.map(n => n + 50), () => { held = false; st.draw(); }); return; } on = zs[0]; openPlace(ks); aside(ks[0]); };
-  const st = stage(svg, { pick: '[data-z],[data-u]', near: .0006, far: 1.05, onPick: choose, onDraw: v => { const again = !view || v.zoomed; view = v; if (!held) { const f = looking(); if (f.c !== focus.c || f.r !== focus.r) { focus = f; mapAt = f; ledger(); draw(); return; } } if (again) draw(); } });
-  held = true; st.fit([MX(-170), MY(72), MX(178), MY(-50)]); // sets the zoom limits
-  focus = mapAt; ledger(); if (!big) pad[0] = Math.max(pad[0], $('.ledger', box).offsetHeight + 16); // on a phone the list sits over the top of the map
-  st.fit(bounds(focus), pad, false); held = false; ledger(); draw();
-  svg.onkeydown = e => { const g = e.target.closest('.town'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); choose(g); } };
-  return { ...st, zoom: f => st.zoom(f, [view.x0 + (pad[3] + (view.w - pad[1] - pad[3]) / 2) * view.u, view.y0 + view.h * view.u / 2]), reset: () => go({ c: null, r: null }), goTo: (c, r) => go({ c: c || null, r: r || null }), focus: () => {}, clear: () => { on = null; draw(); }, year: () => { ledger(); draw(); }, showPlace: k => { const p = AT.get(k); focus = mapAt = { c: p.c, r: HAS_COUNTIES.has(p.c) && p.r || null }; held = true; ledger(); st.fit(bounds(focus), pad, false); on = '@' + k; aside(k); } };
-}
-const CHARTS = { family, time, places }; // branch.js adds tree and fan
+const CHARTS = { family, time }; // branch.js adds tree and fan, and journeys.js adds the map

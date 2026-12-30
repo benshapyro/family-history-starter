@@ -1,12 +1,12 @@
 'use strict';
 /* Choosing: the ways to see the family, and the site's own list for picking one thing. */
 
-/* ---------- The four charts ---------- */
+/* ---------- The five charts ---------- */
 /* Each has a small drawing of its own shape beside its name. With large text on a phone they are behind one button, "vbtn". */
-const SHAPES = { family: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6', tree: 'M10 16.500v-4M4 7.500v2.500q0 2.500 2.500 2.500h7q2.500 0 2.500-2.500V7.500M4 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4M16 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4', fan: 'M2.500 14.500a7.500 7.500 0 0 1 15 0zM7 14.500a3 3 0 0 1 6 0M10 7v4.500M4.700 9.200l3.200 3.200M15.300 9.200l-3.200 3.200', time: 'M3 5h8M7 10h10M5 15h7' };
+const SHAPES = { family: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14M10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6', tree: 'M10 16.500v-4M4 7.500v2.500q0 2.500 2.500 2.500h7q2.500 0 2.500-2.500V7.500M4 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4M16 7.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4', fan: 'M2.500 14.500a7.500 7.500 0 0 1 15 0zM7 14.500a3 3 0 0 1 6 0M10 7v4.500M4.700 9.200l3.200 3.200M15.300 9.200l-3.200 3.200', time: 'M3 5h8M7 10h10M5 15h7', places: 'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14M3 10h14M10 3c4.500 4 4.500 10 0 14M10 3c-4.500 4-4.500 10 0 14' };
 const DOWN = '<svg class="down" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg>', TICK = '<svg class="tick1" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.500 3.500 7.500-8"/></svg>';
 function chartPick(tab) {
-  const l = [['family', 'Rings'], ['tree', 'Tree'], ['fan', 'Fan chart'], ['time', 'Lifelines']].filter(x => VIEWS.includes(x[0])), svg = k => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + SHAPES[k] + '"/></svg>', now = l.find(x => x[0] === tab) || l[0]; if (l.length < 2) return '';
+  const l = [['family', 'Rings'], ['tree', 'Tree'], ['fan', 'Fan'], ['time', 'Lifelines'], ['places', 'Map']].filter(x => VIEWS.includes(x[0])), svg = k => '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + SHAPES[k] + '"/></svg>', now = l.find(x => x[0] === tab) || l[0]; if (l.length < 2) return '';
   return '<button type="button" id="vbtn" aria-expanded="false" aria-label="' + now[1] + '. Choose another chart">' + now[1] + DOWN + '</button><div class="shapes">' + l.map(([k, t]) => '<a href="#/' + k + '"' + (k === tab ? ' aria-current="page"' : '') + '>' + svg(k) + '<b data-t="' + t + '">' + t + '</b></a>').join('') + '</div>';
 }
 

@@ -14,7 +14,7 @@ node scripts/build.mjs
 node scripts/check.mjs
 ```
 
-Open `site/index.html` in the browser for them. Then look at the pages yourself, wide and at the width of a phone: Family, one person's card, one person's page, a story, a record. Put any screenshots you take for yourself in `site/`, where the next build clears them away. The checks cannot tell whether something looks good. Never say it is finished before you have looked, and say plainly what you did not look at.
+Open `site/index.html` in the browser for them. Then look at the pages yourself, wide and at the width of a phone: Family, one person's card, one person's page, the map, the families, a story, a record. Put any screenshots you take for yourself in `site/`, where the next build clears them away. The checks cannot tell whether something looks good. Never say it is finished before you have looked, and say plainly what you did not look at.
 
 Pages with nothing in them stay hidden until there is something to show. Research notes, with open questions and past searches, are behind the round button at the top right.
 
@@ -69,4 +69,4 @@ The site is for this computer. To send a copy or put it online, follow "Let rela
 
 ## If you change the code
 
-The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, `src/person.js` makes a person's page, `src/pages.js` and `src/library.js` make the others, `src/find.js` is the search and `src/pick.js` the lists you choose from. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards, and note the change in `family/notes.md`. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.
+The code is plain JavaScript with no packages. `src/core.js` works out how people are related, `src/charts.js` and `src/branch.js` draw the charts, `src/draw.js` draws the first view, `src/person.js` makes a person's page, `src/families.js` the family names, `src/library.js` stories and records, and `src/pages.js` the rest. `src/journeys.js` and `src/globe.js` are the map, `src/beside.js` keeps a page open beside a chart, `src/find.js` is the search and `src/pick.js` the lists you choose from. Keep names, places and branches out of it. Run `node tests/run.mjs` afterwards, and note the change in `family/notes.md`. If the change would help other families too, `CONTRIBUTING.md` explains how to send it back without sending anything about this one.

@@ -3,7 +3,7 @@
 const F = window.FAMILY;
 const P = new Map(F.people.map(p => [p.id, p]));
 /* The branches of the family, one colour each. The build works them out from the four grandparents, unless the family file names its own. */
-const LINES = Object.fromEntries((F.lines || []).map(l => [l.id, l.title])), tone = l => LINES[l] ? 'l-' + l : 'living';
+const LINES = Object.fromEntries((F.lines || []).map(l => [l.id, l.title])), tone = l => LINES[l] ? 'l-' + l : l === 'ink' || /^l-/.test(l) && LINES[l.slice(2)] ? l : 'living';
 /* "Avelar" becomes "Avelar side". A name the family chose, such as "The Cork family", stays as it is. */
 const sideOf = l => /\b(side|family|branch)\b/i.test(LINES[l]) ? LINES[l] : LINES[l] + ' side';
 const WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen', 'Twenty'];
@@ -34,7 +34,10 @@ function reword() { if (reworded || !F.chapters) return; reworded = true;
 /* The address of the site with someone else in the middle, or as someone else. */
 const address = (from, as = READER) => { const q = [as !== KEEPER && 'as=' + as.id, from && 'from=' + from.id].filter(Boolean).join('&'); return '?' + q; };
 
-const color = p => p === ROOT || p === READER ? 'var(--ink)' : 'var(--' + tone(p.line) + ')';
+/* A colour is one side of the family. Brothers, sisters, children and their children come from both of the reader's parents, so no one side's colour is true of them: they are grey. The reader is black.
+   It goes by the reader, not by whoever is in the middle, so nobody changes colour when the drawing moves. */
+let both; const hue = p => { if (p === READER) return 'ink'; if (!both) { both = new Set(); const under = id => { const s = new Set(), l = [id]; while (l.length) for (const k of KIDS.get(l.pop()) || []) if (!s.has(k.id)) { s.add(k.id); l.push(k.id); } return s; }; if (START.father && START.mother) { const m = under(START.mother); for (const id of under(START.father)) if (m.has(id)) both.add(id); } } return both.has(p.id) ? 'living' : tone(p.line); };
+const color = p => p === ROOT || p === READER ? 'var(--ink)' : 'var(--' + hue(p) + ')';
 const dot = l => '<span class="dot" style="background:var(--' + tone(l) + ')"></span>';
 const MEANS = { Confirmed: 'shown by records, or known first-hand by close family', Strong: 'the records or a close relative’s own account fit well, with final proof still to come', Possible: 'a good lead that is not proven yet', Unconfirmed: 'from the family, with no record yet' };
 const badge = c => '<span class="badge ' + c + '" title="' + c + ': ' + MEANS[c] + '">' + c + '</span>';
@@ -207,7 +210,6 @@ const STEPS = new Map(F.people.map(p => { const out = [], end = LIFE.get(p.id)?.
   const at = p.facts.filter(f => MAPPED(f.place) && f.conf !== 'Unconfirmed' && /^\d{4}/.test(f.sort)), sure = at.filter(f => !AWAY.test(f.label));
   for (const f of (sure.length ? sure : at).sort((a, b) => a.sort.localeCompare(b.sort))) { const y = +f.sort.slice(0, 4); if (y <= end && out.at(-1)?.k !== f.place) out.push({ k: f.place, y }); }
   return [p.id, out]; }));
-const whereIn = (p, y) => { const l = LIFE.get(p.id); return l && y >= l.a && y <= l.b ? STEPS.get(p.id).findLast(s => s.y <= y)?.k : undefined; };
 const MOVES = F.people.flatMap(p => STEPS.get(p.id).slice(1).map((s, i) => ({ p, a: STEPS.get(p.id)[i].k, b: s.k, y: s.y })));
 const areaOf = k => F.places[k].region || F.places[k].country;
 

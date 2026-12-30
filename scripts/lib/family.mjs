@@ -9,6 +9,8 @@ import { NAMES, isHex, palette, hardToSee } from './colours.mjs';
 if (+process.versions.node.split('.')[0] < 20) { console.error('This needs Node.js 20 or newer. You have ' + process.version + '. Get the current version from https://nodejs.org'); process.exit(1); }
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const GRADES = ['Unconfirmed', 'Possible', 'Strong', 'Confirmed'];
+/* How a source was seen. What was only read in a search result, or only in an index, cannot carry a high grade by itself. */
+export const SEEN = ['original', 'copy', 'index', 'search'];
 export const PAGES = ['family', 'tree', 'fan', 'time', 'places', 'records', 'stories', 'research'];
 export const BIRTH = /^(Born|Birth registered|Baptised)/, DEATH = /^(Died|Death registered|Buried)/;
 const RANK = Object.fromEntries(GRADES.map((g, i) => [g, i]));
@@ -194,6 +196,7 @@ export function check(d, P, folder, wrong, advice) {
       need(f.label, p.id + ': a fact has no label'); need(f.src.length, p.id + ': no source for "' + f.label + '"');
       need(GRADES.includes(f.conf), p.id + ': say how sure you are of "' + f.label + '", with "conf"');
       for (const s of f.src) need(d.sources[s], p.id + ': unknown source ' + s);
+      const seen = f.src.map(s => d.sources[s]?.seen); if (seen.length) { need(!seen.every(x => x === 'search') || RANK[f.conf] <= RANK.Possible, p.id + ': "' + f.label + '" was only read in search results, so it is Possible at most until a page has been opened'); need(!seen.every(x => x === 'search' || x === 'index') || f.conf !== 'Confirmed', p.id + ': "' + f.label + '" was only seen in an index, so it cannot be Confirmed by that alone'); }
       need(!f.place || d.places[f.place], p.id + ': unknown place ' + f.place);
       need(!f.date || f.sort || /unknown|undated/i.test(f.date), p.id + ': cannot find a year in the date "' + f.date + '"');
     }
@@ -221,6 +224,7 @@ export function check(d, P, folder, wrong, advice) {
       if (qb) tell(b - qb >= lo && b - qb <= hi, p.id + ': their ' + k + ' ' + q.id + ' would have been ' + (b - qb)); if (qd) tell(b <= qd + after, p.id + ': born ' + b + ', after their ' + k + ' ' + q.id + ' died in ' + qd); }
   }
   // Records, pictures and stories.
+  for (const [k, s] of Object.entries(d.sources)) need(!s.seen || SEEN.includes(s.seen), 'source ' + k + ': "seen" must be original, copy, index or search');
   for (const a of d.artifacts) {
     need(/^[\w-]+$/.test(a.id || ''), 'a record needs an id made of plain letters, numbers, - and _: ' + (a.id || a.title)); need(a.title, a.id + ': needs a title'); need(d.sources[a.src], a.id + ': unknown source ' + a.src); need(a.kind, a.id + ': needs a "kind", such as Marriages');
     need(a.rows.length && a.analysis, a.id + ': needs "rows" (what it says) and "analysis" (what it tells us)'); need(a.people.length, a.id + ': needs at least one person');

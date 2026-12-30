@@ -52,20 +52,22 @@ function stage(svg, { onDraw = () => {}, onPick = () => {}, onHover = () => {}, 
   svg.onpointercancel = e => { ptr.delete(e.pointerId); gap = 0; }; svg.onpointerleave = e => { ptr.delete(e.pointerId); onHover(null); };
   // A stretched drawing can be smaller than its box, so the wheel is listened for on the box around it.
   const outer = names ? svg.parentNode : svg, wheel = e => { if (!svg.isConnected) { outer.removeEventListener('wheel', wheel); return; } if (!svg.contains(e.target) && !(frame && e.target === outer)) return; e.preventDefault(); land(); zoom(Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * (e.ctrlKey ? .012 : .003)), at(e.clientX, e.clientY)); }; outer.addEventListener('wheel', wheel, { passive: false });
-  return { fit, fly, slide, back, zoom, draw, paint, reset: now => { c = [...home.c]; u = home.u; if (now === true) paint(); else if (now !== false) draw(); }, show: (x, y, f, now) => { c = [x, y]; if (f && u > home.u * f) u = home.u * f; if (now === true) paint(); else if (now !== false) draw(); }, get u() { return u; }, look: () => ({ c: [...c], u }) };
+  return { fit, fly, slide, back, zoom, draw, paint, reset: now => { c = [...home.c]; u = home.u; if (now === true) paint(); else if (now !== false) draw(); }, show: (x, y, f, now) => { c = [x, y]; if (f && u > home.u * f) u = home.u * f; if (now === true) paint(); else if (now !== false) draw(); }, get u() { return u; }, look: () => ({ c: [...c], u }), sit: (x, y, u1) => { c = [x, y]; u = u1; paint(); } };
 }
 
+/* Beside an open page the chart has its own room, so it doesn't leave a gap for the card that would float over it. */
+const beside = () => typeof document !== 'undefined' && document.body?.classList.contains('beside'), clearOf = (card, none = 40) => beside() ? none : card;
 /* On a wider screen the controls float over the bottom of the chart. These are their boxes, so that names can keep clear of them. */
 let BUSY = [], busyKey = '';
 function busy() {
   if (typeof innerWidth === 'undefined' || innerWidth <= 900) return [];
-  const key = [innerWidth, innerHeight, document.body.className, document.body.dataset.view, $('.play')?.className, $('#opt')?.textContent, $('#zoom .fit')?.textContent].join('|'); if (key === busyKey) return BUSY;
+  const key = [innerWidth, innerHeight, document.documentElement.style.getPropertyValue('--beside'), document.body.className, document.body.dataset.view, $('.play')?.className, $('#opt')?.textContent, $('#zoom .fit')?.textContent].join('|'); if (key === busyKey) return BUSY;
   const o = $('#chart').getBoundingClientRect(); busyKey = key; return BUSY = $$('#zoom,#opt,.play,#views .shapes,.brief>.legend,.brief>b,.brief>.chip').map(e => e.getBoundingClientRect()).filter(b => b.width).map(b => [b.left - o.left - 6, b.top - o.top - 4, b.right - o.left + 6, b.bottom - o.top + 4]);
 }
 let PEN, FONT; const WIDE = new Map();
 const wide = (s, bold) => { const k = bold + s; if (!WIDE.has(k)) { PEN ||= document.createElement('canvas').getContext('2d'); PEN.font = (bold ? '600' : '400') + ' 14px ' + (FONT ||= typeof getComputedStyle === 'function' && getComputedStyle(document.documentElement).getPropertyValue('--sans').trim() || 'sans-serif'); WIDE.set(k, PEN.measureText(s).width / 14); } return WIDE.get(k); };
 /* Names are placed only where they fit, nearest generations first. More appear as you zoom in: those near the centre soon, and anyone else as soon as the dots around them are a line of text apart ("room"). */
-function names(items, { u, w, h, x0, y0, close }, { max = 150, always = 3, each = .12, side = 'right', words = [], dots = [], edge = 0, k = 1 } = {}) {
+function names(items, { u, w, h, x0, y0, close }, { max = 150, always = 3, each = .12, side = 'right', words = [], dots = [], edge = 0, k = 1, ends = null } = {}) {
   const used = dots.map(([x, y, r]) => [(x - x0) / u - r, (y - y0) / u - r, (x - x0) / u + r, (y - y0) / u + r]), marks = new Set(used), out = []; used.push(...busy()); let n = 0;
   // Letters are set at their real size, then scaled. A tiny font size would make the browser space them too widely.
   const put = (x, y) => 'translate(' + x.toFixed(2) + ' ' + y.toFixed(2) + ') scale(' + u.toPrecision(5) + ')';
@@ -78,21 +80,23 @@ function names(items, { u, w, h, x0, y0, close }, { max = 150, always = 3, each 
       // It may cover a distant dot or two when words are large, but never another name or a button.
       const at = spots.find(s => !over(s[2])) || spots.map(s => [over(s[2]), s]).sort((a, b) => a[0] - b[0]).find(s => s[0] < 1e6)?.[1]; if (!at) continue; used.push(at[2]); const [X, Y] = at, x = x0 + X * u, y = y0 + Y * u;
       out.push('<g class="wd side"><rect x="' + (x - W / 2 * u).toFixed(2) + '" y="' + (y - H / 2 * u).toFixed(2) + '" width="' + (W * u).toFixed(2) + '" height="' + (H * u).toFixed(2) + '" rx="' + (H / 2 * u).toFixed(2) + '"/><circle cx="' + (x - (W / 2 - fs * .85) * u).toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + (fs * .33 * u).toPrecision(4) + '" fill="' + ink(t.side) + '"/><text transform="' + put(x + fs * .45 * u, y + fs * .34 * u) + '" text-anchor="middle" font-size="' + fs + '">' + esc(t.text) + '</text></g>'); continue; }
-    const X = (t.x - x0) / u, Y = (t.y - y0) / u, W = wide(t.text, true) * 14 * REM + 10, b = [X - W / 2, Y - 10, X + W / 2, Y + 10]; if (t.len / u < W + 8 || !free(b) || t.id?.startsWith?.('ring') && (b[0] < 0 || b[2] > w || b[1] < 0)) continue; used.push(b); said.add(t.id);
+    const X = (t.x - x0) / u, Y = (t.y - y0) / u, W = wide(t.text, true) * 14 * REM + 10, b = [X - W / 2, Y - 10, X + W / 2, Y + 10]; /* a word right beside someone else would seem to be about them */ if (t.len / u < W + 8 || !free(b) || dots.some(([x, y, , id]) => id && id !== t.id && id !== t.from && Math.abs((y - y0) / u - Y) < 14 && Math.max(b[0] - (x - x0) / u, (x - x0) / u - b[2]) < 32) || t.id?.startsWith?.('ring') && (b[0] < 0 || b[2] > w || b[1] < 0)) continue; used.push(b); said.add(t.id);
     out.push('<g class="wd' + (t.id?.startsWith?.('ring') ? ' ring1' : '') + '"><rect x="' + (t.x - W / 2 * u).toFixed(2) + '" y="' + (t.y - 9 * u).toFixed(2) + '" width="' + (W * u).toFixed(2) + '" height="' + (18 * u).toFixed(2) + '" rx="' + (9 * u).toFixed(2) + '"/><text transform="' + put(t.x, t.y + 4.4 * u) + '" text-anchor="middle" font-size="' + 14 * REM + '">' + esc(t.text) + '</text></g>'); }
 
   for (const it of items) { if (n >= max) break; if (!it.force && it.g > always && close < 1.7 + (it.g - always) * each && !(it.room / u > (it.f & (SIB | WED | KID) ? 24 : 17) && close > 1.3)) continue;
     if (it.word && !said.has(it.p.id)) it.sub = it.word[0].toUpperCase() + it.word.slice(1) + (it.sub ? ', ' + it.sub : ''); const X = (it.x - x0) / u, Y = (it.y - y0) / u; if (X < -40 || Y < -20 || X > w + 40 || Y > h + 20) continue;
-    const big = it.g < 3, fs = (it.force || big ? 15 : 14) * REM, text = esc(it.text), full = it.sub && (big || it.force), r = (it.r * k || 5) + 5; let hit, two;
+    const span = ends && ends(it).map(x => (x - x0) / u), big = it.g < 3, fs = (it.force || big ? 15 : 14) * REM, text = esc(it.text), full = it.sub && (big || it.force), r = (it.r * k || 5) + 5; let hit, two;
     // Where a name and its years do not fit, the name alone may.
-    for (two of full ? [true, false] : [false]) { const W = Math.max(wide(it.text, big) * fs, two ? wide(it.sub, false) * fs * .934 : 0) * 1.02, H = fs * 1.25, more = two ? fs * 1.15 : 0;
-    const tries = side === 'end' ? [['start', X + r, Y + fs * .35], ...(edge && X + r + W + 3 >= edge ? [['end', X, Y - fs * .45]] : [])] : side === 'below' ? [['middle', X, Y + r + fs * .8], ['middle', X, Y - r - fs * .3 - more], ['start', X + r, Y + fs * .35]] : [['start', X + r, Y + fs * .35], ['end', X - r, Y + fs * .35], ['middle', X, Y + r + fs * .8], ['middle', X, Y - r - fs * .3 - more]];
-    if (it.room / u < 34 && !it.force && it.g > always) tries.length = 2; // above or below its dot, a name in a crowd could belong to the next one
-    if (it.low) tries.unshift(tries.splice(2, 1)[0]); else if (it.out) tries.unshift(tries.splice(1, 1)[0]); if (edge && side !== 'end') tries.push(['end', X - r, Y - fs * .95], ['start', X + r, Y - fs * .95], ['end', X - r, Y + fs * 1.3], ['start', X + r, Y + fs * 1.3]);
+    for (two of full ? [true, false] : [false]) { const W = Math.max(wide(it.text, big) * fs, two ? wide(it.sub, false) * fs * .934 : 0) * 1.02, H = fs * (span ? .84 : 1.25), more = two ? fs * 1.15 : 0;
+    const tries = side === 'start' ? [['end', span[0] - r, Y + fs * .35], ['start', span[1] + r, Y + fs * .35]] : side === 'below' ? [['middle', X, Y + r + fs * .8], ['middle', X, Y - r - fs * .3 - more], ['start', X + r, Y + fs * .35]] : [['start', X + r, Y + fs * .35], ['end', X - r, Y + fs * .35], ['middle', X, Y + r + fs * .8], ['middle', X, Y - r - fs * .3 - more]];
+    if (!span && it.room / u < 34 && !it.force && it.g > always) tries.length = 2; // above or below its dot, a name in a crowd could belong to the next one
+    if (it.low) tries.unshift(tries.splice(2, 1)[0]); else if (it.out) tries.unshift(tries.splice(1, 1)[0]); if (edge && !span && side !== 'end') tries.push(['end', X - r, Y - fs * .95], ['start', X + r, Y - fs * .95], ['end', X - r, Y + fs * 1.3], ['start', X + r, Y + fs * 1.3]);
     const at = tries.map(([a, x, y]) => { const l = a === 'start' ? x : a === 'end' ? x - W : x - W / 2; return { a, x, y, b: [l - 3, y - H * .85, l + W + 3, y + H * .3 + more] }; }), fits = over => at.find(t => free(t.b, over) && t.b[1] > -2 && (!edge || t.b[0] > 4 && t.b[2] < edge)); // a name cut in half by the top edge says nothing
     hit = fits() || (big && !two && fits(true)) || // the closest family are always named, over a small dot if need be
-      (it.force && { a: 'start', x: X + r, y: Y + fs * .35, b: [X + r - 3, Y - H, X + r + W, Y + H + more] }); if (hit) break; }
+      (it.force && (side === 'start' ? at.find(t => t.b[0] > 4 && t.b[2] < edge) : { a: 'start', x: X + r, y: Y + fs * .35, b: [X + r - 3, Y - H, X + r + W, Y + H + more] })); if (hit) break; }
     if (!hit) continue; used.push(hit.b); n++;
+    // A name set back from its line is joined to it.
+    if (span) { const a = hit.a === 'end' ? hit.x + 3 : hit.x - 3, b = hit.a === 'end' ? X - 2 : (it.b.e - x0) / u + 2; if (Math.abs(a - b) > 8) out.push('<path class="lead2" d="M' + (x0 + a * u).toFixed(2) + ' ' + it.y.toFixed(2) + 'H' + (x0 + b * u).toFixed(2) + '"/>'); }
     out.push('<text class="nm' + (big ? ' big' : '') + '"' + (it.p ? ' data-p="' + it.p.id + '"' : '') + ' transform="' + put(x0 + hit.x * u, y0 + hit.y * u) + '" text-anchor="' + hit.a + '" font-size="' + fs + '">' + text + (two ? '<tspan class="yr" x="0" dy="1.2em">' + esc(it.sub) + '</tspan>' : '') + '</text>'); }
   return out.join('');
 }
@@ -146,7 +150,7 @@ function layer(el, kind) {
     draw(v, q, [0, 0, W, H], (x, part) => how(x, part, o => span(o, i => on[i]))); x.restore(); return true; };
   return { paint, patch, get el() { return el; }, get at() { return was; } };
 }
-const madeKey = () => [S.all, S.maybe, S.group, innerWidth, innerHeight, devicePixelRatio].join();
+const madeKey = () => [S.all, S.maybe, S.group, innerWidth, innerHeight, beside() && document.documentElement.style.getPropertyValue('--beside'), devicePixelRatio].join();
 /* The same quarter-second fade that the page's own styles use ("ease"). */
 const ease = t => { let s = t; for (let i = 0; i < 5; i++) { const f = 3 * (1 - s) ** 2 * s * .25 + 3 * (1 - s) * s * s * .25 + s ** 3 - t, d = 3 * (1 - s) ** 2 * .25 + 3 * s * s * .75; s -= f / d; } return 3 * (1 - s) ** 2 * s * .1 + 3 * (1 - s) * s * s + s ** 3; };
 
@@ -218,10 +222,10 @@ function rings(box, M, open) {
     tr = { ids: [...new Set([first, ...on.map(s => s.b)])], steps: on.map(s => ({ ...s, ...bend(s) })), first, wordOf: new Map(on.map(s => [s.b.id, s.word])) };
     under.forEach(c => c.classList.add('faint')); traced.innerHTML = tr.steps.map(s => '<path class="tl' + (s.conf === 'Possible' ? ' maybe' : '') + '" d="M' + n1(s.ax) + ' ' + n1(s.ay) + 'Q' + n1(s.cx) + ' ' + n1(s.cy) + ' ' + n1(s.bx) + ' ' + n1(s.by) + '"/>').join('') + tr.ids.map(p => { const [x, y] = POS.get(p.id); return '<circle class="nd' + (p === first ? ' on' : '') + (p.link === 'Confirmed' ? '' : ' lessure') + '" data-p="' + p.id + '" cx="' + n1(x) + '" cy="' + n1(y) + '" style="--r:' + (p === first ? 9 : 7) + 'px;--c:' + color(p) + '"/>'; }).join('');
     const xs = tr.ids.map(p => POS.get(p.id)[0]), ys = tr.ids.map(p => POS.get(p.id)[1]), b = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], gx = Math.max(0, 170 - (b[2] - b[0])) / 2, gy = Math.max(0, 130 - (b[3] - b[1])) / 2, big = innerWidth > 900;
-    st.fly([b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy], big ? [70, 610, 70, 150] : [50, 110, Math.max(60, svg.getBoundingClientRect().bottom - innerHeight * .5 + 30), 60], () => { label(); then(); }); label(); };
+    st.fly([b[0] - gx, b[1] - gy, b[2] + gx, b[3] + gy], big ? [beside() ? 110 : 70, clearOf(610, 150), beside() ? 100 : 70, 150] : [50, 110, Math.max(60, svg.getBoundingClientRect().bottom - innerHeight * .5 + 30), 60], () => { label(); then(); }); label(); };
   const untrace = () => { tr = null; under.forEach(c => c.classList.remove('faint')); traced.innerHTML = ''; label(); };
   function label() { if (!view) return; const k = grow() / view.u;
-    if (tr) { write(names(tr.ids.map(p => { const [x, y] = POS.get(p.id); return { p, x, y, g: p === tr.first ? 1 : 2, r: 8 * k, text: innerWidth > 900 ? p.short || p.name : phoneName(p.short || p.name, p.surname, p.lastFirst), sub: shortYears(p.years), word: tr.wordOf.get(p.id) }; }), view, { words: tr.steps.map(s => ({ id: s.b.id, text: s.word, len: s.len, x: (s.ax + 2 * s.cx + s.bx) / 4, y: (s.ay + 2 * s.cy + s.by) / 4 })), dots: tr.ids.map(p => [...POS.get(p.id), 7 * k + 2]), edge: view.w - (innerWidth > 900 ? 430 : 6) })); return; }
+    if (tr) { write(names(tr.ids.map(p => { const [x, y] = POS.get(p.id); return { p, x, y, g: p === tr.first ? 1 : 2, r: 8 * k, text: innerWidth > 900 ? p.short || p.name : phoneName(p.short || p.name, p.surname, p.lastFirst), sub: shortYears(p.years), word: tr.wordOf.get(p.id) }; }), view, { words: tr.steps.map(s => ({ id: s.b.id, from: s.a.id, text: s.word, len: s.len, x: (s.ax + 2 * s.cx + s.bx) / 4, y: (s.ay + 2 * s.cy + s.by) / 4 })), dots: tr.ids.map(p => [...POS.get(p.id), 7 * k + 2, p.id]), edge: view.w - (innerWidth > 900 ? clearOf(430, 6) : 6) })); return; }
     const h = hot && items.find(i => i.id === hot), l = S.year || h ? items.filter(i => i !== h && !late(i)) : items, inside = d => d.x > view.x0 && d.y > view.y0 && d.x < view.x0 + view.w * view.u && d.y < view.y0 + view.h * view.u;
     write(names(h ? [{ ...h, force: true }, ...l] : l, view, { k, dots: view.close > 1.3 || M.named < 70 ? l.filter(inside).map(d => [d.x, d.y, d.r * k + 1]) : [], always: view.close < 1.4 ? (M.named < 70 ? 6 : M.named < 220 ? 5 : 3) : innerWidth > 900 ? 6 : 5, each: .5, edge: view.w - 4, words: (M.sides || []).map(([side, text, a]) => ({ side, text, at: [.5, .72, .3, -.4, 1.1, 1.5, 2, 2.6].map(d => R[3] + d * (R[4] - R[3])).flatMap(r => [0, .16, -.16, .32, -.32, .5, -.5].map(b => [r * Math.cos(a + b), r * Math.sin(a + b)])) })).concat((R[4] - R[3]) / view.u < 44 ? [] : R.slice(2, 8).map((r, i) => ({ id: 'ring' + i, text: RING[i], len: 1e9, x: 0, y: -r })).concat(M.below ? [{ id: 'ringkids', text: M.below, len: 1e9, x: 0, y: R[2] + 42 * view.u }] : [])) }));
     const b = $('#zoom .fit'), t = view.close < 1.12 && opened > 1.15 ? 'Close family' : 'Show all'; if (b && b.textContent !== t) b.textContent = t; }
@@ -237,7 +241,7 @@ function rings(box, M, open) {
     if (k === 'ArrowDown') to = (KIDS.get(cur) || []).find(x => spot(x)) || (KIDS.get(cur) || []).find(x => POS.has(x.id)) || (s ? null : ANCHOR.get(cur));
     if (k === 'ArrowRight' || k === 'ArrowLeft') { const ring = items.filter(i => i.g === (items.find(z => z.id === cur)?.g)), i = ring.findIndex(z => z.id === cur); to = P.get(ring[(i + (k === 'ArrowRight' ? 1 : ring.length - 1)) % ring.length]?.id); }
     if (!to || !POS.has(to.id)) return; e.preventDefault(); cur = hot = to.id; $('.sr', box).textContent = to.name + ', ' + shortYears(to.years) + '. ' + relates(to); st.show(...POS.get(to.id), .6); };
-  return { ...st, sheets: [lns, nds], zoom: f => st.zoom(f), reset: () => view.close < 1.12 && opened > 1.15 && near ? start() : st.reset(), whole: () => { if (M.part) { whole(); paint(); label(); } }, year: () => { const more = whole(); if (!refade() || more) paint(); label(); }, trace: (p, steps, then) => { whole(); hot = null; cur = p.id; trace(p, steps, then); }, focus: id => { whole(); untrace(); if (POS.has(id)) { hot = on = cur = id; } else { hot = on = null; } paint(); label(); } };
+  return { ...st, sheets: [lns, nds], zoom: f => st.zoom(f), reset: () => view.close < 1.12 && opened > 1.15 && near ? start() : st.reset(), whole: () => { if (M.part) { whole(); paint(); label(); } }, year: () => { const more = whole(); if (!refade() || more) paint(); label(); }, trace: (p, steps, then) => { whole(); hot = null; cur = p.id; trace(p, steps, then); return POS.has(p.id) ? p.id : null; }, focus: id => { whole(); untrace(); if (POS.has(id)) { hot = on = cur = id; } else { hot = on = null; } paint(); label(); } };
 }
 
 /* ---------- The first picture ---------- */
