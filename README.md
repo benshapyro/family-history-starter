@@ -16,13 +16,13 @@ node scripts/build.mjs
 
 Open `site/index.html` in your browser.
 
-You will see a family spreading out from the person in the middle, one ring for each generation. Click anyone for a small card, or open their full page: the main moments of their life in order, with the photos and papers that go with each one. There is also a tree, a fan chart, a line for each life, a map that plays through the years, the records behind it all, and short stories. Search finds any person, place, story or record. Links that nobody has proved are dotted.
+You will see a family spreading out from the person in the middle, one ring for each generation. Click anyone for a small card, or open their full page: the main moments of their life in order, with the photos and papers that go with each one. There is also a tree, a fan chart, a line for each life, and a globe that plays each side's journeys through the years. Stories and the records behind them share one page, and Families lists everyone by family name. Search finds any person, family, place, story or record. Links that nobody has proved are dotted.
 
 The round button at the top right opens your own page and the research notes: how sure each link is, what to look for next, and what has been searched already.
 
 ## Start your own
 
-You don't need to be technical. The kit is free, but the AI agent is a separate product and may need a paid plan. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, checks that it works and starts asking about your family.
+You don't need to be technical. The kit is free, but the AI agent is a separate product and may need a paid plan. Open an empty folder in an AI agent that can use files on your computer, such as Claude Code, Codex, Gemini or Cursor, and paste in the message from [docs/start-message.md](docs/start-message.md). It sets up a private copy, asks one short round of questions, then gets on with the research and comes back with what it found, how sure it is, and a short list of things only you can do.
 
 **Clone or download a copy. Do not press "Fork" on GitHub.** A fork of a public project is public, and your family would be too.
 
@@ -34,8 +34,8 @@ Already have a tree on Ancestry, MyHeritage or somewhere else? Export it as a GE
 
 | | |
 |---|---|
-| **Included** | The charts, a page for each person, the map, records, stories and search. Rules and four guides for your agent: setting up, research, checking a link, and the website. Tools to bring in a tree file, back up and update |
-| **Optional** | [A research toolkit](https://github.com/mattprusak/autoresearch-genealogy) by Matt Prusak, with guides to the archives of many countries. Your agent can download it when it is useful |
+| **Included** | The charts, a page for each person and each family name, the map, stories, records and search. Rules and four guides for your agent: setting up, research, checking a link, and the website. Tools to bring in a tree file, back up and update |
+| **Optional** | [A research toolkit](https://github.com/mattprusak/autoresearch-genealogy) by Matt Prusak, with guides to the archives of many countries. Your agent offers it on the first day, before it starts the research |
 | **Not included** | Accounts and invitations, relatives adding things themselves, and connecting the site to an AI assistant. You can still put the site online behind a hosting company's own sign-in, and [the setup guide](.agents/skills/family-setup/SKILL.md) says how |
 
 ## Make it yours

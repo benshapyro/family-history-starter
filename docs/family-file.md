@@ -26,7 +26,7 @@ Ids and keys use plain letters, numbers and `_`.
 |---|---|
 | `root` | The id of the person in the middle. Without it, the first person is used |
 | `updated` | The date shown as "last updated", like `2027-03-01`. Without it, today |
-| `best` | Up to six record ids to show first on the Records page |
+| `best` | Up to six record ids to show first among the records |
 | `dates` | A paragraph on how to read the dates, if the family used another calendar |
 
 ## people
@@ -35,11 +35,12 @@ Ids and keys use plain letters, numbers and `_`.
 |---|---|
 | `id`, `name` | Both needed. Use the name they were born with, or the one the family uses |
 | `call`, `short`, `surname` | What a sentence should call them, a shorter name for the charts, and their surname. Use them when the first word is not the first name or the last word is not the surname. For a name with the surname first, or with two surnames, give `surname`, so that a phone does not cut it |
+| `family` | The family name to list them under on the Families page, when it is not the one in their name. António de Avelar belongs with the Avelars: `"family": "Avelar"`. Use `""` for someone whose last word is a title or a nickname |
 | `sex` | `"m"` or `"f"`, for words like "aunt". Leave it out if unknown |
 | `alive` | `true` or `false`, or `"unknown"` if you asked and nobody can say: they are then written about as if they had died. Without it, someone born in the last 100 years with no death is treated as living, and someone with no dates is written about as if they had died. So always set it for parents, grandparents and anyone else who may be living |
 | `father`, `mother` | Ids. Only for links graded Confirmed or Strong, unless the setting `possibleInTree` is on. Brothers and sisters are joined by a shared parent. If nobody knows that parent's name, add one person called "Father of Ravi, name not known", with `"short": "Name not known"`, and give that id to each of them. They are not counted as a proven ancestor |
 | `parentLink` | The grade of those links. Use `fatherLink` and `motherLink` if they differ |
-| `maybe` | A possible parent, as `{ "father": "id" }`. Drawn dotted, outside the main tree |
+| `maybe` | A possible parent, as `{ "father": "id" }`. Drawn dotted, outside the main tree. That person needs `"link": "Possible"` and at least one fact with a source |
 | `proof` | On the possible parent or the child: what would settle it |
 | `spouse` | A list of ids, in order. It only needs to be on one of the two |
 | `link` | How sure it is that this person belongs, for anyone who is nobody's parent here, such as a husband or a wife. For the others it is worked out |
@@ -73,7 +74,9 @@ The country and the area are worked out from the position. Give `country` or `re
 
 Write `cite` so that someone else could find it again.
 
-## artifacts (the Records page)
+Add `seen` for anything found on the web or in an archive, and the site says it for you: `original` (you read the page or a picture of it), `copy` (a typed copy or a translation), `index` (only an entry in an index) or `search` (only lines in a search result, or a summary of one). Leave it out for something a relative told you. A fact that rests only on `search` can be Possible at most, and one that rests only on an `index` cannot be Confirmed. The build stops you.
+
+## artifacts (Records, beside Stories)
 
 ```json
 { "id": "census-1901", "title": "The family in 1901", "kind": "Census", "type": "Census return",
@@ -101,7 +104,7 @@ Write `cite` so that someone else could find it again.
 - `place`: a key from `places`. On a person's page the picture then sits beside what happened to them there. A photo of the person goes by the year in its `title`, so put the year in if you know it.
 - `pos`: which height of the picture to keep when it is cropped, from 0 (top) to 100.
 
-## chapters (the Stories page)
+## chapters (Stories)
 
 ```json
 { "id": "crossing", "part": "How they got here", "title": "The crossing", "dek": "One line that says why to read it",
@@ -142,7 +145,7 @@ Write `cite` so that someone else could find it again.
 - Everything else, from the labels to the map, follows from those. To choose one yourself, add it to `colours` by name: `sure` (the Confirmed label), `sureWash` and `sureInk` (Strong), `maybeWash`, `maybeInk` and `maybe` (Possible, its words and its edge), `land`, `sea`, `coast`, `heat` (land where many of the family lived), `time` (the bars beside the map), `band` (shaded years). `scripts/lib/colours.mjs` has the full list.
 - The build warns you about text, labels, buttons, map colours or family colours that would be hard to see.
 - `files` gives a font of your own, kept in `family/fonts/`. Then name it in `body` or `headings`.
-- `pages`: `tree`, `fan`, `time`, `places`, `records`, `stories` and `research` can be switched off with `false`.
+- `pages`: `tree`, `fan`, `time` (Lifelines), `places` (Map), `records`, `stories` and `research` can be switched off with `false`.
 - `showPossible`: `true` draws possible parents, dotted, as soon as the charts open. `false` keeps them hidden until someone ticks "Show possible links" under Options. Without it, they are drawn from the start only when most of the tree is unproven.
 - `possibleInTree`: `true` lets a parent graded Possible stand in `father` or `mother`. They are always drawn, dotted and labelled, and never count as proven. They still need `proof`. Those in `maybe` stay outside the main tree as before.
 - `timelineBands`: years to shade behind the lifelines.

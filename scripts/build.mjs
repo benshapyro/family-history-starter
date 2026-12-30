@@ -77,14 +77,14 @@ const columns = (rows, steps) => (rows[0] || []).map((_, i) => rows.map((r, j) =
 const early = { maybe: data.meta.maybe, M: { part: true, R: M.R, deep: M.deep, group: false, root: M.root, edge: M.edge, below: M.below, label: M.label, sides: M.sides, named: M.named }, inks, free, who: columns(who, []), dots: columns(dots, [0, 1, 2]), lines: columns(lines.map(l => [take(l.a), take(l.b), l.f]).map(([a, b, f]) => [a, b - a, f]), [0]) };
 
 for (const f of Object.values(settings.fonts.files || {})) { mkdirSync(join(out, 'fonts'), { recursive: true }); copyFileSync(join(folder, f), join(out, 'fonts', basename(f))); }
-const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';--d-l-' + l.id + ':' + deep(l.colour, settings.colours) + ';').join('') + '--d-living:' + deep(settings.colours.living, settings.colours) + ';' + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
+const theme = css(settings.colours) + data.lines.map(l => '--l-' + l.id + ':' + l.colour + ';--d-l-' + l.id + ':' + deep(l.colour, settings.colours) + ';').join('') + '--d-ink:var(--stage);--d-living:' + deep(settings.colours.living, settings.colours) + ';' + '--sans:' + settings.fonts.body + ';--heads:' + (settings.fonts.headings || 'var(--sans)') + ';';
 const faces = Object.entries(settings.fonts.files || {}).map(([name, f]) => '@font-face{font-family:"' + name.replace(/["\\<]/g, '') + '";src:url("fonts/' + encodeURIComponent(basename(f)) + '");font-weight:100 900}').join('');
 let page = src('index.html'); const put = (k, v) => { page = page.replaceAll('<!--' + k + '-->', () => v); };
 put('title', html(settings.title)); put('notice', example ? '<p class="notice"><b>An invented family.</b><em> Nobody here is real.</em><span> This shows what the site can do, and yours will replace it.</span></p>' : '');
 put('style', '<style>' + faces + src('style.css').replace('/*theme*/', () => theme) + '</style>'); for (const k in bars) put(k, bars[k]); put('foot', foot);
 put('first', '<script>' + src('draw.js') + 'first(' + JSON.stringify(early).replace(/</g, '\\x3c') + ');</script>');
 writeFileSync(join(out, 'index.html'), page);
-for (const f of ['core.js', 'pick.js', 'charts.js', 'branch.js', 'library.js', 'pages.js', 'person.js', 'find.js', 'app.js']) copyFileSync(join(root, 'src', f), join(out, f));
+for (const f of ['core.js', 'pick.js', 'charts.js', 'branch.js', 'globe.js', 'journeys.js', 'library.js', 'pages.js', 'person.js', 'families.js', 'find.js', 'beside.js', 'app.js']) copyFileSync(join(root, 'src', f), join(out, f));
 
 if (advice.length) console.log(advice.length + ' suggestion(s). The site was still built.\n- ' + advice.slice(0, 25).join('\n- ') + (advice.length > 25 ? '\n- and ' + (advice.length - 25) + ' more' : ''));
 const hidden = PAGES.filter(p => !data.meta.pages.includes(p)); if (hidden.length) console.log('Pages not shown, because they are switched off or empty: ' + hidden.join(', '));

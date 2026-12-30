@@ -5,7 +5,7 @@ description: Set up a new family history, back it up, bring in a newer version o
 
 # Setting up, backing up, updating and sharing
 
-Read only the part you need. In each part:
+Read only the part you need. On the first day that is this list and "First day", and nothing after it. In each part:
 
 - Ask a few questions first, then work in short steps, and check each one before the next.
 - Keep each message short and plain. Give them one job at a time, and leave out commands, file names and what you tried, unless they need them.
@@ -20,7 +20,9 @@ Read only the part you need. In each part:
 3. **A history of its own.** Run `git --version`. If git is there and this folder has no `.git`, run `git init`. If the starter was cloned, there is a `.git` already: keep it, but run `git remote`, and if it shows `origin` pointing at the starter, run `git remote remove origin`. If git wants a name and email, set them for this folder only. If the app blocks it, stop and ask the person to allow it. Say why in a sentence: it keeps every version, like an undo button, and the check that keeps their family off public sites needs it. If git is missing, or they would rather not, carry on without it and tell them that it can be added later.
 4. **Switch things on.** Run `node scripts/setup.mjs`. It notes what the starter looked like, for later updates, and makes git refuse to push the family anywhere public. Any git checks they already had still run. Then commit, so that there is a version from before their family went in.
 5. **Your own app.** If it does not read `AGENTS.md` by itself, make the file it does read point there.
-6. **Check it.** Run `node scripts/check.mjs` and `node scripts/build.mjs`, and open `site/index.html` for them. It should show an invented family, with a line at the top saying that nobody in it is real.
+6. **The research guides.** Run `node scripts/get-toolkit.mjs`. It downloads guides to the archives of many countries, at a version that has been read, and runs nothing in them. The start message asks for this, so it needs no separate yes. If it fails, carry on and try again another day.
+7. **Can you open web pages?** Test it now, because it decides how good the research can be. Search for something, then open two ordinary pages in full, such as an article on Wikipedia and a page at archive.org. Some apps can search but block pages. If yours does, tell them before the interview: where the setting is, to allow all websites if it offers that, and otherwise which ones (start with wikipedia.org, archive.org, wikitree.com, findagrave.com and the archives of their countries). Then carry on without waiting.
+8. **Check it.** Run `node scripts/check.mjs` and `node scripts/build.mjs`, and open `site/index.html` for them. It should show an invented family, with a line at the top saying that nobody in it is real.
 
 Tell them in a sentence or two that it works, and what did not. Then read **family-research** and start the interview. Once their family is on the screen, offer a backup.
 

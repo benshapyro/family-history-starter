@@ -4,6 +4,12 @@
 
 The research rules and skills build on Matt Prusak's toolkit, [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) (MIT licence). It is linked and can be downloaded, and none of it is copied here.
 
+Several ideas for getting past a dead end, and for letting the agent work alone and check itself, come from Jacob Cuthbertson's [genealogy-agent-skills](https://github.com/ItIsCuthNotCup/genealogy-agent-skills) (Apache 2.0, [@ItsCuthulhu](https://x.com/ItsCuthulhu)). They are written here in our own words. It covers many more countries and communities, and is well worth a look.
+
+## Design
+
+The sweep of lives in Lifelines, and the globe that plays through the years, were inspired by [Found](https://github.com/0xBreadguy/found) (MIT licence), another family history app. The code here is our own.
+
 ## Maps
 
 The outlines in `map/` are simplified from [Natural Earth](https://www.naturalearthdata.com), which is in the public domain.
